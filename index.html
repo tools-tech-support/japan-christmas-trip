@@ -1,1510 +1,786 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Winter in Japan 2026–2027 · Tokyo – Mt. Fuji – Hakuba</title>
-  <meta name="description" content="Interactive 16:9 widescreen winter travel lookbook: Tokyo, Mt. Fuji & Hakuba Christmas–New Year Itinerary (Dec 25, 2026 – Jan 5, 2027)." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1226'/%3E%3Cpolygon points='10,50 32,16 54,50' fill='%23E2BE57'/%3E%3Cpolygon points='23,30 32,16 41,30 36,28 32,32 28,28' fill='%23F9FBFE'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Winter in Japan 2026/27</title>
+  <meta name="description" content="A day-by-day guide to Tokyo, Mount Fuji and Hakuba, 25 Dec 2026 to 5 Jan 2027.">
+  <meta name="theme-color" content="#0d1017">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1226'/%3E%3Cpolygon points='10,50 32,16 54,50' fill='%23E2BE57'/%3E%3Cpolygon points='23,30 32,16 41,30 36,28 32,32 28,28' fill='%23F9FBFE'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;800&amp;family=Noto+Sans+Thai:wght@400;500;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <main class="viewport-shell">
-    <div class="deck-stage" id="deckStage">
-      <!-- Top Progress Ribbon -->
-      <div class="stage-progress" aria-hidden="true">
-        <div class="stage-progress-fill" id="progressFill"></div>
-      </div>
-
-      <!-- Subtle Winter Snowfall Canvas -->
-      <canvas id="snowCanvas" aria-hidden="true"></canvas>
-
-      <!-- =====================================================
-           SLIDE 1: COVER LOOKBOOK
-           ===================================================== -->
-      <section class="slide theme-navy active" data-title="Cover · Winter in Japan" data-sub="2026–2027" data-thumb="images/cover_fuji_winter.jpg">
-        <div class="full-bleed-bg">
-          <img src="images/cover_fuji_winter.jpg" alt="Snow-capped Mount Fuji in winter" />
-        </div>
-        <div class="full-bleed-overlay"></div>
-
-        <div class="cover-layout">
-          <div class="cover-topline anim-rise">
-            <div class="lookbook-issue">Winter Holiday Lookbook · Edition 2026–2027</div>
-            <div class="eyebrow-row">
-              <span class="festive-tag">🎄 Christmas Departure</span>
-              <span class="festive-tag pine">❄️ Powder &amp; Neon</span>
-            </div>
-          </div>
-
-          <div class="cover-center anim-rise delay-1">
-            <div class="cover-kicker">2026-12-25 — 2027-01-05 · 12-Day Expedition</div>
-            <h1 class="cover-title">
-              Tokyo <span class="gold-italic">· Mt. Fuji ·</span><br />
-              Hakuba Alps
-            </h1>
-            <div class="cover-route-line">
-              <span>🚄 Shinjuku</span>
-              <span>→</span>
-              <span>🗻 Fuji</span>
-              <span>→</span>
-              <span>🎿 Hakuba</span>
-              <span>→</span>
-              <span>🌃 Shibuya</span>
-              <span>→</span>
-              <span>✈️ Narita · BKK</span>
-            </div>
-          </div>
-
-          <div class="cover-bottom anim-rise delay-2">
-            <div class="cover-stats">
-              <div class="stat-glass">
-                <div class="stat-num">12</div>
-                <div class="stat-lbl">Winter Days</div>
-              </div>
-              <div class="stat-glass">
-                <div class="stat-num">04</div>
-                <div class="stat-lbl">Rental Cars</div>
-              </div>
-              <div class="stat-glass">
-                <div class="stat-num">17</div>
-                <div class="stat-lbl">Travelers</div>
-              </div>
-              <div class="stat-glass">
-                <div class="stat-num">Dec 25</div>
-                <div class="stat-lbl">To Jan 05</div>
-              </div>
-            </div>
-
-            <button type="button" class="start-cta-btn" onclick="jumpToSlide(2)">
-              <span>View Route Map</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- =====================================================
-           SLIDE 2: GRAPHIC ROUTE OVERVIEW MAP & TIMELINE
-           ===================================================== -->
-      <section class="slide theme-navy" data-title="Route Overview Map" data-sub="Tokyo → Fuji → Hakuba" data-thumb="images/d6_hakuba_harbor.jpg">
-        <div class="slide-pad">
-          <header class="day-topbar anim-rise">
-            <div class="day-title-group">
-              <div class="eyebrow-row">
-                <span class="day-pill">Master Route</span>
-                <span class="date-badge">2026-12-25 → 2027-01-05</span>
-              </div>
-              <h2 class="editorial-h1">The Winter Loop <em>Across Honshu</em></h2>
-            </div>
-            <div class="header-meta-strip">
-              <div class="meta-chip gold-border">🚄 Tokyo → Mt. Fuji → Hakuba → Shibuya → Narita</div>
-            </div>
-          </header>
-
-          <div class="map-grid anim-rise delay-1">
-            <!-- Graphic Stylized Topographic Route SVG -->
-            <div class="svg-map-panel">
-              <svg viewBox="0 0 800 500" role="img" aria-label="Route map connecting Tokyo Shinjuku, Mt. Fuji, Hakuba, Shibuya, and Narita">
-                <defs>
-                  <linearGradient id="landGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#17294D" />
-                    <stop offset="100%" stop-color="#0C1730" />
-                  </linearGradient>
-                  <linearGradient id="goldArc" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#E05777" />
-                    <stop offset="50%" stop-color="#E2BE57" />
-                    <stop offset="100%" stop-color="#52B788" />
-                  </linearGradient>
-                  <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-                    <feGaussianBlur stdDeviation="4" result="blur" />
-                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
-                  </filter>
-                </defs>
-
-                <!-- Subtle Lat/Long Grid -->
-                <g stroke="rgba(255,255,255,0.05)" stroke-width="1">
-                  <line x1="0" y1="100" x2="800" y2="100" />
-                  <line x1="0" y1="200" x2="800" y2="200" />
-                  <line x1="0" y1="300" x2="800" y2="300" />
-                  <line x1="0" y1="400" x2="800" y2="400" />
-                  <line x1="160" y1="0" x2="160" y2="500" />
-                  <line x1="320" y1="0" x2="320" y2="500" />
-                  <line x1="480" y1="0" x2="480" y2="500" />
-                  <line x1="640" y1="0" x2="640" y2="500" />
-                </g>
-
-                <!-- Stylized Central Honshu Coastline Silhouette -->
-                <path d="M80,430 L150,390 L215,415 L265,375 L335,395 L385,435 L430,395 L495,365 L540,385 L565,335 L605,345 L675,375 L735,315 L720,210 L655,120 L525,65 L340,55 L205,95 L125,180 L75,295 Z"
-                      fill="url(#landGrad)" stroke="rgba(226,190,87,0.28)" stroke-width="2" />
-
-                <!-- Topographic Contours (Hakuba Northern Alps & Mt. Fuji) -->
-                <ellipse cx="265" cy="145" rx="75" ry="42" fill="none" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4" />
-                <ellipse cx="265" cy="145" rx="45" ry="24" fill="none" stroke="rgba(255,255,255,0.14)" />
-                <polygon points="245,152 265,118 285,152" fill="rgba(249,251,254,0.2)" stroke="#E2BE57" stroke-width="1.5" />
-
-                <circle cx="385" cy="340" r="46" fill="none" stroke="rgba(255,255,255,0.09)" stroke-dasharray="4 4" />
-                <polygon points="363,350 385,312 407,350" fill="rgba(249,251,254,0.25)" stroke="#E2BE57" stroke-width="1.5" />
-
-                <!-- Leg 1: Shinjuku -> Kamakura/Numazu -> Mt. Fuji -->
-                <path d="M545,276 Q495,385 385,340" fill="none" stroke="url(#goldArc)" stroke-width="4" filter="url(#glow)" />
-                <!-- Leg 2: Mt. Fuji -> Hakuba Alps -->
-                <path d="M385,340 Q285,265 265,145" fill="none" stroke="url(#goldArc)" stroke-width="4" filter="url(#glow)" />
-                <!-- Leg 3: Hakuba -> Shibuya -->
-                <path d="M265,145 Q440,155 566,312" fill="none" stroke="#E2BE57" stroke-width="3.5" stroke-dasharray="8 6" />
-                <!-- Leg 4: Shibuya -> Narita -->
-                <path d="M566,312 Q632,300 685,275" fill="none" stroke="#E05777" stroke-width="3.5" />
-
-                <!-- Node 1: Shinjuku (Days 1-3) -->
-                <g class="map-node-group" onclick="jumpToSlide(4)">
-                  <circle class="node-ring" cx="545" cy="276" r="14" fill="rgba(224,87,119,0.22)" stroke="#E05777" stroke-width="2" />
-                  <circle cx="545" cy="276" r="6" fill="#FFFFFF" />
-                  <text x="530" y="242" fill="#FFFFFF" font-family="Cormorant Garamond, serif" font-size="22" font-weight="700" text-anchor="end">01 · Shinjuku</text>
-                  <text x="530" y="258" fill="#E2BE57" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="end">Dec 25–27 (D1–D3)</text>
-                </g>
-
-                <!-- Coastal Waypoint: Kamakurakoko-mae & Numazu -->
-                <g onclick="jumpToSlide(7)" style="cursor:pointer">
-                  <circle cx="468" cy="368" r="4.5" fill="#E2BE57" />
-                  <text x="468" y="392" fill="rgba(255,255,255,0.72)" font-family="Plus Jakarta Sans, sans-serif" font-size="11" text-anchor="middle">Kamakura · Numazu</text>
-                </g>
-
-                <!-- Node 2: Mt. Fuji (Days 4-5) -->
-                <g class="map-node-group" onclick="jumpToSlide(7)">
-                  <circle class="node-ring" cx="385" cy="340" r="14" fill="rgba(226,190,87,0.22)" stroke="#E2BE57" stroke-width="2" />
-                  <circle cx="385" cy="340" r="6" fill="#FFFFFF" />
-                  <text x="355" y="346" fill="#FFFFFF" font-family="Cormorant Garamond, serif" font-size="22" font-weight="700" text-anchor="end">02 · Mt. Fuji</text>
-                  <text x="355" y="362" fill="#E2BE57" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="end">Dec 28–29 (D4–D5)</text>
-                </g>
-
-                <!-- Node 3: Hakuba (Days 6-8) -->
-                <g class="map-node-group" onclick="jumpToSlide(9)">
-                  <circle class="node-ring" cx="265" cy="145" r="15" fill="rgba(82,183,136,0.25)" stroke="#52B788" stroke-width="2" />
-                  <circle cx="265" cy="145" r="6.5" fill="#FFFFFF" />
-                  <text x="265" y="96" fill="#FFFFFF" font-family="Cormorant Garamond, serif" font-size="24" font-weight="700" text-anchor="middle">03 · Hakuba Alps</text>
-                  <text x="265" y="114" fill="#8CE99A" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">Dec 30 – Jan 01 (D6–D8)</text>
-                </g>
-
-                <!-- Node 4: Shibuya & Ueno (Days 8-11) -->
-                <g class="map-node-group" onclick="jumpToSlide(12)">
-                  <circle class="node-ring" cx="566" cy="312" r="14" fill="rgba(226,190,87,0.22)" stroke="#E2BE57" stroke-width="2" />
-                  <circle cx="566" cy="312" r="6" fill="#FFFFFF" />
-                  <text x="582" y="338" fill="#FFFFFF" font-family="Cormorant Garamond, serif" font-size="21" font-weight="700">04 · Shibuya &amp; Ueno</text>
-                  <text x="582" y="354" fill="#E2BE57" font-family="JetBrains Mono, monospace" font-size="11">Jan 01–04 (D8–D11)</text>
-                </g>
-
-                <!-- Node 5: Narita -> BKK (Day 12) -->
-                <g class="map-node-group" onclick="jumpToSlide(15)">
-                  <circle class="node-ring" cx="685" cy="275" r="14" fill="rgba(224,87,119,0.25)" stroke="#E05777" stroke-width="2" />
-                  <circle cx="685" cy="275" r="6" fill="#FFFFFF" />
-                  <text x="685" y="236" fill="#FFFFFF" font-family="Cormorant Garamond, serif" font-size="21" font-weight="700" text-anchor="middle">05 · Narita → BKK</text>
-                  <text x="685" y="252" fill="#F3DC8A" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">Jan 05 · รถไฟออก 6.46</text>
-                </g>
-              </svg>
-            </div>
-
-            <!-- Interactive Chapter Timeline Cards -->
-            <div class="chapter-cards-col">
-              <div class="chapter-row-card" onclick="jumpToSlide(4)">
-                <img class="chapter-thumb" src="images/d1_omoide_yokocho.jpg" alt="Shinjuku" />
-                <div class="chapter-info">
-                  <h3>Chapter I · Shinjuku</h3>
-                  <p>Suga Shrine · Meiji Jingu · Gōtokuji · Golden-Gai</p>
-                </div>
-                <span class="chapter-dates">Dec 25–27</span>
-              </div>
-
-              <div class="chapter-row-card" onclick="jumpToSlide(7)">
-                <img class="chapter-thumb" src="images/d4_kamakurakokomae.jpg" alt="Mt. Fuji and Kamakura" />
-                <div class="chapter-info">
-                  <h3>Chapter II · Coast &amp; Mt. Fuji</h3>
-                  <p>Kamakurakōkō-Mae · Numazu · Fuji-Q Highland</p>
-                </div>
-                <span class="chapter-dates">Dec 28–29</span>
-              </div>
-
-              <div class="chapter-row-card" onclick="jumpToSlide(9)">
-                <img class="chapter-thumb" src="images/d6_oide_park.jpg" alt="Hakuba" />
-                <div class="chapter-info">
-                  <h3>Chapter III · Hakuba Powder</h3>
-                  <p>Oide Park · Hakuba Mountain Harbor · SKI Day</p>
-                </div>
-                <span class="chapter-dates">Dec 30–Jan 01</span>
-              </div>
-
-              <div class="chapter-row-card" onclick="jumpToSlide(12)">
-                <img class="chapter-thumb" src="images/d11_shibuya_crossing.jpg" alt="Shibuya" />
-                <div class="chapter-info">
-                  <h3>Chapter IV · Shibuya, Ueno &amp; Bay</h3>
-                  <p>Tsukiji · Akihabara · Odaiba · Shibuya Crossing</p>
-                </div>
-                <span class="chapter-dates">Jan 01–04</span>
-              </div>
-
-              <div class="chapter-row-card" onclick="jumpToSlide(15)">
-                <img class="chapter-thumb" src="images/d12_narita_departure.jpg" alt="Narita Express" />
-                <div class="chapter-info">
-                  <h3>Chapter V · Narita → Back to BKK</h3>
-                  <p>APA Keisei-Narita · รถไฟออก 6.46 · Homeward</p>
-                </div>
-                <span class="chapter-dates">Jan 04–05</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- =====================================================
-           SLIDE 3: WINTER CONVOY — รถเช่าและคนนั่ง
-           ===================================================== -->
-      <section class="slide theme-navy" data-title="รถเช่าและคนนั่ง · Fleet" data-sub="4 Cars · 17 Pax" data-thumb="images/convoy_winter_road.jpg">
-        <div class="full-bleed-bg">
-          <img src="images/convoy_winter_road.jpg" alt="Snowy Japanese Alps mountain range" />
-        </div>
-        <div class="full-bleed-overlay"></div>
-
-        <div class="slide-pad">
-          <header class="day-topbar anim-rise">
-            <div class="day-title-group">
-              <div class="eyebrow-row">
-                <span class="day-pill">Road Trip Fleet</span>
-                <span class="festive-tag pine">🚗 4 Vehicles · 17 Travelers</span>
-              </div>
-              <h2 class="editorial-h1">รถเช่าและคนนั่ง <em>· Convoy Lineup</em></h2>
-            </div>
-            <div class="header-meta-strip">
-              <div class="meta-chip gold-border">🗻 Fuji &amp; Hakuba Winter Convoy</div>
-            </div>
-          </header>
-
-          <div class="fleet-grid anim-rise delay-1">
-            <!-- 1st Car -->
-            <article class="car-pass-card">
-              <div class="car-photo-banner">
-                <img src="images/cover_fuji_winter.jpg" alt="Mount Fuji road trip view" />
-              </div>
-              <div class="car-pass-body">
-                <div>
-                  <div class="car-pass-top">
-                    <div class="car-number-row">
-                      <span class="car-badge-num">Vehicle 01</span>
-                      <span class="car-seat-count">6 PAX</span>
-                    </div>
-                    <h3 class="car-title">1st car</h3>
-                    <div class="car-role-tag">🚙 Lead Passenger Crew</div>
-                  </div>
-                  <div class="passenger-pills">
-                    <span class="pax-pill"><span class="pax-dot"></span>แพ็ค</span>
-                    <span class="pax-pill"><span class="pax-dot"></span>วิน</span>
-                    <span class="pax-pill"><span class="pax-dot"></span>ทราย</span>
-                    <span class="pax-pill"><span class="pax-dot"></span>แอน</span>
-                    <span class="pax-pill"><span class="pax-dot"></span>เอวา</span>
-                    <span class="pax-pill"><span class="pax-dot"></span>ปันคุง</span>
-                  </div>
-                </div>
-                <div class="car-svg-footer">
-                  <span>SNOW TIRES · AWD</span>
-                  <span>CAR #1</span>
-                </div>
-              </div>
-            </article>
-
-            <!-- 2nd Car -->
-            <article class="car-pass-card">
-              <div class="car-photo-banner">
-                <img src="images/convoy_winter_road.jpg" alt="Alpine snow transport" />
-              </div>
-              <div class="car-pass-body">
-                <div>
-                  <div class="car-pass-top">
-                    <div class="car-number-row">
-                      <span class="car-badge-num">Vehicle 02</span>
-                      <span class="car-seat-count">2 PAX + GEAR</span>
-                    </div>
-                    <h3 class="car-title">2nd car</h3>
-                    <div class="car-role-tag">🧳 ขนกระเป๋า (Luggage Van)</div>
-                  </div>
-                  <div class="passenger-pills">
-                    <span class="pax-pill"><span class="pax-dot"></span>ปุ่น</span>
-                    <span class="pax-pill"><span class="pax-dot"></span>ดน</span>
-                  </div>
-                </div>
-                <div class="car-svg-footer">
-                  <span>CARGO &amp; BAGS FLEET</span>
-                  <span>CAR #2</span>
-                </div>
-              </div>
-            </article>
-
-            <!-- 3rd Car -->
-            <article class="car-pass-card">
-              <div class="car-photo-banner">
-                <img src="images/d6_hakuba_harbor.jpg" alt="Hakuba Alps snow panorama" />
-              </div>
-              <div class="car-pass-body">
-                <div>
-                  <div class="car-pass-top">
-                    <div class="car-number-row">
-                      <span class="car-badge-num">Vehicle 03</span>
-                      <span class="car-seat-count">5 PAX</span>
-                    </div>
-                    <h3 class="car-title">3rd car</h3>
-                    <div class="car-role-tag">🚙 Family Cruiser</div>
-                  </div>
-                  <div class="passenger-pills">
-                    <span class="pax-pill"><span class="pax-dot"></span>โม่</span>
-                    <span class="pax-pill"><span class="pax-dot"></span>นิก</span>
-                    <span class="pax-pill"><span class="pax-dot"></span>ป้อง</span>
-                    <span class="pax-pill"><span class="pax-dot"></span>แม่</span>
-                    <span class="pax-pill"><span class="pax-dot"></span>ปัน</span>
-                  </div>
-                </div>
-                <div class="car-svg-footer">
-                  <span>SNOW TIRES · AWD</span>
-                  <span>CAR #3</span>
-                </div>
-              </div>
-            </article>
-
-            <!-- 4th Car -->
-            <article class="car-pass-card">
-              <div class="car-photo-banner">
-                <img src="images/d4_kamakurakokomae.jpg" alt="Coastal drive view" />
-              </div>
-              <div class="car-pass-body">
-                <div>
-                  <div class="car-pass-top">
-                    <div class="car-number-row">
-                      <span class="car-badge-num">Vehicle 04</span>
-                      <span class="car-seat-count">4 PAX</span>
-                    </div>
-                    <h3 class="car-title">4th</h3>
-                    <div class="car-role-tag">🚙 Touring Squad</div>
-                  </div>
-                  <div class="passenger-pills">
-                    <span class="pax-pill"><span class="pax-dot"></span>เต้</span>
-                    <span class="pax-pill"><span class="pax-dot"></span>ยุ่ง</span>
-                    <span class="pax-pill"><span class="pax-dot"></span>ฟา</span>
-                    <span class="pax-pill"><span class="pax-dot"></span>แต้ว</span>
-                  </div>
-                </div>
-                <div class="car-svg-footer">
-                  <span>SNOW TIRES · AWD</span>
-                  <span>CAR #4</span>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- =====================================================
-           SLIDE 4: DAY 1 (2026-12-25) — SHINJUKU CHRISTMAS ARRIVAL
-           ===================================================== -->
-      <section class="slide theme-navy" data-title="Day 1 · Shinjuku Arrival" data-sub="2026-12-25" data-thumb="images/d1_suga_shrine.jpg">
-        <div class="slide-pad">
-          <header class="day-topbar anim-rise">
-            <div class="day-title-group">
-              <div class="eyebrow-row">
-                <span class="day-pill">Day 1</span>
-                <span class="date-badge">2026-12-25</span>
-                <span class="festive-tag">🎄 Christmas Day</span>
-              </div>
-              <h2 class="editorial-h1">Shinjuku <em>· First Neon &amp; Shrine Steps</em></h2>
-            </div>
-            <div class="header-meta-strip">
-              <div class="meta-chip">🚄 Start: Shinjuku <span class="chip-sub">Kick-off 10:00:00</span></div>
-              <div class="meta-chip gold-border">🏨 Premier Hotel Cabin Shinjuku</div>
-            </div>
-          </header>
-
-          <div class="bento-body bento-12 anim-rise delay-1">
-            <!-- Hero Activity: Suga Shrine + 7-Eleven Yoyogi Station -->
-            <article class="photo-card span-4 row-2">
-              <img src="images/d1_suga_shrine.jpg" alt="Suga Shrine red stairs in Shinjuku" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-activity">🎿 Activity</span>
-                <span class="slot-pill">Afternoon</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place lg">Suga Shrine</div>
-                <div class="card-tag">+ 🏪 7-Eleven Yoyogi Station · Iconic Anime Stairs</div>
-              </div>
-            </article>
-
-            <!-- Arrival: Just Landed -->
-            <article class="photo-card span-4">
-              <img src="images/d1_shinjuku_kabukicho.jpg" alt="Shinjuku Tokyo street" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-transit">🚄 Arrival</span>
-                <span class="slot-pill">10:00:00</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place">Just Landed</div>
-                <div class="card-tag">Touchdown Tokyo → Shinjuku Base</div>
-              </div>
-            </article>
-
-            <!-- Lunch: Kaiten Sushi Numazuko -->
-            <article class="photo-card span-4">
-              <img src="images/d1_kaiten_sushi.jpg" alt="Kaiten Sushi Numazuko plates" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-food">🍜 Lunch</span>
-                <span class="slot-pill">Midday</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place">Kaiten Sushi Numazuko</div>
-                <div class="card-tag">Conveyor Belt Sushi · Suruga Catch</div>
-              </div>
-            </article>
-
-            <!-- Dinner: 昼だけうなぎ屋 池袋店 -->
-            <article class="photo-card span-4">
-              <img src="images/d1_unagi.jpg" alt="Charcoal grilled unagi over rice" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-food">🍜 Dinner</span>
-                <span class="slot-pill">Evening</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place">昼だけうなぎ屋 池袋店</div>
-                <div class="card-tag">Charcoal Grilled Unagi · Ikebukuro</div>
-              </div>
-            </article>
-
-            <!-- Night: Omoide Yokocho Memory Lane -->
-            <article class="photo-card span-4">
-              <img src="images/d1_omoide_yokocho.jpg" alt="Omoide Yokocho Memory Lane Shinjuku" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-night">🌙 Night</span>
-                <span class="slot-pill">After Dark</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place">Omoide Yokocho Memory Lane</div>
-                <div class="card-tag">Lantern Yakitori Alleyway</div>
-              </div>
-            </article>
-          </div>
-
-          <footer class="route-ribbon anim-rise delay-2">
-            <div class="route-steps">
-              <span class="route-node">🚄 10:00:00 Just Landed</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">🍜 Kaiten Sushi Numazuko</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">🎿 Suga Shrine</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">🏪 7-Eleven Yoyogi Station</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">🍜 昼だけうなぎ屋 池袋店</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">🌙 Omoide Yokocho</span>
-            </div>
-            <span class="stay-pill-end">🏨 Premier Hotel Cabin Shinjuku</span>
-          </footer>
-        </div>
-      </section>
-
-      <!-- =====================================================
-           SLIDE 5: DAY 2 (2026-12-26) — MEIJI JINGU & GOLDEN-GAI
-           ===================================================== -->
-      <section class="slide theme-snow" data-title="Day 2 · Meiji Jingu & Golden-Gai" data-sub="2026-12-26" data-thumb="images/d2_meiji_jingu.jpg">
-        <div class="slide-pad">
-          <header class="day-topbar anim-rise">
-            <div class="day-title-group">
-              <div class="eyebrow-row">
-                <span class="day-pill">Day 2</span>
-                <span class="date-badge">2026-12-26</span>
-                <span class="festive-tag pine">🌲 Sacred Forest to Neon</span>
-              </div>
-              <h2 class="editorial-h1">Shinjuku <em>· Shrine Pines &amp; Retro Alleys</em></h2>
-            </div>
-            <div class="header-meta-strip">
-              <div class="meta-chip">🚄 Start: Shinjuku <span class="chip-sub">Kick-off 10:00:00</span></div>
-              <div class="meta-chip gold-border">🏨 Premier Hotel Cabin Shinjuku</div>
-            </div>
-          </header>
-
-          <div class="bento-body bento-12 anim-rise delay-1">
-            <!-- Morning Hero: Meiji Jingu -->
-            <article class="photo-card span-5 row-2">
-              <img src="images/d2_meiji_jingu.jpg" alt="Meiji Jingu Shrine torii" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-activity">🎿 Activity</span>
-                <span class="slot-pill">10:00:00 Morning</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place lg">Meiji Jingu</div>
-                <div class="card-tag">Forested Cedar Sanctuary · Harajuku Shrine</div>
-              </div>
-            </article>
-
-            <!-- Nakano Broadway + Break -->
-            <article class="photo-card span-4">
-              <img src="images/d2_nakano_broadway.jpg" alt="Nakano Broadway shopping arcade" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-activity">🎿 Activity</span>
-                <span class="slot-pill">+ Afternoon Break</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place">Nakano Broadway</div>
-                <div class="card-tag">Vintage Collectibles · Followed by Break</div>
-              </div>
-            </article>
-
-            <!-- Stay Card: Premier Hotel Cabin Shinjuku -->
-            <article class="photo-card span-3">
-              <img src="images/d1_hotel_shinjuku.jpg" alt="Shinjuku skyline hotel base" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-stay">🏨 Stay</span>
-                <span class="slot-pill">Rest / Break</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place sm">Premier Hotel Cabin Shinjuku</div>
-                <div class="card-tag">Afternoon Break &amp; Night Base</div>
-              </div>
-            </article>
-
-            <!-- Dinner: Hobo Shinjuku Norengai + Optional Uonami Fish Bar -->
-            <article class="photo-card span-4">
-              <img src="images/d2_izakaya_norengai.jpg" alt="Hobo Shinjuku Norengai lantern izakaya" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-food">🍜 Dinner</span>
-                <span class="slot-pill">✨ Idea: Uonami Fish Bar</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place">Hobo Shinjuku Norengai</div>
-                <div class="card-tag">Retro Warehouse Dining · Opt: Uonami Fish Bar</div>
-              </div>
-            </article>
-
-            <!-- Night: Shinjuku Golden-Gai -->
-            <article class="photo-card span-3">
-              <img src="images/d2_golden_gai.jpg" alt="Shinjuku Golden-Gai narrow alleys at night" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-night">🌙 Night</span>
-                <span class="slot-pill">Late Night</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place sm">Shinjuku Golden-Gai</div>
-                <div class="card-tag">Iconic Micro-Bar Lanes</div>
-              </div>
-            </article>
-          </div>
-
-          <footer class="route-ribbon anim-rise delay-2">
-            <div class="route-steps">
-              <span class="route-node">🚄 10:00:00 Meiji Jingu</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">🎿 Nakano Broadway</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">☕ Break</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">🍜 Hobo Shinjuku Norengai</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">🌙 Shinjuku Golden-Gai</span>
-              <span class="route-node optional">✨ Optional: Uonami Fish Bar</span>
-            </div>
-            <span class="stay-pill-end">🏨 Premier Hotel Cabin Shinjuku</span>
-          </footer>
-        </div>
-      </section>
-
-      <!-- =====================================================
-           SLIDE 6: DAY 3 (2026-12-27) — GOTOKUJI & SHIMOKITAZAWA
-           ===================================================== -->
-      <section class="slide theme-navy" data-title="Day 3 · Gōtokuji & Shimokitazawa" data-sub="2026-12-27" data-thumb="images/d3_gotokuji.jpg">
-        <div class="slide-pad">
-          <header class="day-topbar anim-rise">
-            <div class="day-title-group">
-              <div class="eyebrow-row">
-                <span class="day-pill">Day 3</span>
-                <span class="date-badge">2026-12-27</span>
-              </div>
-              <h2 class="editorial-h1">Setagaya Stroll <em>· Lucky Cats &amp; Indie Lanes</em></h2>
-            </div>
-            <div class="header-meta-strip">
-              <div class="meta-chip">🚄 Start: Shinjuku <span class="chip-sub">Kick-off 10:00:00</span></div>
-              <div class="meta-chip gold-border">🏨 Premier Hotel Cabin Shinjuku</div>
-            </div>
-          </header>
-
-          <div class="bento-body bento-12 anim-rise delay-1">
-            <!-- Hero: Gotokuji Temple -->
-            <article class="photo-card span-4 row-2">
-              <img src="images/d3_gotokuji.jpg" alt="Gotokuji Temple white beckoning cats" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-activity">🎿 Activity</span>
-                <span class="slot-pill">10:00:00 Morning</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place lg">Gōtokuji Temple</div>
-                <div class="card-tag">Thousands of Maneki-Neko Lucky Cats</div>
-              </div>
-            </article>
-
-            <!-- Carrot Tower + Sangenjaya Gorilla Building -->
-            <article class="photo-card span-4">
-              <img src="images/d3_carrot_tower.jpg" alt="Carrot Tower Sangenjaya" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-activity">🎿 Activity</span>
-                <span class="slot-pill">Sangenjaya</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place">Carrot Tower</div>
-                <div class="card-tag">+ 🦍 Sangenjaya Gorilla Building</div>
-              </div>
-            </article>
-
-            <!-- Lunch: Bistro Apollon -->
-            <article class="photo-card span-4">
-              <img src="images/d3_bistro_french.jpg" alt="Bistro Apollon lunch dish" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-food">🍜 Lunch</span>
-                <span class="slot-pill">Midday</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place">Bistro Apollon</div>
-                <div class="card-tag">Neighborhood Bistro Table</div>
-              </div>
-            </article>
-
-            <!-- Afternoon: Shimokitazawa + Optional Flea Market -->
-            <article class="photo-card span-4">
-              <img src="images/d3_shimokitazawa.jpg" alt="Shimokitazawa vintage shopping street" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-activity">🎿 Activity</span>
-                <span class="slot-pill">✨ Idea: Flea Market</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place">Shimokitazawa</div>
-                <div class="card-tag"> Indie Thrift Boutiques &amp; Flea Market</div>
-              </div>
-            </article>
-
-            <!-- Dinner & Night: Yatai Ramen Shunya Chan + Izakaya Street -->
-            <article class="photo-card span-4">
-              <img src="images/d3_ramen_yatai.jpg" alt="Steaming bowl of Japanese yatai ramen" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-food">🍜 Dinner &amp; Night</span>
-                <span class="slot-pill">🌙 Izakaya Street</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place">Yatai Rāmen Shunya Chan</div>
-                <div class="card-tag">Followed by Night · Izakaya Street</div>
-              </div>
-            </article>
-          </div>
-
-          <footer class="route-ribbon anim-rise delay-2">
-            <div class="route-steps">
-              <span class="route-node">🎿 Gōtokuji Temple</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">🎿 Carrot Tower</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">🍜 Bistro Apollon</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">🎿 Gorilla Building</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">🎿 Shimokitazawa</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">🍜 Yatai Rāmen Shunya Chan</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">🌙 Izakaya Street</span>
-              <span class="route-node optional">✨ Flea Market</span>
-            </div>
-            <span class="stay-pill-end">🏨 Premier Hotel Cabin Shinjuku</span>
-          </footer>
-        </div>
-      </section>
-
-      <!-- =====================================================
-           SLIDE 7: DAY 4 (2026-12-28) — COASTAL DRIVE TO MT. FUJI
-           ===================================================== -->
-      <section class="slide theme-snow" data-title="Day 4 · Kamakura & Numazu to Fuji" data-sub="2026-12-28" data-thumb="images/d4_kamakurakokomae.jpg">
-        <div class="slide-pad">
-          <header class="day-topbar anim-rise">
-            <div class="day-title-group">
-              <div class="eyebrow-row">
-                <span class="day-pill">Day 4</span>
-                <span class="date-badge">2026-12-28</span>
-                <span class="festive-tag pine">🚗 Coastal Convoy</span>
-              </div>
-              <h2 class="editorial-h1">Fuji Bound <em>· Ocean Rail &amp; Port Seafood</em></h2>
-            </div>
-            <div class="header-meta-strip">
-              <div class="meta-chip">🚄 Start: Fuji Route <span class="chip-sub">Kick-off 09:00</span></div>
-              <div class="meta-chip gold-border">🏨 Stay: Fuji</div>
-            </div>
-          </header>
-
-          <div class="bento-body bento-12 anim-rise delay-1">
-            <!-- Hero: Kamakurakoko-Mae Station -->
-            <article class="photo-card span-5 row-2">
-              <img src="images/d4_kamakurakokomae.jpg" alt="Kamakurakoko-Mae Station ocean crossing" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-activity">🎿 Activity</span>
-                <span class="slot-pill">09:00 Kick-off</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place lg">Kamakurakōkō-Mae Station</div>
-                <div class="card-tag">Iconic Enoden Seaside Rail Crossing</div>
-              </div>
-            </article>
-
-            <!-- Lunch: Numazu Fish Market -->
-            <article class="photo-card span-4 row-2">
-              <img src="images/d4_numazu_market.jpg" alt="Numazu Fish Market port" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-food">🍜 Lunch</span>
-                <span class="slot-pill">Port Harbour</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place lg">Numazu Fish Market</div>
-                <div class="card-tag">Fresh Suruga Bay Sashimi &amp; Grill</div>
-              </div>
-            </article>
-
-            <!-- Optional: Hakone Shrine -->
-            <article class="photo-card span-3">
-              <img src="images/d4_hakone_shrine.jpg" alt="Hakone Shrine red torii gate on Lake Ashi" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-idea">✨ Optional Idea</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place sm">Hakone Shrine</div>
-                <div class="card-tag">Lake Ashi Floating Torii</div>
-              </div>
-            </article>
-
-            <!-- Stay: Fuji -->
-            <article class="photo-card span-3">
-              <img src="images/cover_fuji_winter.jpg" alt="Mount Fuji winter retreat" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-stay">🏨 Stay</span>
-                <span class="slot-pill">Night 1 in Fuji</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place sm">Fuji</div>
-                <div class="card-tag">Mountain Base Check-in</div>
-              </div>
-            </article>
-          </div>
-
-          <footer class="route-ribbon anim-rise delay-2">
-            <div class="route-steps">
-              <span class="route-node">🚄 09:00 Kick-off (Fuji Route)</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">🎿 Kamakurakōkō-Mae Station</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">🍜 Numazu Fish Market</span>
-              <span class="route-node optional">✨ Optional: Hakone Shrine</span>
-            </div>
-            <span class="stay-pill-end">🏨 Stay: Fuji</span>
-          </footer>
-        </div>
-      </section>
-
-      <!-- =====================================================
-           SLIDE 8: DAY 5 (2026-12-29) — FUJI-Q HIGHLAND HERO
-           ===================================================== -->
-      <section class="slide theme-navy" data-title="Day 5 · Fuji-Q Highland" data-sub="2026-12-29" data-thumb="images/d5_fujiq_highland.jpg">
-        <div class="full-bleed-bg">
-          <img src="images/d5_fujiq_highland.jpg" alt="Fuji-Q Highland roller coaster beneath Mount Fuji" />
-        </div>
-        <div class="full-bleed-overlay bottom-heavy"></div>
-
-        <div class="slide-pad">
-          <header class="day-topbar anim-rise">
-            <div class="day-title-group">
-              <div class="eyebrow-row">
-                <span class="day-pill">Day 5</span>
-                <span class="date-badge">2026-12-29</span>
-                <span class="festive-tag">🗻 Mt. Fuji Base</span>
-              </div>
-              <h2 class="editorial-h1">Fuji-Q Highland <em>· Sky-High Thrills</em></h2>
-            </div>
-            <div class="header-meta-strip">
-              <div class="meta-chip">🚄 Start: Fuji <span class="chip-sub">Kick-off 09:00</span></div>
-              <div class="meta-chip gold-border">🏨 Stay: Fuji</div>
-            </div>
-          </header>
-
-          <div class="hero-bottom-dock anim-rise delay-2">
-            <div class="hero-headline-box">
-              <span class="cat-badge cat-activity">🎿 Full-Day Featured Activity</span>
-              <h3 class="hero-big-place" style="margin-top:1cqh;">Fuji-Q Highland</h3>
-              <div class="hero-pill-row">
-                <span class="meta-chip">⏰ 09:00 Kick-off</span>
-                <span class="meta-chip">🎢 Coasters Under Mt. Fuji</span>
-                <span class="meta-chip gold-border">🏨 Stay Location: Fuji</span>
-              </div>
-            </div>
-
-            <article class="photo-card" style="height:26cqh;">
-              <img src="images/cover_fuji_winter.jpg" alt="Mount Fuji snow panorama" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-stay">🏨 Stay</span>
-                <span class="slot-pill">Night 2 in Fuji</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place">Fuji</div>
-                <div class="card-tag">Rest Before 06:00 Hakuba Drive</div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- =====================================================
-           SLIDE 9: DAY 6 (2026-12-30) — HAKUBA MOUNTAIN HARBOR & OIDE PARK
-           ===================================================== -->
-      <section class="slide theme-snow" data-title="Day 6 · Hakuba Mountain Harbor" data-sub="2026-12-30" data-thumb="images/d6_hakuba_harbor.jpg">
-        <div class="slide-pad">
-          <header class="day-topbar anim-rise">
-            <div class="day-title-group">
-              <div class="eyebrow-row">
-                <span class="day-pill">Day 6</span>
-                <span class="date-badge">2026-12-30</span>
-                <span class="festive-tag pine">❄️ Northern Alps</span>
-              </div>
-              <h2 class="editorial-h1">Hakuba <em>· Alpine Terrace &amp; Bridge</em></h2>
-            </div>
-            <div class="header-meta-strip">
-              <div class="meta-chip">🚄 Start: Hakuba <span class="chip-sub">Kick-off 06:00</span></div>
-              <div class="meta-chip gold-border">🏨 Stay: Hakuba</div>
-            </div>
-          </header>
-
-          <div class="bento-body bento-12 anim-rise delay-1">
-            <!-- Hero: HAKUBA MOUNTAIN HARBOR -->
-            <article class="photo-card span-7 row-2">
-              <img src="images/d6_hakuba_harbor.jpg" alt="Hakuba Northern Alps snowy peaks" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-activity">🎿 Activity</span>
-                <span class="slot-pill">Alpine Summit</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place lg">HAKUBA MOUNTAIN HARBOR</div>
-                <div class="card-tag">Panoramic Northern Alps Cliffside Deck</div>
-              </div>
-            </article>
-
-            <!-- Lunch / Scenic: Oide Park -->
-            <article class="photo-card span-5">
-              <img src="images/d6_oide_park.jpg" alt="Oide Park Hakuba bridge and snow peaks" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-food">🍜 Lunch &amp; Scenic</span>
-                <span class="slot-pill">Midday Stop</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place">Oide Park</div>
-                <div class="card-tag">Suspension Bridge &amp; Himekawa River View</div>
-              </div>
-            </article>
-
-            <!-- Stay: Hakuba -->
-            <article class="photo-card span-5">
-              <img src="images/convoy_winter_road.jpg" alt="Hakuba winter chalet stay" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-stay">🏨 Stay</span>
-                <span class="slot-pill">06:00 Dawn Start</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place">Hakuba</div>
-                <div class="card-tag">Alpine Snow Base · Night 1 in Hakuba</div>
-              </div>
-            </article>
-          </div>
-
-          <footer class="route-ribbon anim-rise delay-2">
-            <div class="route-steps">
-              <span class="route-node">🚄 06:00 Early Kick-off</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">🍜 Oide Park (Lunch)</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">🎿 HAKUBA MOUNTAIN HARBOR</span>
-            </div>
-            <span class="stay-pill-end">🏨 Stay: Hakuba</span>
-          </footer>
-        </div>
-      </section>
-
-      <!-- =====================================================
-           SLIDE 10: DAY 7 (2026-12-31) — HAKUBA SKI DAY (NYE)
-           ===================================================== -->
-      <section class="slide theme-navy" data-title="Day 7 · Hakuba SKI Day (NYE)" data-sub="2026-12-31" data-thumb="images/d7_hakuba_ski.jpg">
-        <div class="full-bleed-bg">
-          <img src="images/d7_hakuba_ski.jpg" alt="Powder skiing in Hakuba Alps" />
-        </div>
-        <div class="full-bleed-overlay bottom-heavy"></div>
-
-        <div class="slide-pad">
-          <header class="day-topbar anim-rise">
-            <div class="day-title-group">
-              <div class="eyebrow-row">
-                <span class="day-pill">Day 7</span>
-                <span class="date-badge">2026-12-31</span>
-                <span class="festive-tag">🥂 New Year's Eve</span>
-              </div>
-              <h2 class="editorial-h1">Hakuba Valley <em>· Powder SKI Day</em></h2>
-            </div>
-            <div class="header-meta-strip">
-              <div class="meta-chip">🚄 Start: Hakuba <span class="chip-sub">Kick-off 10:00:00</span></div>
-              <div class="meta-chip gold-border">🏨 Stay: Hakuba</div>
-            </div>
-          </header>
-
-          <div class="hero-bottom-dock anim-rise delay-2">
-            <div class="hero-headline-box">
-              <span class="cat-badge cat-activity">🎿 All-Day Alpine Session</span>
-              <h3 class="hero-big-place" style="margin-top:1cqh;">SKI Day</h3>
-              <div class="hero-pill-row">
-                <span class="meta-chip">⏰ 10:00:00 Kick-off</span>
-                <span class="meta-chip">🎿 Japow Alpine Slopes</span>
-                <span class="meta-chip gold-border">🎆 NYE Stay: Hakuba</span>
-              </div>
-            </div>
-
-            <article class="photo-card" style="height:26cqh;">
-              <img src="images/d6_oide_park.jpg" alt="Hakuba village in winter snow" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-stay">🏨 Stay</span>
-                <span class="slot-pill">2026 → 2027</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place">Hakuba</div>
-                <div class="card-tag">New Year's Eve Celebration in the Alps</div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- =====================================================
-           SLIDE 11: DAY 8 (2027-01-01) — HAKUBA TO SHIBUYA
-           ===================================================== -->
-      <section class="slide theme-navy" data-title="Day 8 · Hakuba → Shibuya" data-sub="2027-01-01" data-thumb="images/d8_shibuya_night.jpg">
-        <div class="slide-pad">
-          <header class="day-topbar anim-rise">
-            <div class="day-title-group">
-              <div class="eyebrow-row">
-                <span class="day-pill">Day 8</span>
-                <span class="date-badge">2027-01-01</span>
-                <span class="festive-tag">🎍 New Year's Day</span>
-              </div>
-              <h2 class="editorial-h1">Alps to Metropolis <em>· Return to Tokyo</em></h2>
-            </div>
-            <div class="header-meta-strip">
-              <div class="meta-chip">🚄 Start: Hakuba <span class="chip-sub">Kick-off 10:00:00</span></div>
-              <div class="meta-chip gold-border">🏨 Stay: Shibuya</div>
-            </div>
-          </header>
-
-          <div class="dual-split-stage anim-rise delay-1">
-            <!-- Origin: Hakuba -->
-            <article class="photo-card">
-              <img src="images/d6_hakuba_harbor.jpg" alt="Snowy Hakuba mountains morning" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-transit">🚄 Departure</span>
-                <span class="slot-pill">10:00:00 Kick-off</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place lg">Hakuba</div>
-                <div class="card-tag">Starting Location · First Morning of 2027</div>
-              </div>
-            </article>
-
-            <!-- Center Route Bridge -->
-            <div class="transit-bridge-pill">
-              <span>🏔️ HAKUBA</span>
-              <span>━━ 🚄 10:00:00 ━━▶</span>
-              <span>🌃 SHIBUYA</span>
-            </div>
-
-            <!-- Destination Stay: Shibuya -->
-            <article class="photo-card">
-              <img src="images/d8_shibuya_night.jpg" alt="Shibuya night skyline" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-stay">🏨 Stay Location</span>
-                <span class="slot-pill">Evening Check-in</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place lg">Shibuya</div>
-                <div class="card-tag">Tokyo City Lights · New Year's Night</div>
-              </div>
-            </article>
-          </div>
-
-          <footer class="route-ribbon anim-rise delay-2">
-            <div class="route-steps">
-              <span class="route-node">🚄 10:00:00 Depart Hakuba</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">🛣️ Scenic Return Across Nagano &amp; Kanto</span>
-            </div>
-            <span class="stay-pill-end">🏨 Stay: Shibuya</span>
-          </footer>
-        </div>
-      </section>
-
-      <!-- =====================================================
-           SLIDE 12: DAY 9 (2027-01-02) — TSUKIJI, YANAKA, AKIHABARA & UENO
-           ===================================================== -->
-      <section class="slide theme-snow" data-title="Day 9 · Tsukiji, Akihabara & Ueno" data-sub="2027-01-02" data-thumb="images/d9_tsukiji.jpg">
-        <div class="slide-pad">
-          <header class="day-topbar anim-rise">
-            <div class="day-title-group">
-              <div class="eyebrow-row">
-                <span class="day-pill">Day 9</span>
-                <span class="date-badge">2027-01-02</span>
-              </div>
-              <h2 class="editorial-h1">East Tokyo Heritage <em>· Markets &amp; Electric Neon</em></h2>
-            </div>
-            <div class="header-meta-strip">
-              <div class="meta-chip">🚄 Start: Shibuya <span class="chip-sub">Kick-off 10:00:00</span></div>
-              <div class="meta-chip gold-border">🏨 APA HOTEL UENO-EKIKITA</div>
-            </div>
-          </header>
-
-          <div class="bento-body bento-12 anim-rise delay-1">
-            <!-- Lunch: Tsukiji Market -->
-            <article class="photo-card span-4">
-              <img src="images/d9_tsukiji.jpg" alt="Tsukiji Market seafood" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-food">🍜 Lunch</span>
-                <span class="slot-pill">10:00:00 Start</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place">Tsukiji Market</div>
-                <div class="card-tag">Morning Street Seafood &amp; Sashimi</div>
-              </div>
-            </article>
-
-            <!-- Yanaka Ginza -->
-            <article class="photo-card span-4">
-              <img src="images/d9_yanaka_ginza.jpg" alt="Yanaka Ginza shopping street" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-activity">🎿 Activity</span>
-                <span class="slot-pill">Afternoon</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place">Yanaka Ginza</div>
-                <div class="card-tag">Old-World Shitamachi Shopping Street</div>
-              </div>
-            </article>
-
-            <!-- Akihabara + Eco Town -->
-            <article class="photo-card span-4">
-              <img src="images/d9_akihabara.jpg" alt="Akihabara Electric Town at night" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-activity">🎿 Activity</span>
-                <span class="slot-pill">✨ Idea: Eco Town</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place">Akihabara</div>
-                <div class="card-tag">Electric Town + Optional: Eco Town</div>
-              </div>
-            </article>
-
-            <!-- Dinner: 有楽町産直横丁 -->
-            <article class="photo-card span-4">
-              <img src="images/d9_yurakucho.jpg" alt="Yurakucho izakaya alley" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-food">🍜 Dinner</span>
-                <span class="slot-pill">✨ Reman kamo to negi</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place">有楽町産直横丁</div>
-                <div class="card-tag">Yurakucho Alley · Opt: Reman kamo to negi</div>
-              </div>
-            </article>
-
-            <!-- Night: Ameyoko market -->
-            <article class="photo-card span-4">
-              <img src="images/d9_ameyoko.jpg" alt="Ameyoko market Ueno" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-night">🌙 Night</span>
-                <span class="slot-pill">Ueno District</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place">Ameyoko market</div>
-                <div class="card-tag">Vibrant Open-Air Night Market</div>
-              </div>
-            </article>
-
-            <!-- Stay: APA HOTEL UENO-EKIKITA -->
-            <article class="photo-card span-4">
-              <img src="images/d3_ramen_yatai.jpg" alt="Duck and scallion ramen idea and Ueno stay" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-stay">🏨 Stay</span>
-                <span class="slot-pill">Ueno Station</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place sm">APA HOTEL UENO-EKIKITA</div>
-                <div class="card-tag">+ Ramen Idea: Reman kamo to negi</div>
-              </div>
-            </article>
-          </div>
-
-          <footer class="route-ribbon anim-rise delay-2">
-            <div class="route-steps">
-              <span class="route-node">🍜 Tsukiji Market</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">🎿 Yanaka Ginza</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">🎿 Akihabara</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">🍜 有楽町産直横丁</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">🌙 Ameyoko market</span>
-              <span class="route-node optional">✨ Eco Town · Reman kamo to negi</span>
-            </div>
-            <span class="stay-pill-end">🏨 APA HOTEL UENO-EKIKITA</span>
-          </footer>
-        </div>
-      </section>
-
-      <!-- =====================================================
-           SLIDE 13: DAY 10 (2027-01-03) — ODAIBA, RAINBOW BRIDGE & TOKYO TOWER
-           ===================================================== -->
-      <section class="slide theme-navy" data-title="Day 10 · Odaiba & Tokyo Tower" data-sub="2027-01-03" data-thumb="images/d10_rainbow_bridge.jpg">
-        <div class="slide-pad">
-          <header class="day-topbar anim-rise">
-            <div class="day-title-group">
-              <div class="eyebrow-row">
-                <span class="day-pill">Day 10</span>
-                <span class="date-badge">2027-01-03</span>
-              </div>
-              <h2 class="editorial-h1">Bayfront &amp; Tower Glow <em>· Shibuya to Odaiba</em></h2>
-            </div>
-            <div class="header-meta-strip">
-              <div class="meta-chip">🚄 Start: Shibuya <span class="chip-sub">Kick-off 10:00:00</span></div>
-              <div class="meta-chip gold-border">🏨 The OneFive Tokyo Shibuya</div>
-            </div>
-          </header>
-
-          <div class="bento-body bento-12 anim-rise delay-1">
-            <!-- Hero Night: 7-Eleven Tokyo Tower -->
-            <article class="photo-card span-4 row-2">
-              <img src="images/d10_tokyo_tower.jpg" alt="Tokyo Tower glowing crimson at night" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-night">🌙 Night Attraction</span>
-                <span class="slot-pill">Iconic Spot</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place lg">7-Eleven Tokyo Tower</div>
-                <div class="card-tag">Famous Street-Corner Crimson Tower Frame</div>
-              </div>
-            </article>
-
-            <!-- Tokyu Plaza -->
-            <article class="photo-card span-4">
-              <img src="images/d10_tokyu_plaza.jpg" alt="Tokyu Plaza mirrored entrance" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-activity">🎿 Activity</span>
-                <span class="slot-pill">10:00:00</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place">Tokyu Plaza</div>
-                <div class="card-tag">Kaleidoscope Architecture &amp; Terrace</div>
-              </div>
-            </article>
-
-            <!-- Yebisu Brewery Tokyo -->
-            <article class="photo-card span-4">
-              <img src="images/d10_yebisu_brewery.jpg" alt="Yebisu Brewery Tokyo at Yebisu Garden Place" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-activity">🎿 Activity</span>
-                <span class="slot-pill">Craft Tasting</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place">Yebisu Brewery Tokyo</div>
-                <div class="card-tag">Heritage Craft Beer Taproom</div>
-              </div>
-            </article>
-
-            <!-- AQUA CiTY Odaiba + Rainbow Bridge -->
-            <article class="photo-card span-5">
-              <img src="images/d10_rainbow_bridge.jpg" alt="Rainbow Bridge and AQUA CiTY Odaiba" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-activity">🎿 Activity</span>
-                <span class="slot-pill">Bay Sunset</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place">AQUA CiTY Odaiba &amp; Rainbow Bridge</div>
-                <div class="card-tag">Waterfront Decks &amp; Illuminated Bay Span</div>
-              </div>
-            </article>
-
-            <!-- Dinner: Drive-in DenDen + Stay -->
-            <article class="photo-card span-3">
-              <img src="images/d2_izakaya_norengai.jpg" alt="Drive-in DenDen dinner" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-food">🍜 Dinner</span>
-                <span class="slot-pill">Evening</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place sm">Drive-in DenDen</div>
-                <div class="card-tag">Stay: The OneFive Tokyo Shibuya</div>
-              </div>
-            </article>
-          </div>
-
-          <footer class="route-ribbon anim-rise delay-2">
-            <div class="route-steps">
-              <span class="route-node">🎿 Tokyu Plaza</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">🎿 Yebisu Brewery Tokyo</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">🎿 AQUA CiTY Odaiba</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">🎿 Rainbow Bridge</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">🍜 Drive-in DenDen</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">🌙 7-Eleven Tokyo Tower</span>
-            </div>
-            <span class="stay-pill-end">🏨 The OneFive Tokyo Shibuya</span>
-          </footer>
-        </div>
-      </section>
-
-      <!-- =====================================================
-           SLIDE 14: DAY 11 (2027-01-04) — SHIBUYA FINALE & NARITA STAY
-           ===================================================== -->
-      <section class="slide theme-snow" data-title="Day 11 · Shibuya Finale & Narita" data-sub="2027-01-04" data-thumb="images/d11_shibuya_crossing.jpg">
-        <div class="slide-pad">
-          <header class="day-topbar anim-rise">
-            <div class="day-title-group">
-              <div class="eyebrow-row">
-                <span class="day-pill">Day 11</span>
-                <span class="date-badge">2027-01-04</span>
-              </div>
-              <h2 class="editorial-h1">Shibuya Finale <em>· Scramble, Cat St &amp; Ramen</em></h2>
-            </div>
-            <div class="header-meta-strip">
-              <div class="meta-chip">🚄 Start: Shibuya <span class="chip-sub">Kick-off 10:00:00</span></div>
-              <div class="meta-chip gold-border">🏨 APA Hotel Keisei-Narita Sta.</div>
-            </div>
-          </header>
-
-          <div class="bento-body bento-12 anim-rise delay-1">
-            <!-- Hero: Shibuya Crossing -->
-            <article class="photo-card span-5 row-2">
-              <img src="images/d11_shibuya_crossing.jpg" alt="Shibuya Crossing aerial view" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-activity">🎿 Activity</span>
-                <span class="slot-pill">Afternoon Icon</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place lg">Shibuya Crossing</div>
-                <div class="card-tag">World's Most Iconic Scramble Intersection</div>
-              </div>
-            </article>
-
-            <!-- Shibuya Center-Gai Street + Yuyuichiba -->
-            <article class="photo-card span-4">
-              <img src="images/d11_center_gai.jpg" alt="Shibuya Center-Gai Street" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-activity">🎿 Activity</span>
-                <span class="slot-pill">10:00:00</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place">Shibuya Center-Gai Street</div>
-                <div class="card-tag">+ Yuyuichiba Shopping &amp; Stroll</div>
-              </div>
-            </article>
-
-            <!-- Cat St -->
-            <article class="photo-card span-3">
-              <img src="images/d11_cat_street.jpg" alt="Cat Street Harajuku Shibuya" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-activity">🎿 Activity</span>
-                <span class="slot-pill">Streetwear</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place sm">Cat St</div>
-                <div class="card-tag">Ura-Harajuku Flagships</div>
-              </div>
-            </article>
-
-            <!-- Dinner: Tsukumo Ramen Ebisu Honten -->
-            <article class="photo-card span-4">
-              <img src="images/d11_tsukumo_ramen.jpg" alt="Tsukumo Ramen bowl" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-food">🍜 Dinner</span>
-                <span class="slot-pill">Ebisu</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place">Tsukumo Ramen Ebisu Honten</div>
-                <div class="card-tag">Famous Rich Tonkotsu Ramen Finale</div>
-              </div>
-            </article>
-
-            <!-- Stay: APA Hotel Keisei-Narita Sta. -->
-            <article class="photo-card span-3">
-              <img src="images/d12_narita_departure.jpg" alt="Keisei Narita train connection" />
-              <div class="photo-scrim"></div>
-              <div class="card-top-badges">
-                <span class="cat-badge cat-stay">🏨 Stay</span>
-                <span class="slot-pill">Pre-Flight</span>
-              </div>
-              <div class="card-bottom-caption">
-                <div class="card-place sm">APA Hotel Keisei-Narita Sta.</div>
-                <div class="card-tag">Ready for 6.46 Morning Train</div>
-              </div>
-            </article>
-          </div>
-
-          <footer class="route-ribbon anim-rise delay-2">
-            <div class="route-steps">
-              <span class="route-node">🎿 Shibuya Center-Gai Street</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">🎿 Yuyuichiba</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">🎿 Shibuya Crossing</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">🎿 Cat St</span>
-              <span class="route-arrow">→</span>
-              <span class="route-node">🍜 Tsukumo Ramen Ebisu Honten</span>
-            </div>
-            <span class="stay-pill-end">🏨 APA Hotel Keisei-Narita Sta.</span>
-          </footer>
-        </div>
-      </section>
-
-      <!-- =====================================================
-           SLIDE 15: DAY 12 (2027-01-05) — NARITA → BACK TO BKK
-           ===================================================== -->
-      <section class="slide theme-navy" data-title="Day 12 · Back to BKK" data-sub="2027-01-05" data-thumb="images/d12_narita_departure.jpg">
-        <div class="full-bleed-bg">
-          <img src="images/d12_narita_departure.jpg" alt="Keisei Skyliner morning train to Narita Airport" />
-        </div>
-        <div class="full-bleed-overlay bottom-heavy"></div>
-
-        <div class="slide-pad">
-          <header class="day-topbar anim-rise">
-            <div class="day-title-group">
-              <div class="eyebrow-row">
-                <span class="day-pill">Day 12 · Finale</span>
-                <span class="date-badge">2027-01-05</span>
-                <span class="festive-tag">✈️ Homeward Bound</span>
-              </div>
-              <h2 class="editorial-h1">Narita Departure <em>· Back to BKK</em></h2>
-            </div>
-            <div class="header-meta-strip">
-              <div class="meta-chip gold-border">🚄 Start: Narita <span class="chip-sub">รถไฟออก 6.46</span></div>
-            </div>
-          </header>
-
-          <div class="hero-bottom-dock anim-rise delay-2">
-            <div class="hero-headline-box">
-              <span class="cat-badge cat-transit">🚄 Dawn Rail &amp; Flight</span>
-              <h3 class="hero-big-place" style="margin-top:1cqh;">Back to BKK</h3>
-              <div class="hero-pill-row">
-                <span class="meta-chip gold-border">🚄 รถไฟออก 6.46</span>
-                <span class="meta-chip">📍 Starting Location: Narita</span>
-                <span class="meta-chip">🎄 Dec 25, 2026 — Jan 05, 2027</span>
-              </div>
-            </div>
-
-            <div style="display:flex; flex-direction:column; align-items:flex-end; justify-content:flex-end; gap:1.2cqh;">
-              <button type="button" class="start-cta-btn" onclick="jumpToSlide(1)">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-                <span>Replay Presentation</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
+  <a class="skip-link" href="#main">Skip to trip</a>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="wordmark" href="#slide-1">Japan 26/27</a>
+      <nav class="site-nav" aria-label="Trip sections">
+        <a href="#slide-2">Route</a>
+        <a href="#itinerary">Itinerary</a>
+        <a class="nav-cars" href="#slide-3">Cars</a>
+      </nav>
     </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="slide-1" aria-labelledby="trip-title" tabindex="-1">
+      <div class="container cover-grid">
+        <div class="cover-copy">
+          <h1 id="trip-title">Winter in<br>Japan</h1>
+          <p class="hero-lead">Tokyo, Mount Fuji and Hakuba over Christmas and New Year.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#itinerary">Daily itinerary</a>
+            <a class="button button-secondary" href="#slide-2">View route</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <figure class="hero-photo">
+  <img src="images/cover_fuji_winter.jpg" alt="Snow-covered Mount Fuji seen from the foothills" width="1600" height="782" fetchpriority="high">
+  <figcaption>Mount Fuji in winter</figcaption>
+</figure>
+          <div class="trip-ticket">
+            <span class="ticket-label">12 days in Japan</span>
+            <div class="ticket-dates"><time datetime="2026-12-25">25 Dec</time> to <time datetime="2027-01-05">5 Jan</time></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="route-board" id="slide-2" aria-labelledby="route-title" tabindex="-1">
+      <div class="container">
+        <header class="section-head route-head">
+          <h2 id="route-title">The winter route</h2>
+          <p>Select a leg to open its first day.</p>
+        </header>
+        <div class="route-columns" aria-hidden="true"><span>Dates</span><span>Area</span><span>Stops</span></div>
+        <ol class="route-rows" aria-label="Route from Shinjuku to Narita">
+            <li>
+              <a class="route-row" href="#slide-4">
+                <span class="route-date">25 to 27 Dec</span>
+                <strong>Shinjuku</strong>
+                <span class="route-stops">Tokyo arrival, Meiji Jingu and Gōtokuji</span>
+              </a>
+            </li>
+            <li>
+              <a class="route-row" href="#slide-7">
+                <span class="route-date">28 to 29 Dec</span>
+                <strong>Coast and Mount Fuji</strong>
+                <span class="route-stops">Kamakura, Numazu and Fuji-Q Highland</span>
+              </a>
+            </li>
+            <li>
+              <a class="route-row" href="#slide-9">
+                <span class="route-date">30 to 31 Dec</span>
+                <strong>Hakuba</strong>
+                <span class="route-stops">Oide Park, Mountain Harbor and skiing</span>
+              </a>
+            </li>
+            <li>
+              <a class="route-row" href="#slide-11">
+                <span class="route-date">1 to 4 Jan</span>
+                <strong>Ueno and Shibuya</strong>
+                <span class="route-stops">Ueno, Tsukiji, Odaiba and Shibuya Crossing</span>
+              </a>
+            </li>
+            <li>
+              <a class="route-row" href="#slide-15">
+                <span class="route-date">5 Jan</span>
+                <strong>Narita to Bangkok</strong>
+                <span class="route-stops">Train departure at 06:46</span>
+              </a>
+            </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Daily Plans, B2:M18. Day numbers and fragment IDs are kept in calendar order. -->
+    <section class="itinerary" id="itinerary" aria-labelledby="itinerary-title" tabindex="-1">
+      <div class="container">
+        <header class="section-head itinerary-head">
+          <h2 id="itinerary-title">Daily itinerary</h2>
+          <p>Times are local to Japan (JST).</p>
+        </header>
+        <div class="itinerary-layout">
+          <nav class="date-nav" aria-label="Itinerary dates">
+            <p class="date-nav-title">Choose a date</p>
+            <ol class="date-list">
+              <li><a class="date-link" href="#slide-4" aria-label="Day 1, 25 Dec 2026, Shinjuku arrival">
+                <time datetime="2026-12-25">25 Dec</time><span>Day 1</span>
+              </a></li>
+              <li><a class="date-link" href="#slide-5" aria-label="Day 2, 26 Dec 2026, Meiji Jingu and Nakano">
+                <time datetime="2026-12-26">26 Dec</time><span>Day 2</span>
+              </a></li>
+              <li><a class="date-link" href="#slide-6" aria-label="Day 3, 27 Dec 2026, Gōtokuji and Setagaya">
+                <time datetime="2026-12-27">27 Dec</time><span>Day 3</span>
+              </a></li>
+              <li><a class="date-link" href="#slide-7" aria-label="Day 4, 28 Dec 2026, Kamakura, Numazu and Fuji">
+                <time datetime="2026-12-28">28 Dec</time><span>Day 4</span>
+              </a></li>
+              <li><a class="date-link" href="#slide-8" aria-label="Day 5, 29 Dec 2026, Fuji-Q Highland">
+                <time datetime="2026-12-29">29 Dec</time><span>Day 5</span>
+              </a></li>
+              <li><a class="date-link" href="#slide-9" aria-label="Day 6, 30 Dec 2026, Oide Park and Mountain Harbor">
+                <time datetime="2026-12-30">30 Dec</time><span>Day 6</span>
+              </a></li>
+              <li><a class="date-link" href="#slide-10" aria-label="Day 7, 31 Dec 2026, Ski day in Hakuba">
+                <time datetime="2026-12-31">31 Dec</time><span>Day 7</span>
+              </a></li>
+              <li><a class="date-link" href="#slide-11" aria-label="Day 8, 1 Jan 2027, Hakuba to Ueno">
+                <time datetime="2027-01-01">1 Jan</time><span>Day 8</span>
+              </a></li>
+              <li><a class="date-link" href="#slide-12" aria-label="Day 9, 2 Jan 2027, Tsukiji, Yanaka and Akihabara">
+                <time datetime="2027-01-02">2 Jan</time><span>Day 9</span>
+              </a></li>
+              <li><a class="date-link" href="#slide-13" aria-label="Day 10, 3 Jan 2027, Shibuya to Odaiba">
+                <time datetime="2027-01-03">3 Jan</time><span>Day 10</span>
+              </a></li>
+              <li><a class="date-link" href="#slide-14" aria-label="Day 11, 4 Jan 2027, Shibuya to Narita">
+                <time datetime="2027-01-04">4 Jan</time><span>Day 11</span>
+              </a></li>
+              <li><a class="date-link" href="#slide-15" aria-label="Day 12, 5 Jan 2027, Narita to Bangkok">
+                <time datetime="2027-01-05">5 Jan</time><span>Day 12</span>
+              </a></li>
+            </ol>
+          </nav>
+          <div class="trip-days">
+          <section class="trip-day" id="slide-4" aria-labelledby="day-1-title" tabindex="-1">
+            <header class="day-heading">
+              <div>
+                <h3 id="day-1-title">Shinjuku arrival</h3>
+                <p class="day-number">Day 1</p>
+              </div>
+              <time class="day-date" datetime="2026-12-25">Fri, 25 Dec</time>
+            </header>
+            <dl class="day-context">
+              <div><dt>Start</dt><dd data-cell="B5">Shinjuku</dd></div>
+              <div><dt>Kick-off</dt><dd data-cell="B7"><time datetime="10:00">10:00</time></dd></div>
+              <div class="stay"><dt>Stay</dt><dd data-cell="B14"><span>Premier Hotel Cabin Shinjuku</span><a class="map-link" href="https://maps.app.goo.gl/qFybzKWNPLEGMEuY6" target="_blank" rel="noopener noreferrer" aria-label="Open Premier Hotel Cabin Shinjuku in Google Maps (new tab)">Map</a></dd></div>
+            </dl>
+            <div class="day-plan">
+              <ol class="stop-list" aria-label="Stops for day 1">
+              <li class="stop-row" data-cell="B8">
+                <span class="stop-type">Arrival</span>
+                <span class="stop-name">Just Landed</span>
+
+              </li>
+              <li class="stop-row" data-cell="B10">
+                <span class="stop-type">Lunch</span>
+                <span class="stop-name">Kaiten Sushi Numazuko</span>
+                <a class="map-link" href="https://maps.app.goo.gl/eaM1MhwqgPfg2JgD8" target="_blank" rel="noopener noreferrer" aria-label="Open Kaiten Sushi Numazuko in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="B11">
+                <span class="stop-type">Visit</span>
+                <span class="stop-name">Suga Shrine</span>
+                <a class="map-link" href="https://maps.app.goo.gl/3i8wYf9FDNj5vaeq6" target="_blank" rel="noopener noreferrer" aria-label="Open Suga Shrine in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="B12">
+                <span class="stop-type">Visit</span>
+                <span class="stop-name">7-Eleven Yoyogi Station</span>
+                <a class="map-link" href="https://maps.app.goo.gl/FdjSebtShoZF9rTB8" target="_blank" rel="noopener noreferrer" aria-label="Open 7-Eleven Yoyogi Station in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="B13">
+                <span class="stop-type">Dinner</span>
+                <span class="stop-name">昼だけうなぎ屋 池袋店</span>
+                <a class="map-link" href="https://maps.app.goo.gl/dpn6xGzTNeg94LMn6" target="_blank" rel="noopener noreferrer" aria-label="Open 昼だけうなぎ屋 池袋店 in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="B15">
+                <span class="stop-type">Evening</span>
+                <span class="stop-name">Gyoko-dori Avenue</span>
+                <a class="map-link" href="https://maps.app.goo.gl/89nWdKTetsJkTctf8" target="_blank" rel="noopener noreferrer" aria-label="Open Gyoko-dori Avenue in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="B16">
+                <span class="stop-type">Optional stop</span>
+                <span class="stop-name">Meiji Jingu Gaien</span>
+                <a class="map-link" href="https://maps.app.goo.gl/AsWTCJkbA3FwQZux6" target="_blank" rel="noopener noreferrer" aria-label="Open Meiji Jingu Gaien in Google Maps (new tab)">Map</a>
+              </li>
+              </ol>
+
+            </div>
+            <nav class="day-actions" aria-label="Navigation for day 1">
+
+              <a class="day-step day-index-link" href="#itinerary">All dates</a>
+              <a href="#slide-5" class="day-step">Next day</a>
+            </nav>
+          </section>
+          <section class="trip-day" id="slide-5" aria-labelledby="day-2-title" tabindex="-1">
+            <header class="day-heading">
+              <div>
+                <h3 id="day-2-title">Meiji Jingu and Nakano</h3>
+                <p class="day-number">Day 2</p>
+              </div>
+              <time class="day-date" datetime="2026-12-26">Sat, 26 Dec</time>
+            </header>
+            <dl class="day-context">
+              <div><dt>Start</dt><dd data-cell="C5">Shinjuku</dd></div>
+              <div><dt>Kick-off</dt><dd data-cell="C7"><time datetime="10:00">10:00</time></dd></div>
+              <div class="stay"><dt>Stay</dt><dd data-cell="C14"><span>Premier Hotel Cabin Shinjuku</span><a class="map-link" href="https://maps.app.goo.gl/qFybzKWNPLEGMEuY6" target="_blank" rel="noopener noreferrer" aria-label="Open Premier Hotel Cabin Shinjuku in Google Maps (new tab)">Map</a></dd></div>
+            </dl>
+            <div class="day-plan day-plan-with-photo">
+              <ol class="stop-list" aria-label="Stops for day 2">
+              <li class="stop-row" data-cell="C8">
+                <span class="stop-type">Visit</span>
+                <span class="stop-name">Meiji Jingu</span>
+                <a class="map-link" href="https://maps.app.goo.gl/JojL5qm7VQjhTKz46" target="_blank" rel="noopener noreferrer" aria-label="Open Meiji Jingu in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="C9">
+                <span class="stop-type">Visit</span>
+                <span class="stop-name">Nakano Broadway</span>
+                <a class="map-link" href="https://maps.app.goo.gl/phpTY8MLf9ZxQDdR7" target="_blank" rel="noopener noreferrer" aria-label="Open Nakano Broadway in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="C12">
+                <span class="stop-type">Break</span>
+                <span class="stop-name">Break</span>
+
+              </li>
+              <li class="stop-row" data-cell="C13">
+                <span class="stop-type">Dinner</span>
+                <span class="stop-name">Hobo Shinjuku Norengai</span>
+                <a class="map-link" href="https://maps.app.goo.gl/aZFskGvDVScCS3ws7" target="_blank" rel="noopener noreferrer" aria-label="Open Hobo Shinjuku Norengai in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="C15">
+                <span class="stop-type">Evening</span>
+                <span class="stop-name">Omoide Yokocho Memory Lane</span>
+                <a class="map-link" href="https://maps.app.goo.gl/uqyS8jV7gTr8BRqd9" target="_blank" rel="noopener noreferrer" aria-label="Open Omoide Yokocho Memory Lane in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="C16">
+                <span class="stop-type">Optional stop</span>
+                <span class="stop-name">Uonami Fish Bar</span>
+                <a class="map-link" href="https://maps.app.goo.gl/eKm4ur31YKg11uus9" target="_blank" rel="noopener noreferrer" aria-label="Open Uonami Fish Bar in Google Maps (new tab)">Map</a>
+              </li>
+              </ol>
+              <figure class="day-photo">
+  <img src="images/d1_omoide_yokocho.jpg" alt="Lanterns along Omoide Yokocho" width="1200" height="800" loading="lazy" decoding="async">
+  <figcaption>Omoide Yokocho, Shinjuku</figcaption>
+</figure>
+            </div>
+            <nav class="day-actions" aria-label="Navigation for day 2">
+              <a href="#slide-4" class="day-step">Previous day</a>
+              <a class="day-step day-index-link" href="#itinerary">All dates</a>
+              <a href="#slide-6" class="day-step">Next day</a>
+            </nav>
+          </section>
+          <section class="trip-day" id="slide-6" aria-labelledby="day-3-title" tabindex="-1">
+            <header class="day-heading">
+              <div>
+                <h3 id="day-3-title">Gōtokuji and Setagaya</h3>
+                <p class="day-number">Day 3</p>
+              </div>
+              <time class="day-date" datetime="2026-12-27">Sun, 27 Dec</time>
+            </header>
+            <dl class="day-context">
+              <div><dt>Start</dt><dd data-cell="D5">Shinjuku</dd></div>
+              <div><dt>Kick-off</dt><dd data-cell="D7"><time datetime="10:00">10:00</time></dd></div>
+              <div class="stay"><dt>Stay</dt><dd data-cell="D14"><span>Premier Hotel Cabin Shinjuku</span><a class="map-link" href="https://maps.app.goo.gl/qFybzKWNPLEGMEuY6" target="_blank" rel="noopener noreferrer" aria-label="Open Premier Hotel Cabin Shinjuku in Google Maps (new tab)">Map</a></dd></div>
+            </dl>
+            <div class="day-plan">
+              <ol class="stop-list" aria-label="Stops for day 3">
+              <li class="stop-row" data-cell="D8">
+                <span class="stop-type">Visit</span>
+                <span class="stop-name">Gōtokuji Temple</span>
+                <a class="map-link" href="https://maps.app.goo.gl/wHt31g1WPKdY9tV48" target="_blank" rel="noopener noreferrer" aria-label="Open Gōtokuji Temple in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="D9">
+                <span class="stop-type">Visit</span>
+                <span class="stop-name">Carrot Tower</span>
+                <a class="map-link" href="https://maps.app.goo.gl/qw7MgFb8Hn3K9RKF7" target="_blank" rel="noopener noreferrer" aria-label="Open Carrot Tower in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="D10">
+                <span class="stop-type">Lunch</span>
+                <span class="stop-name">Bistro Apollon</span>
+                <a class="map-link" href="https://maps.app.goo.gl/xja3CowQWgbz6iwt8" target="_blank" rel="noopener noreferrer" aria-label="Open Bistro Apollon in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="D11">
+                <span class="stop-type">Visit</span>
+                <span class="stop-name">Sangenjaya Gorilla Building</span>
+                <a class="map-link" href="https://maps.app.goo.gl/y7daGzRxoegexqSF6" target="_blank" rel="noopener noreferrer" aria-label="Open Sangenjaya Gorilla Building in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="D12">
+                <span class="stop-type">Visit</span>
+                <span class="stop-name">Shimokitazawa</span>
+                <a class="map-link" href="https://maps.app.goo.gl/HqQhbjeddb6edAqA8" target="_blank" rel="noopener noreferrer" aria-label="Open Shimokitazawa in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="D13">
+                <span class="stop-type">Dinner</span>
+                <span class="stop-name">Yatai Rāmen Shunya Chan</span>
+                <a class="map-link" href="https://maps.app.goo.gl/3WkvaFJfmqJ8Hj9G8" target="_blank" rel="noopener noreferrer" aria-label="Open Yatai Rāmen Shunya Chan in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="D15">
+                <span class="stop-type">Evening</span>
+                <span class="stop-name">Shinjuku Golden-Gai</span>
+                <a class="map-link" href="https://maps.app.goo.gl/uD9NAsGjKLaQ4rLQA" target="_blank" rel="noopener noreferrer" aria-label="Open Shinjuku Golden-Gai in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="D16">
+                <span class="stop-type">Optional stop</span>
+                <span class="stop-name">Flea Market</span>
+                <a class="map-link" href="https://maps.app.goo.gl/UMNNrjjxmhHQ7X7D7" target="_blank" rel="noopener noreferrer" aria-label="Open Flea Market in Google Maps (new tab)">Map</a>
+              </li>
+              </ol>
+
+            </div>
+            <nav class="day-actions" aria-label="Navigation for day 3">
+              <a href="#slide-5" class="day-step">Previous day</a>
+              <a class="day-step day-index-link" href="#itinerary">All dates</a>
+              <a href="#slide-7" class="day-step">Next day</a>
+            </nav>
+          </section>
+          <section class="trip-day" id="slide-7" aria-labelledby="day-4-title" tabindex="-1">
+            <header class="day-heading">
+              <div>
+                <h3 id="day-4-title">Kamakura, Numazu and Fuji</h3>
+                <p class="day-number">Day 4</p>
+              </div>
+              <time class="day-date" datetime="2026-12-28">Mon, 28 Dec</time>
+            </header>
+            <dl class="day-context">
+              <div><dt>Start</dt><dd data-cell="E5">Fuji</dd></div>
+              <div><dt>Kick-off</dt><dd data-cell="E7"><time datetime="09:00">09:00</time></dd></div>
+              <div class="stay"><dt>Stay</dt><dd data-cell="E14"><span>Fuji premium hotel</span><a class="map-link" href="https://maps.app.goo.gl/ZYFZ4FstW7B2Hy3PA?g_st=al" target="_blank" rel="noopener noreferrer" aria-label="Open Fuji premium hotel in Google Maps (new tab)">Map</a></dd></div>
+            </dl>
+            <div class="day-plan day-plan-with-photo">
+              <ol class="stop-list" aria-label="Stops for day 4">
+              <li class="stop-row" data-cell="E8">
+                <span class="stop-type">Visit</span>
+                <span class="stop-name">Kamakurakōkō-Mae Station</span>
+                <a class="map-link" href="https://maps.app.goo.gl/jcpzFtrFCLL8r2bp8" target="_blank" rel="noopener noreferrer" aria-label="Open Kamakurakōkō-Mae Station in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="E10">
+                <span class="stop-type">Lunch</span>
+                <span class="stop-name">Numazu Fish Market</span>
+                <a class="map-link" href="https://maps.app.goo.gl/KXb7LSYVyi9JzgjDA" target="_blank" rel="noopener noreferrer" aria-label="Open Numazu Fish Market in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="E11">
+                <span class="stop-type">Visit</span>
+                <span class="stop-name">Tenku no Torii</span>
+                <a class="map-link" href="https://maps.app.goo.gl/EwCZdDzhVZb1PGpT6" target="_blank" rel="noopener noreferrer" aria-label="Open Tenku no Torii in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="E12">
+                <span class="stop-type">Visit</span>
+                <span class="stop-name">Hardoff</span>
+                <a class="map-link" href="https://maps.app.goo.gl/GfbvqjKDyt8c6riX8" target="_blank" rel="noopener noreferrer" aria-label="Open Hardoff in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="E13">
+                <span class="stop-type">Dinner</span>
+                <span class="stop-name">ガスト 富士吉田松山店</span>
+                <a class="map-link" href="https://maps.app.goo.gl/oRVa1GQfVahfbCkj6" target="_blank" rel="noopener noreferrer" aria-label="Open ガスト 富士吉田松山店 in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="E15">
+                <span class="stop-type">Evening</span>
+                <span class="stop-name">Bookoff</span>
+                <a class="map-link" href="https://maps.app.goo.gl/dwEu3WZLw2MW1EBEA" target="_blank" rel="noopener noreferrer" aria-label="Open Bookoff in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="E16">
+                <span class="stop-type">Optional stop</span>
+                <span class="stop-name">Hakone Shrine</span>
+                <a class="map-link" href="https://maps.app.goo.gl/XJaXs3viGa2nfw3v8" target="_blank" rel="noopener noreferrer" aria-label="Open Hakone Shrine in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="E17">
+                <span class="stop-type">Optional meal</span>
+                <span class="stop-name">Yakiniku King</span>
+                <a class="map-link" href="https://maps.app.goo.gl/cP6JxeZ8Qc82NPK37" target="_blank" rel="noopener noreferrer" aria-label="Open Yakiniku King in Google Maps (new tab)">Map</a>
+              </li>
+              </ol>
+              <figure class="day-photo">
+  <img src="images/d4_kamakurakokomae.jpg" alt="Entrance to Kamakurakōkō-Mae Station beside the railway" width="1200" height="486" loading="lazy" decoding="async">
+  <figcaption>Kamakurakōkō-Mae Station</figcaption>
+</figure>
+            </div>
+            <nav class="day-actions" aria-label="Navigation for day 4">
+              <a href="#slide-6" class="day-step">Previous day</a>
+              <a class="day-step day-index-link" href="#itinerary">All dates</a>
+              <a href="#slide-8" class="day-step">Next day</a>
+            </nav>
+          </section>
+          <section class="trip-day" id="slide-8" aria-labelledby="day-5-title" tabindex="-1">
+            <header class="day-heading">
+              <div>
+                <h3 id="day-5-title">Fuji-Q Highland</h3>
+                <p class="day-number">Day 5</p>
+              </div>
+              <time class="day-date" datetime="2026-12-29">Tue, 29 Dec</time>
+            </header>
+            <dl class="day-context">
+              <div><dt>Start</dt><dd data-cell="F5">Fuji</dd></div>
+              <div><dt>Kick-off</dt><dd data-cell="F7"><time datetime="09:00">09:00</time></dd></div>
+              <div class="stay"><dt>Stay</dt><dd data-cell="F14"><span>Fuji</span></dd></div>
+            </dl>
+            <div class="day-plan">
+              <ol class="stop-list" aria-label="Stops for day 5">
+              <li class="stop-row" data-cell="F8">
+                <span class="stop-type">Visit</span>
+                <span class="stop-name">Fuji-Q Highland</span>
+                <a class="map-link" href="https://maps.app.goo.gl/wFpVTU2XvP12yPXf6" target="_blank" rel="noopener noreferrer" aria-label="Open Fuji-Q Highland in Google Maps (new tab)">Map</a>
+              </li>
+              </ol>
+
+            </div>
+            <nav class="day-actions" aria-label="Navigation for day 5">
+              <a href="#slide-7" class="day-step">Previous day</a>
+              <a class="day-step day-index-link" href="#itinerary">All dates</a>
+              <a href="#slide-9" class="day-step">Next day</a>
+            </nav>
+          </section>
+          <section class="trip-day" id="slide-9" aria-labelledby="day-6-title" tabindex="-1">
+            <header class="day-heading">
+              <div>
+                <h3 id="day-6-title">Oide Park and Mountain Harbor</h3>
+                <p class="day-number">Day 6</p>
+              </div>
+              <time class="day-date" datetime="2026-12-30">Wed, 30 Dec</time>
+            </header>
+            <dl class="day-context">
+              <div><dt>Start</dt><dd data-cell="G5">Hakuba</dd></div>
+              <div><dt>Kick-off</dt><dd data-cell="G7"><time datetime="06:00">06:00</time></dd></div>
+              <div class="stay"><dt>Stay</dt><dd data-cell="G14"><span>Hakuba</span></dd></div>
+            </dl>
+            <div class="day-plan">
+              <ol class="stop-list" aria-label="Stops for day 6">
+              <li class="stop-row" data-cell="G10">
+                <span class="stop-type">Visit</span>
+                <span class="stop-name">Oide Park</span>
+                <a class="map-link" href="https://maps.app.goo.gl/ertdowgvNuib7Bwg9" target="_blank" rel="noopener noreferrer" aria-label="Open Oide Park in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="G11">
+                <span class="stop-type">Visit</span>
+                <span class="stop-name">Hakuba Mountain Harbor</span>
+                <a class="map-link" href="https://maps.app.goo.gl/jvWzjydykDR623pS7" target="_blank" rel="noopener noreferrer" aria-label="Open Hakuba Mountain Harbor in Google Maps (new tab)">Map</a>
+              </li>
+              </ol>
+
+            </div>
+            <nav class="day-actions" aria-label="Navigation for day 6">
+              <a href="#slide-8" class="day-step">Previous day</a>
+              <a class="day-step day-index-link" href="#itinerary">All dates</a>
+              <a href="#slide-10" class="day-step">Next day</a>
+            </nav>
+          </section>
+          <section class="trip-day" id="slide-10" aria-labelledby="day-7-title" tabindex="-1">
+            <header class="day-heading">
+              <div>
+                <h3 id="day-7-title">Ski day in Hakuba</h3>
+                <p class="day-number">Day 7</p>
+              </div>
+              <time class="day-date" datetime="2026-12-31">Thu, 31 Dec</time>
+            </header>
+            <dl class="day-context">
+              <div><dt>Start</dt><dd data-cell="H5">Hakuba</dd></div>
+              <div><dt>Kick-off</dt><dd data-cell="H7"><time datetime="10:00">10:00</time></dd></div>
+              <div class="stay"><dt>Stay</dt><dd data-cell="H14"><span>Hakuba</span></dd></div>
+            </dl>
+            <div class="day-plan day-plan-with-photo">
+              <ol class="stop-list" aria-label="Stops for day 7">
+              <li class="stop-row" data-cell="H8">
+                <span class="stop-type">Full day</span>
+                <span class="stop-name">SKI Day</span>
+
+              </li>
+              </ol>
+              <figure class="day-photo">
+  <img src="images/d7_hakuba_ski.jpg" alt="Snow-covered ski slopes in Hakuba Valley" width="1200" height="1600" loading="lazy" decoding="async">
+  <figcaption>Hakuba Valley</figcaption>
+</figure>
+            </div>
+            <nav class="day-actions" aria-label="Navigation for day 7">
+              <a href="#slide-9" class="day-step">Previous day</a>
+              <a class="day-step day-index-link" href="#itinerary">All dates</a>
+              <a href="#slide-11" class="day-step">Next day</a>
+            </nav>
+          </section>
+          <section class="trip-day" id="slide-11" aria-labelledby="day-8-title" tabindex="-1">
+            <header class="day-heading">
+              <div>
+                <h3 id="day-8-title">Hakuba to Ueno</h3>
+                <p class="day-number">Day 8</p>
+              </div>
+              <time class="day-date" datetime="2027-01-01">Fri, 1 Jan</time>
+            </header>
+            <dl class="day-context">
+              <div><dt>Start</dt><dd data-cell="I5">Hakuba</dd></div>
+              <div><dt>Kick-off</dt><dd data-cell="I7"><time datetime="10:00">10:00</time></dd></div>
+              <div class="stay"><dt>Stay</dt><dd data-cell="I14"><span>APA Hotel Ueno-Ekikita</span><a class="map-link" href="https://maps.app.goo.gl/yhpTG85UqzFM5WQ3A" target="_blank" rel="noopener noreferrer" aria-label="Open APA Hotel Ueno-Ekikita in Google Maps (new tab)">Map</a></dd></div>
+            </dl>
+            <div class="day-plan">
+              <ol class="stop-list" aria-label="Stops for day 8">
+              <li class="stop-row" data-cell="I13">
+                <span class="stop-type">Dinner</span>
+                <span class="stop-name">Kyushu Jangara Ramen</span>
+                <a class="map-link" href="https://maps.app.goo.gl/ZPopgUdvxJ3omoRDA" target="_blank" rel="noopener noreferrer" aria-label="Open Kyushu Jangara Ramen in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="I15">
+                <span class="stop-type">Evening</span>
+                <span class="stop-name">Izakaya Street</span>
+                <a class="map-link" href="https://maps.app.goo.gl/6Ue6Xj3zMcof5wcF9" target="_blank" rel="noopener noreferrer" aria-label="Open Izakaya Street in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="I16">
+                <span class="stop-type">Optional stop</span>
+                <span class="stop-name">Eco Town</span>
+                <a class="map-link" href="https://maps.app.goo.gl/VoEWrMJjNtavF56B7" target="_blank" rel="noopener noreferrer" aria-label="Open Eco Town in Google Maps (new tab)">Map</a>
+              </li>
+              </ol>
+
+            </div>
+            <nav class="day-actions" aria-label="Navigation for day 8">
+              <a href="#slide-10" class="day-step">Previous day</a>
+              <a class="day-step day-index-link" href="#itinerary">All dates</a>
+              <a href="#slide-12" class="day-step">Next day</a>
+            </nav>
+          </section>
+          <section class="trip-day" id="slide-12" aria-labelledby="day-9-title" tabindex="-1">
+            <header class="day-heading">
+              <div>
+                <h3 id="day-9-title">Tsukiji, Yanaka and Akihabara</h3>
+                <p class="day-number">Day 9</p>
+              </div>
+              <time class="day-date" datetime="2027-01-02">Sat, 2 Jan</time>
+            </header>
+            <dl class="day-context">
+              <div><dt>Start</dt><dd data-cell="J5">Shibuya</dd></div>
+              <div><dt>Kick-off</dt><dd data-cell="J7"><time datetime="10:00">10:00</time></dd></div>
+              <div class="stay"><dt>Stay</dt><dd data-cell="J14"><span>APA Hotel Ueno-Ekikita</span><a class="map-link" href="https://maps.app.goo.gl/yhpTG85UqzFM5WQ3A" target="_blank" rel="noopener noreferrer" aria-label="Open APA Hotel Ueno-Ekikita in Google Maps (new tab)">Map</a></dd></div>
+            </dl>
+            <div class="day-plan">
+              <ol class="stop-list" aria-label="Stops for day 9">
+              <li class="stop-row" data-cell="J10">
+                <span class="stop-type">Lunch</span>
+                <span class="stop-name">Tsukiji Market</span>
+                <a class="map-link" href="https://maps.app.goo.gl/ZT61ZQjGJnywa7NB9" target="_blank" rel="noopener noreferrer" aria-label="Open Tsukiji Market in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="J11">
+                <span class="stop-type">Visit</span>
+                <span class="stop-name">Yanaka Ginza</span>
+                <a class="map-link" href="https://maps.app.goo.gl/x1ZxoC5qJxSpDp5RA" target="_blank" rel="noopener noreferrer" aria-label="Open Yanaka Ginza in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="J12">
+                <span class="stop-type">Visit</span>
+                <span class="stop-name">Akihabara</span>
+                <a class="map-link" href="https://maps.app.goo.gl/6KpzGYU7yiT9ScbZ9" target="_blank" rel="noopener noreferrer" aria-label="Open Akihabara in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="J13">
+                <span class="stop-type">Dinner</span>
+                <span class="stop-name">有楽町産直横丁</span>
+                <a class="map-link" href="https://maps.app.goo.gl/f8tnK2PEgcmssYMB7" target="_blank" rel="noopener noreferrer" aria-label="Open 有楽町産直横丁 in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="J15">
+                <span class="stop-type">Evening</span>
+                <span class="stop-name">Ameyoko market</span>
+                <a class="map-link" href="https://maps.app.goo.gl/uVenr1h3dhwsovQa9" target="_blank" rel="noopener noreferrer" aria-label="Open Ameyoko market in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="J17">
+                <span class="stop-type">Optional meal</span>
+                <span class="stop-name">Reman kamo to negi</span>
+                <a class="map-link" href="https://maps.app.goo.gl/SGjcDUADnaJYZP6C9" target="_blank" rel="noopener noreferrer" aria-label="Open Reman kamo to negi in Google Maps (new tab)">Map</a>
+              </li>
+              </ol>
+
+            </div>
+            <nav class="day-actions" aria-label="Navigation for day 9">
+              <a href="#slide-11" class="day-step">Previous day</a>
+              <a class="day-step day-index-link" href="#itinerary">All dates</a>
+              <a href="#slide-13" class="day-step">Next day</a>
+            </nav>
+          </section>
+          <section class="trip-day" id="slide-13" aria-labelledby="day-10-title" tabindex="-1">
+            <header class="day-heading">
+              <div>
+                <h3 id="day-10-title">Shibuya to Odaiba</h3>
+                <p class="day-number">Day 10</p>
+              </div>
+              <time class="day-date" datetime="2027-01-03">Sun, 3 Jan</time>
+            </header>
+            <dl class="day-context">
+              <div><dt>Start</dt><dd data-cell="K5">Shibuya</dd></div>
+              <div><dt>Kick-off</dt><dd data-cell="K7"><time datetime="10:00">10:00</time></dd></div>
+              <div class="stay"><dt>Stay</dt><dd data-cell="K14"><span>The OneFive Tokyo Shibuya</span><a class="map-link" href="https://maps.app.goo.gl/BPoHHefzRkXrpK777" target="_blank" rel="noopener noreferrer" aria-label="Open The OneFive Tokyo Shibuya in Google Maps (new tab)">Map</a></dd></div>
+            </dl>
+            <div class="day-plan">
+              <ol class="stop-list" aria-label="Stops for day 10">
+              <li class="stop-row" data-cell="K8">
+                <span class="stop-type">Visit</span>
+                <span class="stop-name">Tokyu Plaza</span>
+                <a class="map-link" href="https://maps.app.goo.gl/o9Av23S21djpCEDA8" target="_blank" rel="noopener noreferrer" aria-label="Open Tokyu Plaza in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="K9">
+                <span class="stop-type">Visit</span>
+                <span class="stop-name">Yebisu Brewery Tokyo</span>
+                <a class="map-link" href="https://maps.app.goo.gl/YkA8dhJEeXZjFeP79" target="_blank" rel="noopener noreferrer" aria-label="Open Yebisu Brewery Tokyo in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="K11">
+                <span class="stop-type">Visit</span>
+                <span class="stop-name">AQUA CiTY Odaiba</span>
+                <a class="map-link" href="https://maps.app.goo.gl/CPUoCwZ1KS5hcoaD7" target="_blank" rel="noopener noreferrer" aria-label="Open AQUA CiTY Odaiba in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="K12">
+                <span class="stop-type">Visit</span>
+                <span class="stop-name">Rainbow Bridge</span>
+                <a class="map-link" href="https://maps.app.goo.gl/847UqecxMoWHaNfE7" target="_blank" rel="noopener noreferrer" aria-label="Open Rainbow Bridge in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="K13">
+                <span class="stop-type">Dinner</span>
+                <span class="stop-name">Drive-in DenDen</span>
+                <a class="map-link" href="https://maps.app.goo.gl/UngE3ov2R38HDddu6" target="_blank" rel="noopener noreferrer" aria-label="Open Drive-in DenDen in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="K15">
+                <span class="stop-type">Evening</span>
+                <span class="stop-name">7-Eleven Tokyo Tower</span>
+                <a class="map-link" href="https://maps.app.goo.gl/isRkZRQjZK4YQdcB6" target="_blank" rel="noopener noreferrer" aria-label="Open 7-Eleven Tokyo Tower in Google Maps (new tab)">Map</a>
+              </li>
+              </ol>
+
+            </div>
+            <nav class="day-actions" aria-label="Navigation for day 10">
+              <a href="#slide-12" class="day-step">Previous day</a>
+              <a class="day-step day-index-link" href="#itinerary">All dates</a>
+              <a href="#slide-14" class="day-step">Next day</a>
+            </nav>
+          </section>
+          <section class="trip-day" id="slide-14" aria-labelledby="day-11-title" tabindex="-1">
+            <header class="day-heading">
+              <div>
+                <h3 id="day-11-title">Shibuya to Narita</h3>
+                <p class="day-number">Day 11</p>
+              </div>
+              <time class="day-date" datetime="2027-01-04">Mon, 4 Jan</time>
+            </header>
+            <dl class="day-context">
+              <div><dt>Start</dt><dd data-cell="L5">Shibuya</dd></div>
+              <div><dt>Kick-off</dt><dd data-cell="L7"><time datetime="10:00">10:00</time></dd></div>
+              <div class="stay"><dt>Stay</dt><dd data-cell="L14"><span>APA Hotel Keisei-Narita Sta.</span><a class="map-link" href="https://maps.app.goo.gl/nrTKN9acm8BWdY7Z6" target="_blank" rel="noopener noreferrer" aria-label="Open APA Hotel Keisei-Narita Sta. in Google Maps (new tab)">Map</a></dd></div>
+            </dl>
+            <div class="day-plan day-plan-with-photo">
+              <ol class="stop-list" aria-label="Stops for day 11">
+              <li class="stop-row" data-cell="L8">
+                <span class="stop-type">Visit</span>
+                <span class="stop-name">Shibuya Center-Gai Street</span>
+                <a class="map-link" href="https://maps.app.goo.gl/VkE9mTJG6NF67YM8A" target="_blank" rel="noopener noreferrer" aria-label="Open Shibuya Center-Gai Street in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="L9">
+                <span class="stop-type">Visit</span>
+                <span class="stop-name">Yuyuichiba</span>
+                <a class="map-link" href="https://maps.app.goo.gl/m1oP5wzN3899AKMT9" target="_blank" rel="noopener noreferrer" aria-label="Open Yuyuichiba in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="L11">
+                <span class="stop-type">Visit</span>
+                <span class="stop-name">Shibuya Crossing</span>
+                <a class="map-link" href="https://maps.app.goo.gl/sLGRCYpyEYn6nAV69" target="_blank" rel="noopener noreferrer" aria-label="Open Shibuya Crossing in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="L12">
+                <span class="stop-type">Visit</span>
+                <span class="stop-name">Cat St</span>
+                <a class="map-link" href="https://maps.app.goo.gl/6h9Rs41i9PNrmZWm8" target="_blank" rel="noopener noreferrer" aria-label="Open Cat St in Google Maps (new tab)">Map</a>
+              </li>
+              <li class="stop-row" data-cell="L13">
+                <span class="stop-type">Dinner</span>
+                <span class="stop-name">Tsukumo Ramen Ebisu Honten</span>
+                <a class="map-link" href="https://maps.app.goo.gl/9HP5wHRGGiAzyT7e9" target="_blank" rel="noopener noreferrer" aria-label="Open Tsukumo Ramen Ebisu Honten in Google Maps (new tab)">Map</a>
+              </li>
+              </ol>
+              <figure class="day-photo">
+  <img src="images/d11_shibuya_crossing.jpg" alt="People crossing outside Shibuya Station" width="1200" height="675" loading="lazy" decoding="async">
+  <figcaption>Shibuya Crossing</figcaption>
+</figure>
+            </div>
+            <nav class="day-actions" aria-label="Navigation for day 11">
+              <a href="#slide-13" class="day-step">Previous day</a>
+              <a class="day-step day-index-link" href="#itinerary">All dates</a>
+              <a href="#slide-15" class="day-step">Next day</a>
+            </nav>
+          </section>
+          <section class="trip-day" id="slide-15" aria-labelledby="day-12-title" tabindex="-1">
+            <header class="day-heading">
+              <div>
+                <h3 id="day-12-title">Narita to Bangkok</h3>
+                <p class="day-number">Day 12</p>
+              </div>
+              <time class="day-date" datetime="2027-01-05">Tue, 5 Jan</time>
+            </header>
+            <dl class="day-context">
+              <div><dt>Start</dt><dd data-cell="M5">Narita</dd></div>
+              <div><dt>Train departure</dt><dd data-cell="M7"><time datetime="06:46">06:46</time></dd></div>
+
+            </dl>
+            <div class="day-plan">
+              <ol class="stop-list" aria-label="Stops for day 12">
+              <li class="stop-row" data-cell="M8">
+                <span class="stop-type">Flight</span>
+                <span class="stop-name">Back to BKK</span>
+
+              </li>
+              </ol>
+
+            </div>
+            <nav class="day-actions" aria-label="Navigation for day 12">
+              <a href="#slide-14" class="day-step">Previous day</a>
+              <a class="day-step day-index-link" href="#itinerary">All dates</a>
+
+            </nav>
+          </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daily Plans, N2:N3. -->
+    <section class="fleet" id="slide-3" aria-labelledby="fleet-title" tabindex="-1">
+      <div class="container fleet-layout">
+        <div class="fleet-intro">
+          <h2 id="fleet-title">Car assignments</h2>
+          <p lang="th">รถเช่าและคนนั่ง</p>
+          <p>4 cars for 17 travelers.</p>
+          <div class="breakfast">
+            <h3>Breakfast options</h3>
+            <p>7-Eleven, Ministop, FamilyMart, Lawson and Yamazaki Daily Store.</p>
+          </div>
+        </div>
+        <ol class="fleet-list" aria-label="Passenger list by car">
+            <li class="fleet-row">
+              <div class="car-id"><h3>Car 1</h3><span>6 passengers</span></div>
+              <div>
+
+                <ul class="passengers" lang="th">
+                  <li>แพ็ค</li> <li>วิน</li> <li>ทราย</li> <li>แอน</li> <li>เอวา</li> <li>ปันคุง</li>
+                </ul>
+              </div>
+            </li>
+            <li class="fleet-row">
+              <div class="car-id"><h3>Car 2</h3><span>2 passengers</span></div>
+              <div>
+                <p class="car-role" lang="th">ขนกระเป๋า</p>
+                <ul class="passengers" lang="th">
+                  <li>ปุ่น</li> <li>ดน</li>
+                </ul>
+              </div>
+            </li>
+            <li class="fleet-row">
+              <div class="car-id"><h3>Car 3</h3><span>5 passengers</span></div>
+              <div>
+
+                <ul class="passengers" lang="th">
+                  <li>โม่</li> <li>นิก</li> <li>ป้อง</li> <li>แม่</li> <li>ปัน</li>
+                </ul>
+              </div>
+            </li>
+            <li class="fleet-row">
+              <div class="car-id"><h3>Car 4</h3><span>4 passengers</span></div>
+              <div>
+
+                <ul class="passengers" lang="th">
+                  <li>เต้</li> <li>ยุ่ง</li> <li>ฟา</li> <li>แต้ว</li>
+                </ul>
+              </div>
+            </li>
+        </ol>
+      </div>
+    </section>
   </main>
 
-  <!-- =====================================================
-       KEYNOTE BOTTOM GLASS NAVIGATION DOCK
-       ===================================================== -->
-  <nav class="deck-controls" aria-label="Slide navigation">
-    <button type="button" class="ctrl-btn" id="prevBtn" aria-label="Previous slide (Left Arrow)" title="Previous Slide (←)">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
-    </button>
-
-    <div class="slide-status-pill" id="statusPill" role="button" tabindex="0" title="Open Slide Overview (G)">
-      <span class="status-count" id="statusCount">01 / 15</span>
-      <span class="status-label" id="statusLabel">Cover · Winter in Japan</span>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Japan winter trip<br><span>25 Dec 2026 to 5 Jan 2027</span></p>
+      <a href="#top">Back to top</a>
     </div>
-
-    <button type="button" class="ctrl-btn" id="nextBtn" aria-label="Next slide (Right Arrow)" title="Next Slide (→)">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
-    </button>
-
-    <div class="ctrl-divider" aria-hidden="true"></div>
-
-    <button type="button" class="ctrl-btn" id="gridBtn" aria-label="All slides overview (G)" title="Slide Sorter Grid (G)">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-    </button>
-
-    <button type="button" class="ctrl-btn active-toggle" id="snowBtn" aria-label="Toggle snowfall ambience (S)" title="Toggle Winter Snow (S)">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
-    </button>
-
-    <button type="button" class="ctrl-btn" id="fullscreenBtn" aria-label="Toggle fullscreen presentation (F)" title="Fullscreen 16:9 (F)">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
-    </button>
-  </nav>
-
-  <!-- =====================================================
-       SLIDE SORTER DRAWER (PRESS G OR CLICK COUNTER)
-       ===================================================== -->
-  <aside class="grid-drawer" id="gridDrawer" aria-label="Slide overview grid">
-    <div class="grid-drawer-header">
-      <h2>All Slides · Winter in Japan (15)</h2>
-      <button type="button" class="ctrl-btn" id="closeGridBtn" aria-label="Close slide overview">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-    <div class="sorter-cards" id="sorterCards"></div>
-  </aside>
-
-  <script src="app.js"></script>
+  </footer>
 </body>
 </html>
