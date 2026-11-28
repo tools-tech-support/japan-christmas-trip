@@ -660,6 +660,23 @@ figcaption {
   min-block-size: 84px;
 }
 
+@media (width > 40rem) {
+  .stop-list {
+    gap: 0;
+    --stop-divider: color-mix(in oklab, var(--leg-ink) 30%, var(--color-rule));
+    --place-backdrop-opacity: 0.27;
+    border: var(--rule-hair) solid var(--stop-divider);
+  }
+
+  .stop-row {
+    border: 0;
+  }
+
+  .stop-row + .stop-row {
+    border-block-start: var(--rule-hair) solid var(--stop-divider);
+  }
+}
+
 .stop-backdrop {
   position: absolute;
   z-index: -1;
