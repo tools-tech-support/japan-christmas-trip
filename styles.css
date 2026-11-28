@@ -639,7 +639,8 @@ figcaption {
 }
 
 .stop-list {
-  border-block-start: var(--rule-hair) solid var(--color-rule);
+  display: grid;
+  gap: var(--space-xs);
 }
 
 .stop-row {
@@ -650,7 +651,7 @@ figcaption {
   column-gap: var(--space-sm);
   min-block-size: 60px;
   padding: var(--space-xs) var(--space-sm);
-  border-block-end: var(--rule-hair) solid var(--color-rule);
+  border: var(--rule-hair) solid var(--color-rule);
 }
 
 .stop-with-photo {
