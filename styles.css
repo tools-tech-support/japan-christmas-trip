@@ -21,6 +21,19 @@
   --color-accent-2: oklch(81% 0.16 82);
   --color-accent-ink: oklch(99.5% 0.003 250);
   --color-focus: var(--color-accent);
+  --color-line-shinjuku: oklch(45% 0.19 264);
+  --color-line-shinjuku-tint: oklch(94% 0.03 264);
+  --color-line-fuji: oklch(43% 0.115 154);
+  --color-line-fuji-tint: oklch(94% 0.04 154);
+  --color-line-hakuba: oklch(44% 0.10 226);
+  --color-line-hakuba-tint: oklch(94% 0.035 225);
+  --color-line-tokyo: oklch(45% 0.135 33);
+  --color-line-tokyo-tint: oklch(94% 0.04 34);
+  --color-line-narita: oklch(44% 0.105 74);
+  --color-line-narita-tint: oklch(94% 0.06 83);
+  --leg-ink: var(--color-line-shinjuku);
+  --leg-tint: var(--color-line-shinjuku-tint);
+  --place-backdrop-opacity: 0.31;
   --font-body: "Chivo Mono", "Noto Sans Thai", ui-monospace, monospace;
   --text-xs: 0.8125rem;
   --text-sm: 0.875rem;
@@ -441,6 +454,26 @@ figcaption {
   align-items: start;
 }
 
+[data-leg="fuji"] {
+  --leg-ink: var(--color-line-fuji);
+  --leg-tint: var(--color-line-fuji-tint);
+}
+
+[data-leg="hakuba"] {
+  --leg-ink: var(--color-line-hakuba);
+  --leg-tint: var(--color-line-hakuba-tint);
+}
+
+[data-leg="tokyo"] {
+  --leg-ink: var(--color-line-tokyo);
+  --leg-tint: var(--color-line-tokyo-tint);
+}
+
+[data-leg="narita"] {
+  --leg-ink: var(--color-line-narita);
+  --leg-tint: var(--color-line-narita-tint);
+}
+
 .date-nav {
   border: var(--rule-bar) solid var(--color-ink);
   background: var(--color-paper-3);
@@ -458,12 +491,16 @@ figcaption {
 }
 
 .date-link {
+  --focus-ring: var(--leg-ink);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-xs);
   min-block-size: var(--tap-size);
   padding: var(--space-xs) var(--space-md);
+  border-inline-start: var(--space-2xs) solid var(--leg-ink);
+  background: var(--leg-tint);
+  color: var(--leg-ink);
   font-size: var(--text-sm);
   text-decoration: none;
   white-space: nowrap;
@@ -478,14 +515,16 @@ figcaption {
   font-size: var(--text-xs);
 }
 
-.date-link:hover {
-  color: var(--color-ink);
-  background: var(--color-paper-2);
+.date-link:hover,
+.date-link:active {
+  color: var(--leg-ink);
+  background: var(--color-paper-3);
+  text-decoration: underline;
 }
 
 .date-link[aria-current="location"] {
   color: var(--color-accent-ink);
-  background: var(--color-accent);
+  background: var(--leg-ink);
 }
 
 .date-link[aria-current="location"] span {
@@ -510,8 +549,11 @@ figcaption {
 }
 
 .trip-day {
-  padding-block-start: var(--space-lg);
-  border-block-start: var(--rule-bar) solid var(--color-ink);
+  --focus-ring: var(--leg-ink);
+  padding: var(--space-lg);
+  border: var(--rule-hair) solid var(--leg-ink);
+  border-block-start-width: var(--space-2xs);
+  background: var(--color-paper-3);
 }
 
 .trip-day + .trip-day {
@@ -519,7 +561,8 @@ figcaption {
 }
 
 .trip-day:target {
-  border-block-start-color: var(--color-accent);
+  outline: var(--rule-hair) solid var(--leg-ink);
+  outline-offset: 1px;
 }
 
 .day-heading {
@@ -538,7 +581,9 @@ figcaption {
 .day-date {
   flex: none;
   padding: var(--space-2xs) var(--space-xs);
-  border: var(--rule-hair) solid var(--color-ink);
+  border: var(--rule-hair) solid var(--leg-ink);
+  background: var(--leg-tint);
+  color: var(--leg-ink);
   font-size: var(--text-sm);
   font-weight: 500;
   white-space: nowrap;
@@ -550,7 +595,7 @@ figcaption {
   gap: var(--space-sm) var(--space-md);
   margin-block: var(--space-lg);
   padding: var(--space-sm) var(--space-md);
-  background: var(--color-paper-2);
+  background: var(--leg-tint);
 }
 
 .day-context:has(.stay) {
@@ -604,8 +649,29 @@ figcaption {
   align-items: center;
   column-gap: var(--space-sm);
   min-block-size: 60px;
-  padding-block: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
   border-block-end: var(--rule-hair) solid var(--color-rule);
+}
+
+.stop-with-photo {
+  position: relative;
+  isolation: isolate;
+  min-block-size: 84px;
+}
+
+.stop-backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  opacity: var(--place-backdrop-opacity);
+  pointer-events: none;
+}
+
+.stop-backdrop--sign {
+  object-position: center 4%;
 }
 
 .stop-type {
@@ -613,6 +679,10 @@ figcaption {
   color: var(--color-muted);
   font-size: var(--text-xs);
   font-weight: 500;
+}
+
+.stop-with-photo .stop-type {
+  color: var(--color-ink-2);
 }
 
 .stop-name {
@@ -633,15 +703,19 @@ figcaption {
   min-block-size: var(--tap-size);
   min-inline-size: 3rem;
   padding: var(--space-2xs) var(--space-xs);
-  color: var(--color-accent);
+  border: var(--rule-hair) solid var(--leg-ink);
+  background: var(--leg-tint);
+  color: var(--leg-ink);
   font-size: var(--text-sm);
   font-weight: 500;
+  text-decoration: none;
   white-space: nowrap;
 }
 
-.map-link:hover {
-  background: var(--color-paper-2);
-  color: var(--color-accent-hover);
+.map-link:hover,
+.map-link:active {
+  background: var(--leg-ink);
+  color: var(--color-accent-ink);
 }
 
 .day-photo {
@@ -668,9 +742,27 @@ figcaption {
   display: inline-flex;
   align-items: center;
   min-block-size: var(--tap-size);
+  padding-inline: var(--space-xs);
+  border: var(--rule-hair) solid var(--leg-ink);
+  background: var(--leg-tint);
+  color: var(--leg-ink);
   font-size: var(--text-sm);
   font-weight: 500;
+  text-decoration: none;
   white-space: nowrap;
+}
+
+.day-step:hover,
+.day-step:active,
+.day-step--next {
+  background: var(--leg-ink);
+  color: var(--color-accent-ink);
+}
+
+.day-step--next:hover,
+.day-step--next:active {
+  background: var(--leg-tint);
+  color: var(--leg-ink);
 }
 
 .day-actions a:last-child {
@@ -937,6 +1029,10 @@ figcaption {
     min-block-size: 52px;
   }
 
+  .trip-day {
+    padding: var(--space-sm);
+  }
+
   .day-heading {
     flex-wrap: wrap;
   }
@@ -955,6 +1051,7 @@ figcaption {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas: "kind map" "place map";
     row-gap: var(--space-2xs);
+    padding-inline: var(--space-xs);
   }
 
   .day-photo img {
@@ -969,6 +1066,12 @@ figcaption {
   .footer-inner {
     flex-wrap: wrap;
     gap: var(--space-xs) var(--space-lg);
+  }
+}
+
+@media (forced-colors: active) {
+  .stop-backdrop {
+    visibility: hidden;
   }
 }
 

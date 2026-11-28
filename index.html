@@ -108,46 +108,46 @@
           <nav class="date-nav" aria-label="Itinerary dates">
             <p class="date-nav-title">Choose a date</p>
             <ol class="date-list">
-              <li><a class="date-link" href="#slide-4" aria-label="Day 1, 25 Dec 2026, Shinjuku arrival">
+              <li><a class="date-link" href="#slide-4" data-leg="shinjuku" aria-label="Day 1, 25 Dec 2026, Shinjuku arrival">
                 <time datetime="2026-12-25">25 Dec</time><span>Day 1</span>
               </a></li>
-              <li><a class="date-link" href="#slide-5" aria-label="Day 2, 26 Dec 2026, Meiji Jingu and Nakano">
+              <li><a class="date-link" href="#slide-5" data-leg="shinjuku" aria-label="Day 2, 26 Dec 2026, Meiji Jingu and Nakano">
                 <time datetime="2026-12-26">26 Dec</time><span>Day 2</span>
               </a></li>
-              <li><a class="date-link" href="#slide-6" aria-label="Day 3, 27 Dec 2026, Gōtokuji and Setagaya">
+              <li><a class="date-link" href="#slide-6" data-leg="shinjuku" aria-label="Day 3, 27 Dec 2026, Gōtokuji and Setagaya">
                 <time datetime="2026-12-27">27 Dec</time><span>Day 3</span>
               </a></li>
-              <li><a class="date-link" href="#slide-7" aria-label="Day 4, 28 Dec 2026, Kamakura, Numazu and Fuji">
+              <li><a class="date-link" href="#slide-7" data-leg="fuji" aria-label="Day 4, 28 Dec 2026, Kamakura, Numazu and Fuji">
                 <time datetime="2026-12-28">28 Dec</time><span>Day 4</span>
               </a></li>
-              <li><a class="date-link" href="#slide-8" aria-label="Day 5, 29 Dec 2026, Fuji-Q Highland">
+              <li><a class="date-link" href="#slide-8" data-leg="fuji" aria-label="Day 5, 29 Dec 2026, Fuji-Q Highland">
                 <time datetime="2026-12-29">29 Dec</time><span>Day 5</span>
               </a></li>
-              <li><a class="date-link" href="#slide-9" aria-label="Day 6, 30 Dec 2026, Oide Park and Mountain Harbor">
+              <li><a class="date-link" href="#slide-9" data-leg="hakuba" aria-label="Day 6, 30 Dec 2026, Oide Park and Mountain Harbor">
                 <time datetime="2026-12-30">30 Dec</time><span>Day 6</span>
               </a></li>
-              <li><a class="date-link" href="#slide-10" aria-label="Day 7, 31 Dec 2026, Ski day in Hakuba">
+              <li><a class="date-link" href="#slide-10" data-leg="hakuba" aria-label="Day 7, 31 Dec 2026, Ski day in Hakuba">
                 <time datetime="2026-12-31">31 Dec</time><span>Day 7</span>
               </a></li>
-              <li><a class="date-link" href="#slide-11" aria-label="Day 8, 1 Jan 2027, Hakuba to Ueno">
+              <li><a class="date-link" href="#slide-11" data-leg="tokyo" aria-label="Day 8, 1 Jan 2027, Hakuba to Ueno">
                 <time datetime="2027-01-01">1 Jan</time><span>Day 8</span>
               </a></li>
-              <li><a class="date-link" href="#slide-12" aria-label="Day 9, 2 Jan 2027, Tsukiji, Yanaka and Akihabara">
+              <li><a class="date-link" href="#slide-12" data-leg="tokyo" aria-label="Day 9, 2 Jan 2027, Tsukiji, Yanaka and Akihabara">
                 <time datetime="2027-01-02">2 Jan</time><span>Day 9</span>
               </a></li>
-              <li><a class="date-link" href="#slide-13" aria-label="Day 10, 3 Jan 2027, Shibuya to Odaiba">
+              <li><a class="date-link" href="#slide-13" data-leg="tokyo" aria-label="Day 10, 3 Jan 2027, Shibuya to Odaiba">
                 <time datetime="2027-01-03">3 Jan</time><span>Day 10</span>
               </a></li>
-              <li><a class="date-link" href="#slide-14" aria-label="Day 11, 4 Jan 2027, Shibuya to Narita">
+              <li><a class="date-link" href="#slide-14" data-leg="tokyo" aria-label="Day 11, 4 Jan 2027, Shibuya to Narita">
                 <time datetime="2027-01-04">4 Jan</time><span>Day 11</span>
               </a></li>
-              <li><a class="date-link" href="#slide-15" aria-label="Day 12, 5 Jan 2027, Narita to Bangkok">
+              <li><a class="date-link" href="#slide-15" data-leg="narita" aria-label="Day 12, 5 Jan 2027, Narita to Bangkok">
                 <time datetime="2027-01-05">5 Jan</time><span>Day 12</span>
               </a></li>
             </ol>
           </nav>
           <div class="trip-days">
-          <section class="trip-day" id="slide-4" aria-labelledby="day-1-title" tabindex="-1">
+          <section class="trip-day" id="slide-4" data-leg="shinjuku" aria-labelledby="day-1-title" tabindex="-1">
             <header class="day-heading">
               <div>
                 <h3 id="day-1-title">Shinjuku arrival</h3>
@@ -167,12 +167,15 @@
                 <span class="stop-name">Just Landed</span>
 
               </li>
-              <li class="stop-row" data-cell="B10">
+              <li class="stop-row stop-with-photo" data-cell="B10">
+                <!-- Numazuko’s storefront artwork from its press release https://www.atpress.ne.jp/news/74509 -->
+                <img class="stop-backdrop stop-backdrop--sign" src="images/numazuko-shinjuku.webp" width="668" height="377" loading="lazy" decoding="async" alt="">
                 <span class="stop-type">Lunch</span>
                 <span class="stop-name">Kaiten Sushi Numazuko</span>
                 <a class="map-link" href="https://maps.app.goo.gl/eaM1MhwqgPfg2JgD8" target="_blank" rel="noopener noreferrer" aria-label="Open Kaiten Sushi Numazuko in Google Maps (new tab)">Map</a>
               </li>
-              <li class="stop-row" data-cell="B11">
+              <li class="stop-row stop-with-photo" data-cell="B11">
+                <img class="stop-backdrop" src="images/d1_suga_shrine.jpg" width="1024" height="768" loading="lazy" decoding="async" alt="">
                 <span class="stop-type">Visit</span>
                 <span class="stop-name">Suga Shrine</span>
                 <a class="map-link" href="https://maps.app.goo.gl/3i8wYf9FDNj5vaeq6" target="_blank" rel="noopener noreferrer" aria-label="Open Suga Shrine in Google Maps (new tab)">Map</a>
@@ -203,10 +206,10 @@
             <nav class="day-actions" aria-label="Navigation for day 1">
 
               <a class="day-step day-index-link" href="#itinerary">All dates</a>
-              <a href="#slide-5" class="day-step">Next day</a>
+              <a href="#slide-5" class="day-step day-step--next">Next day</a>
             </nav>
           </section>
-          <section class="trip-day" id="slide-5" aria-labelledby="day-2-title" tabindex="-1">
+          <section class="trip-day" id="slide-5" data-leg="shinjuku" aria-labelledby="day-2-title" tabindex="-1">
             <header class="day-heading">
               <div>
                 <h3 id="day-2-title">Meiji Jingu and Nakano</h3>
@@ -221,12 +224,14 @@
             </dl>
             <div class="day-plan day-plan-with-photo">
               <ol class="stop-list" aria-label="Stops for day 2">
-              <li class="stop-row" data-cell="C8">
+              <li class="stop-row stop-with-photo" data-cell="C8">
+                <img class="stop-backdrop" src="images/d2_meiji_jingu.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="">
                 <span class="stop-type">Visit</span>
                 <span class="stop-name">Meiji Jingu</span>
                 <a class="map-link" href="https://maps.app.goo.gl/JojL5qm7VQjhTKz46" target="_blank" rel="noopener noreferrer" aria-label="Open Meiji Jingu in Google Maps (new tab)">Map</a>
               </li>
-              <li class="stop-row" data-cell="C9">
+              <li class="stop-row stop-with-photo" data-cell="C9">
+                <img class="stop-backdrop" src="images/d2_nakano_broadway.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="">
                 <span class="stop-type">Visit</span>
                 <span class="stop-name">Nakano Broadway</span>
                 <a class="map-link" href="https://maps.app.goo.gl/phpTY8MLf9ZxQDdR7" target="_blank" rel="noopener noreferrer" aria-label="Open Nakano Broadway in Google Maps (new tab)">Map</a>
@@ -236,12 +241,14 @@
                 <span class="stop-name">Break</span>
 
               </li>
-              <li class="stop-row" data-cell="C13">
+              <li class="stop-row stop-with-photo" data-cell="C13">
+                <img class="stop-backdrop" src="images/d2_izakaya_norengai.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="">
                 <span class="stop-type">Dinner</span>
                 <span class="stop-name">Hobo Shinjuku Norengai</span>
                 <a class="map-link" href="https://maps.app.goo.gl/aZFskGvDVScCS3ws7" target="_blank" rel="noopener noreferrer" aria-label="Open Hobo Shinjuku Norengai in Google Maps (new tab)">Map</a>
               </li>
-              <li class="stop-row" data-cell="C15">
+              <li class="stop-row stop-with-photo" data-cell="C15">
+                <img class="stop-backdrop" src="images/d1_omoide_yokocho.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="">
                 <span class="stop-type">Evening</span>
                 <span class="stop-name">Omoide Yokocho Memory Lane</span>
                 <a class="map-link" href="https://maps.app.goo.gl/uqyS8jV7gTr8BRqd9" target="_blank" rel="noopener noreferrer" aria-label="Open Omoide Yokocho Memory Lane in Google Maps (new tab)">Map</a>
@@ -260,10 +267,10 @@
             <nav class="day-actions" aria-label="Navigation for day 2">
               <a href="#slide-4" class="day-step">Previous day</a>
               <a class="day-step day-index-link" href="#itinerary">All dates</a>
-              <a href="#slide-6" class="day-step">Next day</a>
+              <a href="#slide-6" class="day-step day-step--next">Next day</a>
             </nav>
           </section>
-          <section class="trip-day" id="slide-6" aria-labelledby="day-3-title" tabindex="-1">
+          <section class="trip-day" id="slide-6" data-leg="shinjuku" aria-labelledby="day-3-title" tabindex="-1">
             <header class="day-heading">
               <div>
                 <h3 id="day-3-title">Gōtokuji and Setagaya</h3>
@@ -278,12 +285,14 @@
             </dl>
             <div class="day-plan">
               <ol class="stop-list" aria-label="Stops for day 3">
-              <li class="stop-row" data-cell="D8">
+              <li class="stop-row stop-with-photo" data-cell="D8">
+                <img class="stop-backdrop" src="images/d3_gotokuji.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="">
                 <span class="stop-type">Visit</span>
                 <span class="stop-name">Gōtokuji Temple</span>
                 <a class="map-link" href="https://maps.app.goo.gl/wHt31g1WPKdY9tV48" target="_blank" rel="noopener noreferrer" aria-label="Open Gōtokuji Temple in Google Maps (new tab)">Map</a>
               </li>
-              <li class="stop-row" data-cell="D9">
+              <li class="stop-row stop-with-photo" data-cell="D9">
+                <img class="stop-backdrop" src="images/d3_carrot_tower.jpg" width="800" height="1200" loading="lazy" decoding="async" alt="">
                 <span class="stop-type">Visit</span>
                 <span class="stop-name">Carrot Tower</span>
                 <a class="map-link" href="https://maps.app.goo.gl/qw7MgFb8Hn3K9RKF7" target="_blank" rel="noopener noreferrer" aria-label="Open Carrot Tower in Google Maps (new tab)">Map</a>
@@ -298,7 +307,8 @@
                 <span class="stop-name">Sangenjaya Gorilla Building</span>
                 <a class="map-link" href="https://maps.app.goo.gl/y7daGzRxoegexqSF6" target="_blank" rel="noopener noreferrer" aria-label="Open Sangenjaya Gorilla Building in Google Maps (new tab)">Map</a>
               </li>
-              <li class="stop-row" data-cell="D12">
+              <li class="stop-row stop-with-photo" data-cell="D12">
+                <img class="stop-backdrop" src="images/d3_shimokitazawa.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="">
                 <span class="stop-type">Visit</span>
                 <span class="stop-name">Shimokitazawa</span>
                 <a class="map-link" href="https://maps.app.goo.gl/HqQhbjeddb6edAqA8" target="_blank" rel="noopener noreferrer" aria-label="Open Shimokitazawa in Google Maps (new tab)">Map</a>
@@ -308,7 +318,8 @@
                 <span class="stop-name">Yatai Rāmen Shunya Chan</span>
                 <a class="map-link" href="https://maps.app.goo.gl/3WkvaFJfmqJ8Hj9G8" target="_blank" rel="noopener noreferrer" aria-label="Open Yatai Rāmen Shunya Chan in Google Maps (new tab)">Map</a>
               </li>
-              <li class="stop-row" data-cell="D15">
+              <li class="stop-row stop-with-photo" data-cell="D15">
+                <img class="stop-backdrop" src="images/d2_golden_gai.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="">
                 <span class="stop-type">Evening</span>
                 <span class="stop-name">Shinjuku Golden-Gai</span>
                 <a class="map-link" href="https://maps.app.goo.gl/uD9NAsGjKLaQ4rLQA" target="_blank" rel="noopener noreferrer" aria-label="Open Shinjuku Golden-Gai in Google Maps (new tab)">Map</a>
@@ -324,10 +335,10 @@
             <nav class="day-actions" aria-label="Navigation for day 3">
               <a href="#slide-5" class="day-step">Previous day</a>
               <a class="day-step day-index-link" href="#itinerary">All dates</a>
-              <a href="#slide-7" class="day-step">Next day</a>
+              <a href="#slide-7" class="day-step day-step--next">Next day</a>
             </nav>
           </section>
-          <section class="trip-day" id="slide-7" aria-labelledby="day-4-title" tabindex="-1">
+          <section class="trip-day" id="slide-7" data-leg="fuji" aria-labelledby="day-4-title" tabindex="-1">
             <header class="day-heading">
               <div>
                 <h3 id="day-4-title">Kamakura, Numazu and Fuji</h3>
@@ -342,12 +353,14 @@
             </dl>
             <div class="day-plan day-plan-with-photo">
               <ol class="stop-list" aria-label="Stops for day 4">
-              <li class="stop-row" data-cell="E8">
+              <li class="stop-row stop-with-photo" data-cell="E8">
+                <img class="stop-backdrop" src="images/d4_kamakurakokomae.jpg" width="1200" height="486" loading="lazy" decoding="async" alt="">
                 <span class="stop-type">Visit</span>
                 <span class="stop-name">Kamakurakōkō-Mae Station</span>
                 <a class="map-link" href="https://maps.app.goo.gl/jcpzFtrFCLL8r2bp8" target="_blank" rel="noopener noreferrer" aria-label="Open Kamakurakōkō-Mae Station in Google Maps (new tab)">Map</a>
               </li>
-              <li class="stop-row" data-cell="E10">
+              <li class="stop-row stop-with-photo" data-cell="E10">
+                <img class="stop-backdrop" src="images/d4_numazu_market.jpg" width="1010" height="1200" loading="lazy" decoding="async" alt="">
                 <span class="stop-type">Lunch</span>
                 <span class="stop-name">Numazu Fish Market</span>
                 <a class="map-link" href="https://maps.app.goo.gl/KXb7LSYVyi9JzgjDA" target="_blank" rel="noopener noreferrer" aria-label="Open Numazu Fish Market in Google Maps (new tab)">Map</a>
@@ -372,7 +385,8 @@
                 <span class="stop-name">Bookoff</span>
                 <a class="map-link" href="https://maps.app.goo.gl/dwEu3WZLw2MW1EBEA" target="_blank" rel="noopener noreferrer" aria-label="Open Bookoff in Google Maps (new tab)">Map</a>
               </li>
-              <li class="stop-row" data-cell="E16">
+              <li class="stop-row stop-with-photo" data-cell="E16">
+                <img class="stop-backdrop" src="images/d4_hakone_shrine.jpg" width="1200" height="646" loading="lazy" decoding="async" alt="">
                 <span class="stop-type">Optional stop</span>
                 <span class="stop-name">Hakone Shrine</span>
                 <a class="map-link" href="https://maps.app.goo.gl/XJaXs3viGa2nfw3v8" target="_blank" rel="noopener noreferrer" aria-label="Open Hakone Shrine in Google Maps (new tab)">Map</a>
@@ -391,10 +405,10 @@
             <nav class="day-actions" aria-label="Navigation for day 4">
               <a href="#slide-6" class="day-step">Previous day</a>
               <a class="day-step day-index-link" href="#itinerary">All dates</a>
-              <a href="#slide-8" class="day-step">Next day</a>
+              <a href="#slide-8" class="day-step day-step--next">Next day</a>
             </nav>
           </section>
-          <section class="trip-day" id="slide-8" aria-labelledby="day-5-title" tabindex="-1">
+          <section class="trip-day" id="slide-8" data-leg="fuji" aria-labelledby="day-5-title" tabindex="-1">
             <header class="day-heading">
               <div>
                 <h3 id="day-5-title">Fuji-Q Highland</h3>
@@ -409,7 +423,8 @@
             </dl>
             <div class="day-plan">
               <ol class="stop-list" aria-label="Stops for day 5">
-              <li class="stop-row" data-cell="F8">
+              <li class="stop-row stop-with-photo" data-cell="F8">
+                <img class="stop-backdrop" src="images/d5_fujiq_highland.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="">
                 <span class="stop-type">Visit</span>
                 <span class="stop-name">Fuji-Q Highland</span>
                 <a class="map-link" href="https://maps.app.goo.gl/wFpVTU2XvP12yPXf6" target="_blank" rel="noopener noreferrer" aria-label="Open Fuji-Q Highland in Google Maps (new tab)">Map</a>
@@ -420,10 +435,10 @@
             <nav class="day-actions" aria-label="Navigation for day 5">
               <a href="#slide-7" class="day-step">Previous day</a>
               <a class="day-step day-index-link" href="#itinerary">All dates</a>
-              <a href="#slide-9" class="day-step">Next day</a>
+              <a href="#slide-9" class="day-step day-step--next">Next day</a>
             </nav>
           </section>
-          <section class="trip-day" id="slide-9" aria-labelledby="day-6-title" tabindex="-1">
+          <section class="trip-day" id="slide-9" data-leg="hakuba" aria-labelledby="day-6-title" tabindex="-1">
             <header class="day-heading">
               <div>
                 <h3 id="day-6-title">Oide Park and Mountain Harbor</h3>
@@ -438,12 +453,14 @@
             </dl>
             <div class="day-plan">
               <ol class="stop-list" aria-label="Stops for day 6">
-              <li class="stop-row" data-cell="G10">
+              <li class="stop-row stop-with-photo" data-cell="G10">
+                <img class="stop-backdrop" src="images/d6_oide_park.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="">
                 <span class="stop-type">Visit</span>
                 <span class="stop-name">Oide Park</span>
                 <a class="map-link" href="https://maps.app.goo.gl/ertdowgvNuib7Bwg9" target="_blank" rel="noopener noreferrer" aria-label="Open Oide Park in Google Maps (new tab)">Map</a>
               </li>
-              <li class="stop-row" data-cell="G11">
+              <li class="stop-row stop-with-photo" data-cell="G11">
+                <img class="stop-backdrop" src="images/d6_hakuba_harbor.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="">
                 <span class="stop-type">Visit</span>
                 <span class="stop-name">Hakuba Mountain Harbor</span>
                 <a class="map-link" href="https://maps.app.goo.gl/jvWzjydykDR623pS7" target="_blank" rel="noopener noreferrer" aria-label="Open Hakuba Mountain Harbor in Google Maps (new tab)">Map</a>
@@ -454,10 +471,10 @@
             <nav class="day-actions" aria-label="Navigation for day 6">
               <a href="#slide-8" class="day-step">Previous day</a>
               <a class="day-step day-index-link" href="#itinerary">All dates</a>
-              <a href="#slide-10" class="day-step">Next day</a>
+              <a href="#slide-10" class="day-step day-step--next">Next day</a>
             </nav>
           </section>
-          <section class="trip-day" id="slide-10" aria-labelledby="day-7-title" tabindex="-1">
+          <section class="trip-day" id="slide-10" data-leg="hakuba" aria-labelledby="day-7-title" tabindex="-1">
             <header class="day-heading">
               <div>
                 <h3 id="day-7-title">Ski day in Hakuba</h3>
@@ -472,7 +489,8 @@
             </dl>
             <div class="day-plan day-plan-with-photo">
               <ol class="stop-list" aria-label="Stops for day 7">
-              <li class="stop-row" data-cell="H8">
+              <li class="stop-row stop-with-photo" data-cell="H8">
+                <img class="stop-backdrop" src="images/d7_hakuba_ski.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="">
                 <span class="stop-type">Full day</span>
                 <span class="stop-name">SKI Day</span>
 
@@ -486,10 +504,10 @@
             <nav class="day-actions" aria-label="Navigation for day 7">
               <a href="#slide-9" class="day-step">Previous day</a>
               <a class="day-step day-index-link" href="#itinerary">All dates</a>
-              <a href="#slide-11" class="day-step">Next day</a>
+              <a href="#slide-11" class="day-step day-step--next">Next day</a>
             </nav>
           </section>
-          <section class="trip-day" id="slide-11" aria-labelledby="day-8-title" tabindex="-1">
+          <section class="trip-day" id="slide-11" data-leg="tokyo" aria-labelledby="day-8-title" tabindex="-1">
             <header class="day-heading">
               <div>
                 <h3 id="day-8-title">Hakuba to Ueno</h3>
@@ -525,10 +543,10 @@
             <nav class="day-actions" aria-label="Navigation for day 8">
               <a href="#slide-10" class="day-step">Previous day</a>
               <a class="day-step day-index-link" href="#itinerary">All dates</a>
-              <a href="#slide-12" class="day-step">Next day</a>
+              <a href="#slide-12" class="day-step day-step--next">Next day</a>
             </nav>
           </section>
-          <section class="trip-day" id="slide-12" aria-labelledby="day-9-title" tabindex="-1">
+          <section class="trip-day" id="slide-12" data-leg="tokyo" aria-labelledby="day-9-title" tabindex="-1">
             <header class="day-heading">
               <div>
                 <h3 id="day-9-title">Tsukiji, Yanaka and Akihabara</h3>
@@ -543,27 +561,32 @@
             </dl>
             <div class="day-plan">
               <ol class="stop-list" aria-label="Stops for day 9">
-              <li class="stop-row" data-cell="J10">
+              <li class="stop-row stop-with-photo" data-cell="J10">
+                <img class="stop-backdrop" src="images/d9_tsukiji.jpg" width="1200" height="772" loading="lazy" decoding="async" alt="">
                 <span class="stop-type">Lunch</span>
                 <span class="stop-name">Tsukiji Market</span>
                 <a class="map-link" href="https://maps.app.goo.gl/ZT61ZQjGJnywa7NB9" target="_blank" rel="noopener noreferrer" aria-label="Open Tsukiji Market in Google Maps (new tab)">Map</a>
               </li>
-              <li class="stop-row" data-cell="J11">
+              <li class="stop-row stop-with-photo" data-cell="J11">
+                <img class="stop-backdrop" src="images/d9_yanaka_ginza.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="">
                 <span class="stop-type">Visit</span>
                 <span class="stop-name">Yanaka Ginza</span>
                 <a class="map-link" href="https://maps.app.goo.gl/x1ZxoC5qJxSpDp5RA" target="_blank" rel="noopener noreferrer" aria-label="Open Yanaka Ginza in Google Maps (new tab)">Map</a>
               </li>
-              <li class="stop-row" data-cell="J12">
+              <li class="stop-row stop-with-photo" data-cell="J12">
+                <img class="stop-backdrop" src="images/d9_akihabara.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="">
                 <span class="stop-type">Visit</span>
                 <span class="stop-name">Akihabara</span>
                 <a class="map-link" href="https://maps.app.goo.gl/6KpzGYU7yiT9ScbZ9" target="_blank" rel="noopener noreferrer" aria-label="Open Akihabara in Google Maps (new tab)">Map</a>
               </li>
-              <li class="stop-row" data-cell="J13">
+              <li class="stop-row stop-with-photo" data-cell="J13">
+                <img class="stop-backdrop" src="images/d9_yurakucho.jpg" width="1200" height="901" loading="lazy" decoding="async" alt="">
                 <span class="stop-type">Dinner</span>
                 <span class="stop-name">有楽町産直横丁</span>
                 <a class="map-link" href="https://maps.app.goo.gl/f8tnK2PEgcmssYMB7" target="_blank" rel="noopener noreferrer" aria-label="Open 有楽町産直横丁 in Google Maps (new tab)">Map</a>
               </li>
-              <li class="stop-row" data-cell="J15">
+              <li class="stop-row stop-with-photo" data-cell="J15">
+                <img class="stop-backdrop" src="images/d9_ameyoko.jpg" width="1200" height="851" loading="lazy" decoding="async" alt="">
                 <span class="stop-type">Evening</span>
                 <span class="stop-name">Ameyoko market</span>
                 <a class="map-link" href="https://maps.app.goo.gl/uVenr1h3dhwsovQa9" target="_blank" rel="noopener noreferrer" aria-label="Open Ameyoko market in Google Maps (new tab)">Map</a>
@@ -579,10 +602,10 @@
             <nav class="day-actions" aria-label="Navigation for day 9">
               <a href="#slide-11" class="day-step">Previous day</a>
               <a class="day-step day-index-link" href="#itinerary">All dates</a>
-              <a href="#slide-13" class="day-step">Next day</a>
+              <a href="#slide-13" class="day-step day-step--next">Next day</a>
             </nav>
           </section>
-          <section class="trip-day" id="slide-13" aria-labelledby="day-10-title" tabindex="-1">
+          <section class="trip-day" id="slide-13" data-leg="tokyo" aria-labelledby="day-10-title" tabindex="-1">
             <header class="day-heading">
               <div>
                 <h3 id="day-10-title">Shibuya to Odaiba</h3>
@@ -597,12 +620,14 @@
             </dl>
             <div class="day-plan">
               <ol class="stop-list" aria-label="Stops for day 10">
-              <li class="stop-row" data-cell="K8">
+              <li class="stop-row stop-with-photo" data-cell="K8">
+                <img class="stop-backdrop" src="images/d10_tokyu_plaza.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="">
                 <span class="stop-type">Visit</span>
                 <span class="stop-name">Tokyu Plaza</span>
                 <a class="map-link" href="https://maps.app.goo.gl/o9Av23S21djpCEDA8" target="_blank" rel="noopener noreferrer" aria-label="Open Tokyu Plaza in Google Maps (new tab)">Map</a>
               </li>
-              <li class="stop-row" data-cell="K9">
+              <li class="stop-row stop-with-photo" data-cell="K9">
+                <img class="stop-backdrop" src="images/d10_yebisu_brewery.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="">
                 <span class="stop-type">Visit</span>
                 <span class="stop-name">Yebisu Brewery Tokyo</span>
                 <a class="map-link" href="https://maps.app.goo.gl/YkA8dhJEeXZjFeP79" target="_blank" rel="noopener noreferrer" aria-label="Open Yebisu Brewery Tokyo in Google Maps (new tab)">Map</a>
@@ -612,7 +637,8 @@
                 <span class="stop-name">AQUA CiTY Odaiba</span>
                 <a class="map-link" href="https://maps.app.goo.gl/CPUoCwZ1KS5hcoaD7" target="_blank" rel="noopener noreferrer" aria-label="Open AQUA CiTY Odaiba in Google Maps (new tab)">Map</a>
               </li>
-              <li class="stop-row" data-cell="K12">
+              <li class="stop-row stop-with-photo" data-cell="K12">
+                <img class="stop-backdrop" src="images/d10_rainbow_bridge.jpg" width="1200" height="676" loading="lazy" decoding="async" alt="">
                 <span class="stop-type">Visit</span>
                 <span class="stop-name">Rainbow Bridge</span>
                 <a class="map-link" href="https://maps.app.goo.gl/847UqecxMoWHaNfE7" target="_blank" rel="noopener noreferrer" aria-label="Open Rainbow Bridge in Google Maps (new tab)">Map</a>
@@ -633,10 +659,10 @@
             <nav class="day-actions" aria-label="Navigation for day 10">
               <a href="#slide-12" class="day-step">Previous day</a>
               <a class="day-step day-index-link" href="#itinerary">All dates</a>
-              <a href="#slide-14" class="day-step">Next day</a>
+              <a href="#slide-14" class="day-step day-step--next">Next day</a>
             </nav>
           </section>
-          <section class="trip-day" id="slide-14" aria-labelledby="day-11-title" tabindex="-1">
+          <section class="trip-day" id="slide-14" data-leg="tokyo" aria-labelledby="day-11-title" tabindex="-1">
             <header class="day-heading">
               <div>
                 <h3 id="day-11-title">Shibuya to Narita</h3>
@@ -651,7 +677,8 @@
             </dl>
             <div class="day-plan day-plan-with-photo">
               <ol class="stop-list" aria-label="Stops for day 11">
-              <li class="stop-row" data-cell="L8">
+              <li class="stop-row stop-with-photo" data-cell="L8">
+                <img class="stop-backdrop" src="images/d11_center_gai.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="">
                 <span class="stop-type">Visit</span>
                 <span class="stop-name">Shibuya Center-Gai Street</span>
                 <a class="map-link" href="https://maps.app.goo.gl/VkE9mTJG6NF67YM8A" target="_blank" rel="noopener noreferrer" aria-label="Open Shibuya Center-Gai Street in Google Maps (new tab)">Map</a>
@@ -661,12 +688,14 @@
                 <span class="stop-name">Yuyuichiba</span>
                 <a class="map-link" href="https://maps.app.goo.gl/m1oP5wzN3899AKMT9" target="_blank" rel="noopener noreferrer" aria-label="Open Yuyuichiba in Google Maps (new tab)">Map</a>
               </li>
-              <li class="stop-row" data-cell="L11">
+              <li class="stop-row stop-with-photo" data-cell="L11">
+                <img class="stop-backdrop" src="images/d11_shibuya_crossing.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="">
                 <span class="stop-type">Visit</span>
                 <span class="stop-name">Shibuya Crossing</span>
                 <a class="map-link" href="https://maps.app.goo.gl/sLGRCYpyEYn6nAV69" target="_blank" rel="noopener noreferrer" aria-label="Open Shibuya Crossing in Google Maps (new tab)">Map</a>
               </li>
-              <li class="stop-row" data-cell="L12">
+              <li class="stop-row stop-with-photo" data-cell="L12">
+                <img class="stop-backdrop" src="images/d11_cat_street.jpg" width="1200" height="797" loading="lazy" decoding="async" alt="">
                 <span class="stop-type">Visit</span>
                 <span class="stop-name">Cat St</span>
                 <a class="map-link" href="https://maps.app.goo.gl/6h9Rs41i9PNrmZWm8" target="_blank" rel="noopener noreferrer" aria-label="Open Cat St in Google Maps (new tab)">Map</a>
@@ -685,10 +714,10 @@
             <nav class="day-actions" aria-label="Navigation for day 11">
               <a href="#slide-13" class="day-step">Previous day</a>
               <a class="day-step day-index-link" href="#itinerary">All dates</a>
-              <a href="#slide-15" class="day-step">Next day</a>
+              <a href="#slide-15" class="day-step day-step--next">Next day</a>
             </nav>
           </section>
-          <section class="trip-day" id="slide-15" aria-labelledby="day-12-title" tabindex="-1">
+          <section class="trip-day" id="slide-15" data-leg="narita" aria-labelledby="day-12-title" tabindex="-1">
             <header class="day-heading">
               <div>
                 <h3 id="day-12-title">Narita to Bangkok</h3>
