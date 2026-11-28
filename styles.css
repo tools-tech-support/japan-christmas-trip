@@ -2229,6 +2229,31 @@ button {
     font-size: 11px;
   }
 
+  .terminal-board-cols,
+  .terminal-board-row {
+    grid-template-columns: 48px minmax(0, 1fr) 78px;
+    gap: 6px;
+    padding-inline: 10px;
+  }
+
+  .terminal-board-row .flap-row,
+  .terminal-board-row .board-dest {
+    gap: 2px;
+    flex-wrap: nowrap;
+  }
+
+  .terminal-board-row .flap-tile--sm {
+    min-width: 14px;
+    height: 21px;
+    padding-inline: 2px;
+    font-size: 10px;
+  }
+
+  .terminal-board-row .status-badge {
+    font-size: 9.5px;
+    gap: 5px;
+  }
+
   .hero-thumbs {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
