@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Rebuild data/itinerary.json from index.html.
+"""Rebuild data/itinerary.json from agenda.html.
 
 Reads every day section and stop of the daily board, follows each Google Maps
 short link (maps.app.goo.gl) to read the place's coordinates, and writes the
-file the Trip Map (map.html) loads. Run it after editing the agenda:
+file the Trip Map (index.html, the home page) loads. Run it after editing the agenda:
 
     python3 tools/build_itinerary.py
 
@@ -44,7 +44,7 @@ def text(s):
 
 
 def main():
-    h = (ROOT / "index.html").read_text(encoding="utf-8")
+    h = (ROOT / "agenda.html").read_text(encoding="utf-8")
     starts = [m for m in re.finditer(r'<section class="trip-day" id="(slide-\d+)"', h)]
     days = []
     for k, m in enumerate(starts):

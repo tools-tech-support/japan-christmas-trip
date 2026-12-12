@@ -11,5 +11,17 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/map",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/map.html",
+      "destination": "/",
+      "permanent": false
+    }
   ]
 }
