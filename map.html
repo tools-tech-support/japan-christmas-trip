@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Trip Map · Winter in Japan 2026/27</title>
+  <meta name="description" content="Day-by-day trip map for Tokyo, Mount Fuji and Hakuba: each day's stops on the map, plus saved places to eat and visit nearby.">
+  <meta name="theme-color" content="#0e0f11">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Trip Map">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E0F11'/%3E%3Crect x='10' y='16' width='20' height='32' rx='4' fill='%23F4F4F2'/%3E%3Crect x='34' y='16' width='20' height='32' rx='4' fill='%23FF5B1F'/%3E%3Cline x1='10' y1='32' x2='54' y2='32' stroke='%230E0F11' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="map.css">
+  <script>
+    try { var t = localStorage.getItem('jct-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script src="map.js" defer></script>
+</head>
+<body class="tm-body">
+  <div class="tm-app">
+    <header class="tm-header">
+      <a class="wordmark" href="./" aria-label="Back to the departure board">
+        <span class="flap-row" aria-hidden="true"><span class="flap-tile flap-tile--sm flap-tile--light">J</span><span class="flap-tile flap-tile--sm flap-tile--light">P</span></span>
+        <span class="tm-wordmark-text">Japan 26/27</span>
+      </a>
+      <div class="tm-header-title" aria-hidden="true">
+        <span class="flap-row"><span class="flap-tile flap-tile--sm">M</span><span class="flap-tile flap-tile--sm">A</span><span class="flap-tile flap-tile--sm">P</span></span>
+      </div>
+      <div class="tm-header-controls">
+        <span class="clock-pill tm-clock" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="tm-clock">--:-- JST</span></span>
+        <a class="icon-btn" href="./#itinerary" aria-label="Open the daily board" title="Daily board">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+        </a>
+        <button type="button" class="icon-btn" id="tm-theme" aria-label="Switch to light mode" title="Toggle theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <aside class="tm-side" aria-label="Trip days">
+      <div class="tm-side-head">
+        <span class="section-kicker tm-kicker">Gate board</span>
+        <p class="tm-side-sub">Pick a day to see its stops on the map, then switch to Nearby for saved places around them.</p>
+      </div>
+      <ol class="tm-days" id="tm-days" role="list"></ol>
+    </aside>
+
+    <main class="tm-map-wrap" id="main">
+      <div id="tm-map" class="tm-map" role="application" aria-label="Trip map"></div>
+      <div class="tm-map-tools">
+        <button type="button" class="tm-fab" id="tm-fit" aria-label="Show the whole day" title="Show the whole day">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        </button>
+        <button type="button" class="tm-fab" id="tm-locate" aria-label="Show my location" title="Show my location" aria-pressed="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
+        </button>
+      </div>
+      <div class="tm-toast" id="tm-toast" role="status" aria-live="polite" hidden></div>
+    </main>
+
+    <section class="tm-sheet" id="tm-sheet" data-snap="half" aria-label="Day details">
+      <button type="button" class="tm-sheet-handle" id="tm-sheet-handle" aria-label="Expand or collapse the day panel"><span></span></button>
+      <div class="tm-panel" id="tm-panel">
+        <div class="tm-panel-head">
+          <div class="tm-panel-title">
+            <span class="flap-row" id="tm-panel-flap" aria-hidden="true"></span>
+            <div class="tm-panel-title-text">
+              <h1 id="tm-day-title">Loading…</h1>
+              <p id="tm-day-meta" class="tm-day-meta"></p>
+            </div>
+          </div>
+          <div class="tm-seg" role="tablist" aria-label="What to show">
+            <button type="button" role="tab" id="tm-tab-plan" aria-selected="true" aria-controls="tm-view-plan">On schedule <span class="tm-count" id="tm-count-plan"></span></button>
+            <button type="button" role="tab" id="tm-tab-near" aria-selected="false" aria-controls="tm-view-near">Nearby <span class="tm-count" id="tm-count-near"></span></button>
+          </div>
+        </div>
+        <div class="tm-panel-body">
+          <div id="tm-view-plan" role="tabpanel" aria-labelledby="tm-tab-plan">
+            <ol class="tm-stops" id="tm-stops"></ol>
+          </div>
+          <div id="tm-view-near" role="tabpanel" aria-labelledby="tm-tab-near" hidden>
+            <div class="tm-filters">
+              <div class="tm-filter-row" role="group" aria-label="Search around">
+                <span class="tm-filter-label">Around</span>
+                <button type="button" class="tm-chip" data-center="day" aria-pressed="true">Day's stops</button>
+                <button type="button" class="tm-chip" data-center="me" aria-pressed="false">Me</button>
+                <span class="tm-filter-sep" aria-hidden="true"></span>
+                <span class="tm-filter-label">Within</span>
+                <span id="tm-radius" class="tm-radius" role="group" aria-label="Distance"></span>
+              </div>
+              <div class="tm-filter-row tm-cats" id="tm-cats" role="group" aria-label="Saved category"></div>
+            </div>
+            <ol class="tm-near" id="tm-near"></ol>
+            <p class="tm-empty" id="tm-near-empty" hidden></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
