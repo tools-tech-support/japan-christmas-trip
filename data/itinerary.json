@@ -1,0 +1,755 @@
+{
+ "days": [
+  {
+   "n": 1,
+   "slide": "slide-4",
+   "date": "2026-12-25",
+   "title": "Shinjuku arrival",
+   "gate": "GATE 01 · SHINJUKU",
+   "route": "NRT -> TYO",
+   "start": "Shinjuku",
+   "kickoff": "10:00",
+   "stay": {
+    "name": "Premier Hotel Cabin Shinjuku",
+    "lat": 35.697258,
+    "lng": 139.70204,
+    "map": "https://maps.app.goo.gl/qFybzKWNPLEGMEuY6"
+   },
+   "stops": [
+    {
+     "seq": "01",
+     "type": "Arrival",
+     "kind": "transit",
+     "name": "Just Landed",
+     "note": "Touchdown Tokyo -> Shinjuku Base",
+     "map": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "seq": "02",
+     "type": "Lunch",
+     "kind": "meal",
+     "name": "Kaiten Sushi Numazuko",
+     "note": "Shinjuku conveyor-belt seafood lunch",
+     "map": "https://maps.app.goo.gl/eaM1MhwqgPfg2JgD8",
+     "lat": 35.6903855,
+     "lng": 139.7031488
+    },
+    {
+     "seq": "03",
+     "type": "Visit",
+     "kind": "visit",
+     "name": "Suga Shrine",
+     "note": "Famous red-railing shrine stairs",
+     "map": "https://maps.app.goo.gl/3i8wYf9FDNj5vaeq6",
+     "lat": 35.6852851,
+     "lng": 139.7224783
+    },
+    {
+     "seq": "04",
+     "type": "Visit",
+     "kind": "visit",
+     "name": "7-Eleven Yoyogi Station",
+     "note": null,
+     "map": "https://maps.app.goo.gl/FdjSebtShoZF9rTB8",
+     "lat": 35.681581,
+     "lng": 139.7034007
+    },
+    {
+     "seq": "05",
+     "type": "Dinner",
+     "kind": "meal",
+     "name": "昼だけうなぎ屋 池袋店",
+     "note": "Ikebukuro charcoal-grilled unagi",
+     "map": "https://maps.app.goo.gl/dpn6xGzTNeg94LMn6",
+     "lat": 35.7264426,
+     "lng": 139.7114184
+    },
+    {
+     "seq": "06",
+     "type": "Evening",
+     "kind": "evening",
+     "name": "Gyoko-dori Avenue",
+     "note": "Tokyo Station winter avenue stroll",
+     "map": "https://maps.app.goo.gl/89nWdKTetsJkTctf8",
+     "lat": 35.6822345,
+     "lng": 139.7621512
+    },
+    {
+     "seq": "07",
+     "type": "Optional stop",
+     "kind": "visit",
+     "name": "Meiji Jingu Gaien",
+     "note": null,
+     "map": "https://maps.app.goo.gl/AsWTCJkbA3FwQZux6",
+     "lat": 35.6754399,
+     "lng": 139.7182668
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "slide": "slide-5",
+   "date": "2026-12-26",
+   "title": "Meiji Jingu and Nakano",
+   "gate": "GATE 02 · SHINJUKU",
+   "route": "TYO -> NKN",
+   "start": "Shinjuku",
+   "kickoff": "10:00",
+   "stay": {
+    "name": "Premier Hotel Cabin Shinjuku",
+    "lat": 35.697258,
+    "lng": 139.70204,
+    "map": "https://maps.app.goo.gl/qFybzKWNPLEGMEuY6"
+   },
+   "stops": [
+    {
+     "seq": "01",
+     "type": "Visit",
+     "kind": "visit",
+     "name": "Meiji Jingu",
+     "note": "Harajuku forested cedar sanctuary",
+     "map": "https://maps.app.goo.gl/JojL5qm7VQjhTKz46",
+     "lat": 35.6763976,
+     "lng": 139.6993259
+    },
+    {
+     "seq": "02",
+     "type": "Visit",
+     "kind": "visit",
+     "name": "Nakano Broadway",
+     "note": "Retro collectibles, watches & anime floors",
+     "map": "https://maps.app.goo.gl/phpTY8MLf9ZxQDdR7",
+     "lat": 35.7092475,
+     "lng": 139.6656524
+    },
+    {
+     "seq": "03",
+     "type": "Break",
+     "kind": "evening",
+     "name": "Break",
+     "note": null,
+     "map": null,
+     "lat": null,
+     "lng": null
+    },
+    {
+     "seq": "04",
+     "type": "Dinner",
+     "kind": "meal",
+     "name": "Hobo Shinjuku Norengai",
+     "note": "Multi-house shokudo & izakaya courtyard",
+     "map": "https://maps.app.goo.gl/aZFskGvDVScCS3ws7",
+     "lat": 35.6941118,
+     "lng": 139.7047611
+    },
+    {
+     "seq": "05",
+     "type": "Evening",
+     "kind": "evening",
+     "name": "Omoide Yokocho Memory Lane",
+     "note": "Atmospheric yakitori lantern alley",
+     "map": "https://maps.app.goo.gl/uqyS8jV7gTr8BRqd9",
+     "lat": 35.6927011,
+     "lng": 139.6995778
+    },
+    {
+     "seq": "06",
+     "type": "Optional stop",
+     "kind": "visit",
+     "name": "Uonami Fish Bar",
+     "note": null,
+     "map": "https://maps.app.goo.gl/eKm4ur31YKg11uus9",
+     "lat": 35.7266089,
+     "lng": 139.6952222
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "slide": "slide-6",
+   "date": "2026-12-27",
+   "title": "Gōtokuji and Setagaya",
+   "gate": "GATE 03 · SETAGAYA",
+   "route": "TYO -> STG",
+   "start": "Shinjuku",
+   "kickoff": "10:00",
+   "stay": {
+    "name": "Premier Hotel Cabin Shinjuku",
+    "lat": 35.697258,
+    "lng": 139.70204,
+    "map": "https://maps.app.goo.gl/qFybzKWNPLEGMEuY6"
+   },
+   "stops": [
+    {
+     "seq": "01",
+     "type": "Visit",
+     "kind": "visit",
+     "name": "Gōtokuji Temple",
+     "note": "Thousands of beckoning lucky cats",
+     "map": "https://maps.app.goo.gl/wHt31g1WPKdY9tV48",
+     "lat": 35.6488124,
+     "lng": 139.647481
+    },
+    {
+     "seq": "02",
+     "type": "Visit",
+     "kind": "visit",
+     "name": "Carrot Tower",
+     "note": "Free observation lounge in Sangenjaya",
+     "map": "https://maps.app.goo.gl/qw7MgFb8Hn3K9RKF7",
+     "lat": 35.6436933,
+     "lng": 139.669292
+    },
+    {
+     "seq": "03",
+     "type": "Lunch",
+     "kind": "meal",
+     "name": "Bistro Apollon",
+     "note": null,
+     "map": "https://maps.app.goo.gl/xja3CowQWgbz6iwt8",
+     "lat": 35.6502686,
+     "lng": 139.6852673
+    },
+    {
+     "seq": "04",
+     "type": "Visit",
+     "kind": "visit",
+     "name": "Sangenjaya Gorilla Building",
+     "note": null,
+     "map": "https://maps.app.goo.gl/y7daGzRxoegexqSF6",
+     "lat": 35.6475857,
+     "lng": 139.6691456
+    },
+    {
+     "seq": "05",
+     "type": "Visit",
+     "kind": "visit",
+     "name": "Shimokitazawa",
+     "note": "Vintage shops, vinyl & coffee lanes",
+     "map": "https://maps.app.goo.gl/HqQhbjeddb6edAqA8",
+     "lat": 35.6606242,
+     "lng": 139.6672418
+    },
+    {
+     "seq": "06",
+     "type": "Dinner",
+     "kind": "meal",
+     "name": "Yatai Rāmen Shunya Chan",
+     "note": null,
+     "map": "https://maps.app.goo.gl/3WkvaFJfmqJ8Hj9G8",
+     "lat": 35.6413986,
+     "lng": 139.2858327
+    },
+    {
+     "seq": "07",
+     "type": "Evening",
+     "kind": "evening",
+     "name": "Shinjuku Golden-Gai",
+     "note": "Six narrow lanes of cozy night bars",
+     "map": "https://maps.app.goo.gl/uD9NAsGjKLaQ4rLQA",
+     "lat": 35.6941118,
+     "lng": 139.7047611
+    },
+    {
+     "seq": "08",
+     "type": "Optional stop",
+     "kind": "visit",
+     "name": "Flea Market",
+     "note": null,
+     "map": "https://maps.app.goo.gl/UMNNrjjxmhHQ7X7D7",
+     "lat": 35.5949798,
+     "lng": 139.7430414
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "slide": "slide-7",
+   "date": "2026-12-28",
+   "title": "Kamakura, Numazu and Fuji",
+   "gate": "GATE 04 · COAST & FUJI",
+   "route": "TYO -> FUJ",
+   "start": "Fuji",
+   "kickoff": "09:00",
+   "stay": {
+    "name": "Fuji premium hotel",
+    "lat": 35.4646808,
+    "lng": 138.8037121,
+    "map": "https://maps.app.goo.gl/ZYFZ4FstW7B2Hy3PA?g_st=al"
+   },
+   "stops": [
+    {
+     "seq": "01",
+     "type": "Visit",
+     "kind": "visit",
+     "name": "Kamakurakōkō-Mae Station",
+     "note": "Iconic coastal rail & Pacific view",
+     "map": "https://maps.app.goo.gl/jcpzFtrFCLL8r2bp8",
+     "lat": 35.3067242,
+     "lng": 139.5005569
+    },
+    {
+     "seq": "02",
+     "type": "Lunch",
+     "kind": "meal",
+     "name": "Numazu Fish Market",
+     "note": "Fresh Suruga Bay port market lunch",
+     "map": "https://maps.app.goo.gl/KXb7LSYVyi9JzgjDA",
+     "lat": 35.082589,
+     "lng": 138.8572971
+    },
+    {
+     "seq": "03",
+     "type": "Visit",
+     "kind": "visit",
+     "name": "Tenku no Torii",
+     "note": "Sky-frame torii overlooking Fujiyoshida",
+     "map": "https://maps.app.goo.gl/EwCZdDzhVZb1PGpT6",
+     "lat": 35.5347129,
+     "lng": 138.7777561
+    },
+    {
+     "seq": "04",
+     "type": "Visit",
+     "kind": "visit",
+     "name": "Hardoff",
+     "note": "Secondhand treasure & retro gear hunt",
+     "map": "https://maps.app.goo.gl/GfbvqjKDyt8c6riX8",
+     "lat": 35.4890089,
+     "lng": 138.7641639
+    },
+    {
+     "seq": "05",
+     "type": "Dinner",
+     "kind": "meal",
+     "name": "ガスト 富士吉田松山店",
+     "note": null,
+     "map": "https://maps.app.goo.gl/oRVa1GQfVahfbCkj6",
+     "lat": 35.482594,
+     "lng": 138.7794482
+    },
+    {
+     "seq": "06",
+     "type": "Evening",
+     "kind": "evening",
+     "name": "Bookoff",
+     "note": "Books, retro games & CDs evening browse",
+     "map": "https://maps.app.goo.gl/dwEu3WZLw2MW1EBEA",
+     "lat": 35.4869159,
+     "lng": 138.7852795
+    },
+    {
+     "seq": "07",
+     "type": "Optional stop",
+     "kind": "visit",
+     "name": "Hakone Shrine",
+     "note": null,
+     "map": "https://maps.app.goo.gl/XJaXs3viGa2nfw3v8",
+     "lat": 35.2048263,
+     "lng": 139.0253782
+    },
+    {
+     "seq": "08",
+     "type": "Optional meal",
+     "kind": "meal",
+     "name": "Yakiniku King",
+     "note": null,
+     "map": "https://maps.app.goo.gl/cP6JxeZ8Qc82NPK37",
+     "lat": 35.4776304,
+     "lng": 138.8093269
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "slide": "slide-8",
+   "date": "2026-12-29",
+   "title": "Fuji-Q Highland",
+   "gate": "GATE 05 · MT. FUJI",
+   "route": "FUJ -> FJQ",
+   "start": "Fuji",
+   "kickoff": "09:00",
+   "stay": {
+    "name": "Fuji",
+    "lat": null,
+    "lng": null,
+    "map": null
+   },
+   "stops": [
+    {
+     "seq": "01",
+     "type": "Visit",
+     "kind": "visit",
+     "name": "Fuji-Q Highland",
+     "note": "Full-day rides beneath snow-capped Mt. Fuji; rest before 06:00 Hakuba drive",
+     "map": "https://maps.app.goo.gl/wFpVTU2XvP12yPXf6",
+     "lat": 35.4869467,
+     "lng": 138.7805511
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "slide": "slide-9",
+   "date": "2026-12-30",
+   "title": "Oide Park and Mountain Harbor",
+   "gate": "GATE 06 · HAKUBA ALPS",
+   "route": "FUJ -> HKB",
+   "start": "Hakuba",
+   "kickoff": "06:00",
+   "stay": {
+    "name": "Hakuba",
+    "lat": null,
+    "lng": null,
+    "map": null
+   },
+   "stops": [
+    {
+     "seq": "01",
+     "type": "Visit",
+     "kind": "visit",
+     "name": "Oide Park",
+     "note": "06:00 convoy arrival · bridge & Alps reflection",
+     "map": "https://maps.app.goo.gl/ertdowgvNuib7Bwg9",
+     "lat": 36.6964439,
+     "lng": 137.8737366
+    },
+    {
+     "seq": "02",
+     "type": "Visit",
+     "kind": "visit",
+     "name": "Hakuba Mountain Harbor",
+     "note": "Iwatake gondola summit bakery & snow deck",
+     "map": "https://maps.app.goo.gl/jvWzjydykDR623pS7",
+     "lat": 36.7168238,
+     "lng": 137.8587891
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "slide": "slide-10",
+   "date": "2026-12-31",
+   "title": "Ski day in Hakuba",
+   "gate": "GATE 07 · NYE ALPINE",
+   "route": "HKB -> SKI",
+   "start": "Hakuba",
+   "kickoff": "10:00",
+   "stay": {
+    "name": "Hakuba",
+    "lat": null,
+    "lng": null,
+    "map": null
+   },
+   "stops": [
+    {
+     "seq": "01",
+     "type": "Full day",
+     "kind": "transit",
+     "name": "SKI Day",
+     "note": "All-day powder session & New Year's Eve in Hakuba",
+     "map": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "slide": "slide-11",
+   "date": "2027-01-01",
+   "title": "Hakuba to Ueno",
+   "gate": "GATE 08 · NEW YEAR",
+   "route": "HKB -> UEN",
+   "start": "Hakuba",
+   "kickoff": "10:00",
+   "stay": {
+    "name": "APA Hotel Ueno-Ekikita",
+    "lat": 35.715951,
+    "lng": 139.7804047,
+    "map": "https://maps.app.goo.gl/yhpTG85UqzFM5WQ3A"
+   },
+   "stops": [
+    {
+     "seq": "01",
+     "type": "Dinner",
+     "kind": "meal",
+     "name": "Kyushu Jangara Ramen",
+     "note": "Rich Hakata-style tonkotsu dinner",
+     "map": "https://maps.app.goo.gl/ZPopgUdvxJ3omoRDA",
+     "lat": 35.6696379,
+     "lng": 139.7033883
+    },
+    {
+     "seq": "02",
+     "type": "Evening",
+     "kind": "evening",
+     "name": "Izakaya Street",
+     "note": "Lively Ueno rail-side yakitori & drinks",
+     "map": "https://maps.app.goo.gl/6Ue6Xj3zMcof5wcF9",
+     "lat": 35.6430831,
+     "lng": 139.670455
+    },
+    {
+     "seq": "03",
+     "type": "Optional stop",
+     "kind": "visit",
+     "name": "Eco Town",
+     "note": null,
+     "map": "https://maps.app.goo.gl/VoEWrMJjNtavF56B7",
+     "lat": 35.6629268,
+     "lng": 139.352671
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "slide": "slide-12",
+   "date": "2027-01-02",
+   "title": "Tsukiji, Yanaka and Akihabara",
+   "gate": "GATE 09 · EAST TOKYO",
+   "route": "UEN -> AKB",
+   "start": "Shibuya",
+   "kickoff": "10:00",
+   "stay": {
+    "name": "APA Hotel Ueno-Ekikita",
+    "lat": 35.715951,
+    "lng": 139.7804047,
+    "map": "https://maps.app.goo.gl/yhpTG85UqzFM5WQ3A"
+   },
+   "stops": [
+    {
+     "seq": "01",
+     "type": "Lunch",
+     "kind": "meal",
+     "name": "Tsukiji Market",
+     "note": "Otoro, tamagoyaki & matcha street stalls",
+     "map": "https://maps.app.goo.gl/ZT61ZQjGJnywa7NB9",
+     "lat": 35.6649565,
+     "lng": 139.7709747
+    },
+    {
+     "seq": "02",
+     "type": "Visit",
+     "kind": "visit",
+     "name": "Yanaka Ginza",
+     "note": "Shitamachi atmosphere & local croquettes",
+     "map": "https://maps.app.goo.gl/x1ZxoC5qJxSpDp5RA",
+     "lat": 35.7276934,
+     "lng": 139.7657232
+    },
+    {
+     "seq": "03",
+     "type": "Visit",
+     "kind": "visit",
+     "name": "Akihabara",
+     "note": "Electronics, retro games & figure towers",
+     "map": "https://maps.app.goo.gl/6KpzGYU7yiT9ScbZ9",
+     "lat": 35.7022589,
+     "lng": 139.7744733
+    },
+    {
+     "seq": "04",
+     "type": "Dinner",
+     "kind": "meal",
+     "name": "有楽町産直横丁",
+     "note": "Regional Japanese dishes under Yurakucho tracks",
+     "map": "https://maps.app.goo.gl/f8tnK2PEgcmssYMB7",
+     "lat": 35.6722281,
+     "lng": 139.7603095
+    },
+    {
+     "seq": "05",
+     "type": "Evening",
+     "kind": "evening",
+     "name": "Ameyoko market",
+     "note": null,
+     "map": "https://maps.app.goo.gl/uVenr1h3dhwsovQa9",
+     "lat": 35.7090028,
+     "lng": 139.7746259
+    },
+    {
+     "seq": "06",
+     "type": "Optional meal",
+     "kind": "meal",
+     "name": "Reman kamo to negi",
+     "note": null,
+     "map": "https://maps.app.goo.gl/SGjcDUADnaJYZP6C9",
+     "lat": 35.7083768,
+     "lng": 139.7752537
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "slide": "slide-13",
+   "date": "2027-01-03",
+   "title": "Shibuya to Odaiba",
+   "gate": "GATE 10 · BAYFRONT",
+   "route": "SHB -> ODB",
+   "start": "Shibuya",
+   "kickoff": "10:00",
+   "stay": {
+    "name": "The OneFive Tokyo Shibuya",
+    "lat": 35.6642795,
+    "lng": 139.700112,
+    "map": "https://maps.app.goo.gl/BPoHHefzRkXrpK777"
+   },
+   "stops": [
+    {
+     "seq": "01",
+     "type": "Visit",
+     "kind": "visit",
+     "name": "Tokyu Plaza",
+     "note": "Mirrored geometric escalator & rooftop",
+     "map": "https://maps.app.goo.gl/o9Av23S21djpCEDA8",
+     "lat": 35.6683935,
+     "lng": 139.7047092
+    },
+    {
+     "seq": "02",
+     "type": "Visit",
+     "kind": "visit",
+     "name": "Yebisu Brewery Tokyo",
+     "note": "Historic brewery museum & taproom",
+     "map": "https://maps.app.goo.gl/YkA8dhJEeXZjFeP79",
+     "lat": 35.6429178,
+     "lng": 139.7144118
+    },
+    {
+     "seq": "03",
+     "type": "Visit",
+     "kind": "visit",
+     "name": "AQUA CiTY Odaiba",
+     "note": "Waterfront dining & Statue of Liberty view",
+     "map": "https://maps.app.goo.gl/CPUoCwZ1KS5hcoaD7",
+     "lat": 35.627819,
+     "lng": 139.773568
+    },
+    {
+     "seq": "04",
+     "type": "Visit",
+     "kind": "visit",
+     "name": "Rainbow Bridge",
+     "note": null,
+     "map": "https://maps.app.goo.gl/847UqecxMoWHaNfE7",
+     "lat": 35.6365639,
+     "lng": 139.7631443
+    },
+    {
+     "seq": "05",
+     "type": "Dinner",
+     "kind": "meal",
+     "name": "Drive-in DenDen",
+     "note": null,
+     "map": "https://maps.app.goo.gl/UngE3ov2R38HDddu6",
+     "lat": 35.711549,
+     "lng": 139.7977024
+    },
+    {
+     "seq": "06",
+     "type": "Evening",
+     "kind": "evening",
+     "name": "7-Eleven Tokyo Tower",
+     "note": "Iconic street corner framing Tokyo Tower",
+     "map": "https://maps.app.goo.gl/isRkZRQjZK4YQdcB6",
+     "lat": 35.6530736,
+     "lng": 139.7452978
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "slide": "slide-14",
+   "date": "2027-01-04",
+   "title": "Shibuya to Narita",
+   "gate": "GATE 11 · FINALE",
+   "route": "SHB -> NRT",
+   "start": "Shibuya",
+   "kickoff": "10:00",
+   "stay": {
+    "name": "APA Hotel Keisei-Narita Sta.",
+    "lat": 35.7768105,
+    "lng": 140.3167816,
+    "map": "https://maps.app.goo.gl/nrTKN9acm8BWdY7Z6"
+   },
+   "stops": [
+    {
+     "seq": "01",
+     "type": "Visit",
+     "kind": "visit",
+     "name": "Shibuya Center-Gai Street",
+     "note": "Shopping, sneakers & Shibuya heart",
+     "map": "https://maps.app.goo.gl/VkE9mTJG6NF67YM8A",
+     "lat": 35.6600456,
+     "lng": 139.6997833
+    },
+    {
+     "seq": "02",
+     "type": "Visit",
+     "kind": "visit",
+     "name": "Yuyuichiba",
+     "note": null,
+     "map": "https://maps.app.goo.gl/m1oP5wzN3899AKMT9",
+     "lat": 35.7722321,
+     "lng": 139.8279114
+    },
+    {
+     "seq": "03",
+     "type": "Visit",
+     "kind": "visit",
+     "name": "Shibuya Crossing",
+     "note": "Final afternoon scramble before Narita stay",
+     "map": "https://maps.app.goo.gl/sLGRCYpyEYn6nAV69",
+     "lat": 35.659482,
+     "lng": 139.7005596
+    },
+    {
+     "seq": "04",
+     "type": "Visit",
+     "kind": "visit",
+     "name": "Cat St",
+     "note": "Pedestrian fashion promenade to Harajuku",
+     "map": "https://maps.app.goo.gl/6h9Rs41i9PNrmZWm8",
+     "lat": 35.6670292,
+     "lng": 139.7063518
+    },
+    {
+     "seq": "05",
+     "type": "Dinner",
+     "kind": "meal",
+     "name": "Tsukumo Ramen Ebisu Honten",
+     "note": "Famous grated-cheese miso ramen before Narita",
+     "map": "https://maps.app.goo.gl/9HP5wHRGGiAzyT7e9",
+     "lat": 35.6498733,
+     "lng": 139.7120438
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "slide": "slide-15",
+   "date": "2027-01-05",
+   "title": "Narita to Bangkok",
+   "gate": "GATE 12 · DEPARTURE",
+   "route": "NRT -> BKK",
+   "start": "Narita",
+   "kickoff": "06:46",
+   "stay": null,
+   "stops": [
+    {
+     "seq": "01",
+     "type": "Flight",
+     "kind": "transit",
+     "name": "Back to BKK",
+     "note": "Early train departure 06:46 JST -> Flight home to Bangkok",
+     "map": null,
+     "lat": null,
+     "lng": null
+    }
+   ]
+  }
+ ]
+}
