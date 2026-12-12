@@ -130,16 +130,37 @@
   // ---------------------------------------------------------------------------
   // Map setup
   // ---------------------------------------------------------------------------
-  // OpenStreetMap raster tiles (no key). Dark mode is a CSS filter on the tile pane (map.css).
-  const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+  // Esri Canvas basemaps (no key): a quiet grey base plus a separate English label layer,
+  // in a light and a dark version, so the trip's own pins carry the colour.
+  const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas';
+  const BASEMAPS = {
+    light: { base: `${ESRI}/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}`, labels: `${ESRI}/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}` },
+    dark: { base: `${ESRI}/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}`, labels: `${ESRI}/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}` },
+  };
+  const ESRI_ATTR = '&copy; <a href="https://www.esri.com/">Esri</a>, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>';
+  let basemapTheme = null, labels;
+
+  function setBasemap() {
+    if (!map) return;
+    const t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    if (t === basemapTheme) return;
+    basemapTheme = t;
+    if (tiles) map.removeLayer(tiles);
+    if (labels) map.removeLayer(labels);
+    const opts = { maxZoom: 19, maxNativeZoom: 16, attribution: ESRI_ATTR, detectRetina: false };
+    tiles = L.tileLayer(BASEMAPS[t].base, opts).addTo(map);
+    labels = L.tileLayer(BASEMAPS[t].labels, { ...opts, pane: 'tm-labels', attribution: '' }).addTo(map);
+  }
 
   function initMap() {
     map = L.map('tm-map', { zoomControl: true, attributionControl: true, tap: true, zoomSnap: 0.5 });
     map.zoomControl.setPosition('bottomright');
-    tiles = L.tileLayer(TILE_URL, {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-    }).addTo(map);
+    map.attributionControl.setPrefix('<a href="https://leafletjs.com/">Leaflet</a>');
+    L.Popup.prototype.options.autoPanPaddingTopLeft = L.point(16, 48); // clear the rounded top bar
+    map.createPane('tm-labels');
+    map.getPane('tm-labels').style.zIndex = 350; // above tiles and route lines, below pins and popups
+    map.getPane('tm-labels').style.pointerEvents = 'none';
+    setBasemap();
     layerRings = L.layerGroup().addTo(map);
     layerNear = L.layerGroup().addTo(map);
     layerStops = L.layerGroup().addTo(map);
@@ -783,7 +804,7 @@
       if (meta) meta.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--md-sys-color-surface-container').trim());
       themeBtn.setAttribute('aria-label', t === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
       themeBtn.querySelector('.material-symbols-rounded').textContent = t === 'light' ? 'dark_mode' : 'light_mode';
-      if (map) renderMap({ fit: false });
+      if (map) { setBasemap(); renderMap({ fit: false }); }
     };
     applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
     themeBtn.addEventListener('click', () => {

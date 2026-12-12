@@ -814,10 +814,6 @@ h1, h2, p { margin: 0; }
   font-family: var(--md-ref-typeface-plain);
   background: var(--md-sys-color-surface-container-high);
 }
-/* Dark basemap from the standard OSM tiles. */
-[data-theme="dark"] .tm-map .leaflet-tile-pane {
-  filter: invert(1) hue-rotate(180deg) brightness(.9) contrast(.9) saturate(.5);
-}
 
 .leaflet-popup-content-wrapper, .leaflet-popup-tip {
   background: var(--md-sys-color-surface-container-high);
