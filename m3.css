@@ -1,0 +1,153 @@
+/* ==========================================================================
+   Material 3 Expressive tokens for the trip site
+   Colour roles: one seed (#FF5B1F, the trip's orange), SchemeVibrant, generated with
+   @material/material-color-utilities. Light and dark. Shape, type and motion tokens
+   follow tools-tech-support/material-design-reference (material/tokens.css).
+   Springs: M3 Expressive spatial springs as CSS linear() curves, written by m3-motion.js;
+   the values below are the fallbacks for browsers without linear().
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  --md-sys-color-primary: #ad3300;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #ffdbd0;
+  --md-sys-color-on-primary-container: #842500;
+  --md-sys-color-secondary: #7e5538;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #ffdcc6;
+  --md-sys-color-on-secondary-container: #633e23;
+  --md-sys-color-tertiary: #7f561e;
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-tertiary-container: #ffddb7;
+  --md-sys-color-on-tertiary-container: #633f06;
+  --md-sys-color-error: #ba1a1a;
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #ffdad6;
+  --md-sys-color-on-error-container: #93000a;
+  --md-sys-color-surface: #fff8f6;
+  --md-sys-color-on-surface: #271813;
+  --md-sys-color-on-surface-variant: #58423b;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #fff1ed;
+  --md-sys-color-surface-container: #ffe9e3;
+  --md-sys-color-surface-container-high: #ffe2da;
+  --md-sys-color-surface-container-highest: #f9dcd4;
+  --md-sys-color-surface-dim: #f0d4cc;
+  --md-sys-color-surface-bright: #fff8f6;
+  --md-sys-color-outline: #8c7169;
+  --md-sys-color-outline-variant: #dfc0b6;
+  --md-sys-color-inverse-surface: #3d2c27;
+  --md-sys-color-inverse-on-surface: #ffede8;
+  --md-sys-color-inverse-primary: #ffb59e;
+  --md-sys-color-scrim: #000000;
+  --md-sys-color-shadow: #000000;
+  --md-ext-good: #2e6c00; --md-ext-on-good: #ffffff;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --md-sys-color-primary: #ffb59e;
+  --md-sys-color-on-primary: #5e1800;
+  --md-sys-color-primary-container: #842500;
+  --md-sys-color-on-primary-container: #ffdbd0;
+  --md-sys-color-secondary: #f1bb97;
+  --md-sys-color-on-secondary: #49280f;
+  --md-sys-color-secondary-container: #633e23;
+  --md-sys-color-on-secondary-container: #ffdcc6;
+  --md-sys-color-tertiary: #f3bd7b;
+  --md-sys-color-on-tertiary: #462a00;
+  --md-sys-color-tertiary-container: #633f06;
+  --md-sys-color-on-tertiary-container: #ffddb7;
+  --md-sys-color-error: #ffb4ab;
+  --md-sys-color-on-error: #690005;
+  --md-sys-color-error-container: #93000a;
+  --md-sys-color-on-error-container: #ffdad6;
+  --md-sys-color-surface: #1e100c;
+  --md-sys-color-on-surface: #f9dcd4;
+  --md-sys-color-on-surface-variant: #dfc0b6;
+  --md-sys-color-surface-container-lowest: #180b07;
+  --md-sys-color-surface-container-low: #271813;
+  --md-sys-color-surface-container: #2b1c17;
+  --md-sys-color-surface-container-high: #362621;
+  --md-sys-color-surface-container-highest: #42312b;
+  --md-sys-color-surface-dim: #1e100c;
+  --md-sys-color-surface-bright: #473530;
+  --md-sys-color-outline: #a78a82;
+  --md-sys-color-outline-variant: #58423b;
+  --md-sys-color-inverse-surface: #f9dcd4;
+  --md-sys-color-inverse-on-surface: #3d2c27;
+  --md-sys-color-inverse-primary: #ad3300;
+  --md-sys-color-scrim: #000000;
+  --md-sys-color-shadow: #000000;
+  --md-ext-good: #8fdb6b; --md-ext-on-good: #0b3900;
+  color-scheme: dark;
+}
+
+:root {
+  /* shape */
+  --md-sys-shape-corner-extra-small: 4px;
+  --md-sys-shape-corner-small: 8px;
+  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 16px;
+  --md-sys-shape-corner-large-increased: 20px;
+  --md-sys-shape-corner-extra-large: 28px;
+  --md-sys-shape-corner-extra-large-increased: 32px;
+  --md-sys-shape-corner-full: 9999px;
+
+  /* motion: easing + duration */
+  --md-sys-motion-easing-emphasized: cubic-bezier(.2, 0, 0, 1);
+  --md-sys-motion-easing-emphasized-decelerate: cubic-bezier(.05, .7, .1, 1);
+  --md-sys-motion-easing-emphasized-accelerate: cubic-bezier(.3, 0, .8, .15);
+  --md-sys-motion-easing-standard: cubic-bezier(.2, 0, 0, 1);
+  --md-sys-motion-duration-short2: 100ms;
+  --md-sys-motion-duration-short4: 200ms;
+  --md-sys-motion-duration-medium2: 300ms;
+  --md-sys-motion-duration-medium4: 400ms;
+  --md-sys-motion-duration-long2: 500ms;
+
+  /* motion: M3 Expressive springs (overwritten with linear() curves by m3-motion.js) */
+  --spring-fast: var(--md-sys-motion-easing-emphasized);        /* spatial fast, bouncy: stiffness 800, damping .6 */
+  --spring-fast-dur: 400ms;
+  --spring-bouncy: var(--md-sys-motion-easing-emphasized);      /* expressive sheet: stiffness 520, damping .68 */
+  --spring-bouncy-dur: 500ms;
+  --spring-default: var(--md-sys-motion-easing-emphasized);     /* spatial default: stiffness 380, damping .8 */
+  --spring-default-dur: 500ms;
+  --spring-slow: var(--md-sys-motion-easing-emphasized);        /* spatial slow: stiffness 200, damping .8 */
+  --spring-slow-dur: 650ms;
+
+  /* type */
+  --md-ref-typeface-brand: "Roboto Flex", "Noto Sans Thai", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --md-ref-typeface-plain: "Roboto Flex", "Noto Sans Thai", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* state layers */
+  --md-state-hover: 8%;
+  --md-state-focus: 10%;
+  --md-state-pressed: 10%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --spring-fast: linear; --spring-fast-dur: 1ms;
+    --spring-bouncy: linear; --spring-bouncy-dur: 1ms;
+    --spring-default: linear; --spring-default-dur: 1ms;
+    --spring-slow: linear; --spring-slow-dur: 1ms;
+  }
+}
+
+.material-symbols-rounded {
+  font-family: "Material Symbols Rounded";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  transition: font-variation-settings var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+  user-select: none;
+}

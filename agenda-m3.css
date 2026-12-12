@@ -1,0 +1,81 @@
+/* ==========================================================================
+   Agenda page, harmonised with Material 3 Expressive (m3.css).
+   The departure-board layout stays; its own variables now point at M3 colour roles,
+   the M3 shape scale and Roboto Flex, and its buttons answer touches with a spring.
+   ========================================================================== */
+
+:root[data-theme] {
+  --bg: var(--md-sys-color-surface);
+  --bg-alt: var(--md-sys-color-surface-container-low);
+  --surface: var(--md-sys-color-surface-container);
+  --surface-raised: var(--md-sys-color-surface-container-high);
+  --surface-hover: var(--md-sys-color-surface-container-highest);
+
+  --flap-bg: var(--md-sys-color-surface-container-highest);
+  --flap-top: var(--md-sys-color-surface-container-highest);
+  --flap-bot: var(--md-sys-color-surface-container-high);
+  --flap-ink: var(--md-sys-color-on-surface);
+  --flap-dim: var(--md-sys-color-outline);
+
+  --flap-light-bg: var(--md-sys-color-primary-container);
+  --flap-light-top: var(--md-sys-color-primary-container);
+  --flap-light-bot: color-mix(in srgb, var(--md-sys-color-primary-container) 88%, var(--md-sys-color-on-primary-container));
+  --flap-light-ink: var(--md-sys-color-on-primary-container);
+
+  --ink: var(--md-sys-color-on-surface);
+  --ink-muted: var(--md-sys-color-on-surface-variant);
+  --ink-subtle: var(--md-sys-color-on-surface-variant);
+
+  --border: var(--md-sys-color-outline-variant);
+  --border-strong: var(--md-sys-color-outline);
+
+  --accent-orange: var(--md-sys-color-primary);
+  --accent-green: #4a9a3d;
+  --accent-blue: #6a5ffc;
+  --accent-amber: #d97a1e;
+
+  --window-bezel: var(--md-sys-color-surface-container-high);
+  --window-ring: var(--md-sys-color-outline-variant);
+  --shadow-lg: 0 2px 6px rgb(0 0 0 / .14), 0 12px 32px rgb(0 0 0 / .14);
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / .12), 0 4px 12px rgb(0 0 0 / .08);
+
+  --font-sans: var(--md-ref-typeface-plain);
+  --font-mono: var(--md-ref-typeface-plain);
+
+  --radius-xs: var(--md-sys-shape-corner-small);
+  --radius-sm: var(--md-sys-shape-corner-medium);
+  --radius-md: var(--md-sys-shape-corner-large);
+  --radius-lg: var(--md-sys-shape-corner-extra-large);
+  --radius-window: var(--md-sys-shape-corner-extra-large);
+}
+
+body { -webkit-tap-highlight-color: transparent; }
+
+.flap-tile { border-radius: var(--md-sys-shape-corner-small); border-color: transparent; box-shadow: none; font-variant-numeric: tabular-nums; }
+.flap-tile::after { background: color-mix(in srgb, var(--md-sys-color-on-surface) 10%, transparent); box-shadow: none; }
+.flap-tile--light { box-shadow: none; }
+
+.site-header { background: color-mix(in srgb, var(--md-sys-color-surface-container) 92%, transparent) !important; }
+
+.btn {
+  min-height: 48px;
+  border-radius: var(--md-sys-shape-corner-full);
+  transition:
+    border-radius var(--spring-fast-dur) var(--spring-fast),
+    transform var(--spring-fast-dur) var(--spring-fast),
+    background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+}
+.btn:active { border-radius: var(--md-sys-shape-corner-medium); transform: scale(.95); }
+.btn-primary { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); }
+.btn-primary:hover { transform: none; opacity: 1; background: color-mix(in srgb, var(--md-sys-color-primary) 92%, var(--md-sys-color-on-primary)); }
+.btn-secondary { border-color: var(--md-sys-color-outline-variant); color: var(--md-sys-color-primary); }
+.btn-secondary:hover { background: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent); }
+
+.header-cta {
+  background: var(--md-sys-color-primary) !important;
+  color: var(--md-sys-color-on-primary) !important;
+  border-color: transparent !important;
+  border-radius: var(--md-sys-shape-corner-full) !important;
+  transition: border-radius var(--spring-fast-dur) var(--spring-fast), transform var(--spring-fast-dur) var(--spring-fast);
+}
+.header-cta:active { border-radius: var(--md-sys-shape-corner-medium) !important; transform: scale(.95); }
