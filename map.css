@@ -341,7 +341,6 @@ h1, h2, p { margin: 0; }
   transform: translateY(calc(var(--tm-sheet-full) - var(--tm-visible, 46dvh)));
   transition: transform var(--spring-bouncy-dur) var(--spring-bouncy);
   will-change: transform;
-  touch-action: none;
 }
 .tm-sheet[data-snap="peek"] { --tm-visible: calc(var(--tm-peek) + env(safe-area-inset-bottom)); }
 .tm-sheet[data-snap="half"] { --tm-visible: 48dvh; }
@@ -359,6 +358,7 @@ h1, h2, p { margin: 0; }
   border: 0;
   background: transparent;
   cursor: grab;
+  touch-action: none;
 }
 .tm-sheet-handle span {
   width: 32px;
@@ -381,7 +381,7 @@ h1, h2, p { margin: 0; }
 .tm-panel-head {
   flex: 0 0 auto;
   padding: 0 12px 12px 16px;
-  touch-action: pan-y;
+  touch-action: none; /* drag the sheet up/down, swipe sideways for another day */
 }
 
 .tm-panel-title {
@@ -520,7 +520,7 @@ h1, h2, p { margin: 0; }
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
-  padding: 0 0 calc(24px + env(safe-area-inset-bottom));
+  padding: 0 0 calc(24px + env(safe-area-inset-bottom) + var(--tm-sheet-full, 0px) - var(--tm-visible, var(--tm-sheet-full, 0px)));
   touch-action: pan-y;
 }
 
