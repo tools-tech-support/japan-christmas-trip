@@ -188,10 +188,13 @@
     }
   }
 
-  /** OpenFreeMap's grey styles draw buildings flat: raise them so the tilted view has depth. */
+  /** Raise buildings so the tilted view has depth: TomTom ships its 3D layer switched off,
+      OpenFreeMap's grey styles have none, so one is added from its building tiles. */
   function add3dBuildings(before) {
     const layers = map.getStyle().layers;
-    if (layers.some((l) => l.type === 'fill-extrusion') || !map.getSource('openmaptiles')) return;
+    const ext = layers.filter((l) => l.type === 'fill-extrusion');
+    ext.forEach((l) => map.setLayoutProperty(l.id, 'visibility', 'visible'));
+    if (ext.length || !map.getSource('openmaptiles')) return;
     const dark = themeNow() === 'dark';
     map.addLayer({
       id: 'tm-buildings-3d', type: 'fill-extrusion', source: 'openmaptiles', 'source-layer': 'building', minzoom: 14,
