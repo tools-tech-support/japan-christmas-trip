@@ -140,8 +140,9 @@
   let tilted = false;
   const EMPTY = { type: 'FeatureCollection', features: [] };
   const geo = { 'tm-day-line': EMPTY, 'tm-rings': EMPTY, 'tm-route': EMPTY };
-  // OpenMapTiles' name_en falls back to the local name, so the romaji (name:latin) goes before it. TomTom has name_en.
-  const EN_NAME = ['coalesce', ['get', 'name:en'], ['get', 'name:latin'], ['get', 'name_en'], ['get', 'name']];
+  // OpenMapTiles' name_en falls back to the local name, so the romaji (name:latin) goes before it.
+  // TomTom tiles carry name_en where there is an English name and name_ngt-Latn (romanised) for the rest.
+  const EN_NAME = ['coalesce', ['get', 'name:en'], ['get', 'name:latin'], ['get', 'name_en'], ['get', 'name_ngt-Latn'], ['get', 'name']];
 
   const themeNow = () => (document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
   const cssVar = (name, fallback) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
