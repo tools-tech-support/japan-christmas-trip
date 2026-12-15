@@ -13,9 +13,10 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='20' fill='%23FFDBD0'/%3E%3Cpath d='M32 12c-8.8 0-16 6.9-16 15.5C16 39 32 52 32 52s16-13 16-24.5C48 18.9 40.8 12 32 12z' fill='%23AD3300'/%3E%3Ccircle cx='32' cy='27.5' r='6' fill='%23FFDBD0'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.tomtom.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400..800&amp;family=Noto+Sans+Thai:wght@400..700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&amp;icon_names=bed,chevron_left,chevron_right,dark_mode,directions,fit_screen,light_mode,my_location,near_me,view_agenda&amp;display=block" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&amp;icon_names=3d_rotation,bed,chevron_left,chevron_right,close,dark_mode,directions,directions_car,directions_walk,fit_screen,flag,fork_left,fork_right,light_mode,map,merge,my_location,navigation,near_me,open_in_new,ramp_left,ramp_right,roundabout_right,straight,train,turn_left,turn_right,turn_sharp_left,turn_sharp_right,turn_slight_left,turn_slight_right,u_turn_left,u_turn_right,view_agenda&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="">
   <link rel="stylesheet" href="m3.css">
   <link rel="stylesheet" href="map.css">
   <script>
@@ -27,7 +28,8 @@
     })();
   </script>
   <script src="m3-motion.js"></script>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script src="map-config.js"></script>
+  <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js" integrity="sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF" crossorigin="" defer></script>
   <script src="map.js" defer></script>
 </head>
 <body class="tm-body">
@@ -57,11 +59,79 @@
         <button type="button" class="tm-fab" id="tm-fit" aria-label="Show the whole day" title="Show the whole day">
           <span class="material-symbols-rounded" aria-hidden="true">fit_screen</span>
         </button>
+        <button type="button" class="tm-fab" id="tm-tilt" aria-label="Tilt the map in 3D" title="3D view" aria-pressed="false">
+          <span class="material-symbols-rounded" aria-hidden="true">3d_rotation</span>
+        </button>
         <button type="button" class="tm-fab" id="tm-locate" aria-label="Show my location" title="Show my location" aria-pressed="false">
           <span class="material-symbols-rounded" aria-hidden="true">my_location</span>
         </button>
       </div>
       <div class="tm-snackbar" id="tm-toast" role="status" aria-live="polite" hidden></div>
+
+      <!-- Directions: route preview in 3D, then navigate here or in the Google Maps app -->
+      <section class="tm-route" id="tm-route" aria-label="Directions" hidden>
+        <div class="tm-route-top">
+          <button type="button" class="tm-icon-btn" id="tm-route-close" aria-label="Close directions" title="Close">
+            <span class="material-symbols-rounded" aria-hidden="true">close</span>
+          </button>
+          <div class="tm-route-where">
+            <p class="tm-route-from" id="tm-route-from"></p>
+            <h2 class="tm-route-to" id="tm-route-to"></h2>
+          </div>
+        </div>
+        <div class="tm-route-opts">
+          <div class="tm-route-row" role="group" aria-label="Start from" id="tm-route-origin"></div>
+          <div class="tm-route-row" role="group" aria-label="Travel mode">
+            <button type="button" class="tm-chip" data-mode="walk" aria-pressed="true"><span class="material-symbols-rounded" aria-hidden="true">directions_walk</span>Walk</button>
+            <button type="button" class="tm-chip" data-mode="drive" aria-pressed="false"><span class="material-symbols-rounded" aria-hidden="true">directions_car</span>Drive</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="tm-route-card" id="tm-route-card" aria-label="Route summary" aria-live="polite" hidden>
+        <div class="tm-route-sum">
+          <span class="tm-route-time" id="tm-route-time">Finding route…</span>
+          <span class="tm-route-dist" id="tm-route-dist"></span>
+        </div>
+        <p class="tm-route-ask" id="tm-route-ask">How do you want to navigate?</p>
+        <div class="tm-route-actions" id="tm-route-actions">
+          <button type="button" class="tm-big-btn is-primary" id="tm-nav-web">
+            <span class="material-symbols-rounded" aria-hidden="true">navigation</span>
+            <span><strong>Navigate here</strong><small>On this web page</small></span>
+          </button>
+          <a class="tm-big-btn" id="tm-nav-app" href="#" target="_blank" rel="noopener noreferrer">
+            <span class="material-symbols-rounded" aria-hidden="true">map</span>
+            <span><strong>Google Maps</strong><small>Navigate in the app</small></span>
+          </a>
+        </div>
+        <a class="tm-route-train" id="tm-route-train" href="#" target="_blank" rel="noopener noreferrer"><span class="material-symbols-rounded" aria-hidden="true">train</span>Train route in Google Maps</a>
+        <p class="tm-route-credit" id="tm-route-credit"></p>
+      </section>
+
+      <!-- Live navigation on this page -->
+      <section class="tm-nav" id="tm-nav" aria-label="Navigation" hidden>
+        <div class="tm-nav-step" id="tm-nav-step" aria-live="polite">
+          <span class="material-symbols-rounded tm-nav-icon" id="tm-nav-icon" aria-hidden="true">straight</span>
+          <div class="tm-nav-text">
+            <span class="tm-nav-dist" id="tm-nav-dist"></span>
+            <span class="tm-nav-msg" id="tm-nav-msg">Finding your location…</span>
+          </div>
+        </div>
+        <div class="tm-nav-bar">
+          <div class="tm-nav-left">
+            <span class="tm-nav-eta" id="tm-nav-eta"></span>
+            <span class="tm-nav-rest" id="tm-nav-rest"></span>
+          </div>
+          <button type="button" class="tm-nav-recenter" id="tm-nav-recenter" hidden><span class="material-symbols-rounded" aria-hidden="true">navigation</span>Re-centre</button>
+          <button type="button" class="tm-nav-end" id="tm-nav-end">End</button>
+        </div>
+      </section>
+
+      <!-- Go: pick in-app directions or Google Maps -->
+      <div class="tm-menu" id="tm-go-menu" role="menu" hidden>
+        <button type="button" role="menuitem" class="tm-menu-item" data-go="directions"><span class="material-symbols-rounded" aria-hidden="true">directions</span><span><strong>Directions</strong><small>See the route in 3D first</small></span></button>
+        <a role="menuitem" class="tm-menu-item" data-go="google" href="#" target="_blank" rel="noopener noreferrer"><span class="material-symbols-rounded" aria-hidden="true">open_in_new</span><span><strong>Go to Google Maps</strong><small>Open directions in Google Maps</small></span></a>
+      </div>
     </main>
 
     <section class="tm-sheet" id="tm-sheet" data-snap="half" aria-label="Day details">
