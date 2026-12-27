@@ -1,4 +1,4 @@
-/* Trip Map: day board + MapLibre/TomTom 3D map + nearby saved places + in-app directions. */
+/* Trip Map: day board + MapLibre/TomTom 3D map + suggested (saved) places + in-app directions. */
 (() => {
   'use strict';
 
@@ -22,7 +22,6 @@
     { id: 'eat', label: '🍴 Eat' },
     { id: 'visit', label: '📍 Visit & shop' },
   ];
-  const RADII = [0.5, 1, 2, 5, 10];
   // Stop kinds, harmonised toward the seed colour (Blend.harmonize from material-color-utilities).
   const KIND_COLOR = { meal: '#e0501b', visit: '#6a5ffc', evening: '#d97a1e', transit: '#4a9a3d' };
   // Short place names for the date chips (falls back to the gate's area).
@@ -55,8 +54,6 @@
     places: [],
     dayIdx: 0,
     tab: 'plan',
-    center: 'day',
-    radius: null,
     cat: 'all',
     me: null,
     activeKey: null,
@@ -74,7 +71,6 @@
     return 2 * R * Math.asin(Math.sqrt(x));
   }
   const fmtDist = (d) => (d < 1 ? `${Math.round(d * 1000 / 10) * 10} m` : `${d.toFixed(d < 10 ? 1 : 0)} km`);
-  const fmtRadius = (r) => (r < 1 ? `${r * 1000} m` : `${r} km`);
   const hasGeo = (o) => o && typeof o.lat === 'number' && typeof o.lng === 'number';
   const dirUrl = (o) => `https://www.google.com/maps/dir/?api=1&destination=${o.lat},${o.lng}`;
   const searchUrl = (p) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([p.name, p.addr].filter(Boolean).join(' '))}`;
@@ -139,7 +135,7 @@
   let popup = null;
   let tilted = false;
   const EMPTY = { type: 'FeatureCollection', features: [] };
-  const geo = { 'tm-day-line': EMPTY, 'tm-rings': EMPTY, 'tm-route': EMPTY };
+  const geo = { 'tm-day-line': EMPTY, 'tm-route': EMPTY };
   // OpenMapTiles' name_en falls back to the local name, so the romaji (name:latin) goes before it.
   // TomTom tiles carry name_en where there is an English name and name_ngt-Latn (romanised) for the rest.
   const EN_NAME = ['coalesce', ['get', 'name:en'], ['get', 'name:latin'], ['get', 'name_en'], ['get', 'name_ngt-Latn'], ['get', 'name']];
@@ -218,11 +214,8 @@
     const before = firstSymbolId();
     const primary = cssVar('--md-sys-color-primary', '#ad3300');
     add3dBuildings(before);
-    if (!map.getSource('tm-rings')) map.addSource('tm-rings', { type: 'geojson', data: geo['tm-rings'] });
     if (!map.getSource('tm-day-line')) map.addSource('tm-day-line', { type: 'geojson', data: geo['tm-day-line'] });
     if (!map.getSource('tm-route')) map.addSource('tm-route', { type: 'geojson', data: geo['tm-route'], lineMetrics: true });
-    if (!map.getLayer('tm-rings-fill')) map.addLayer({ id: 'tm-rings-fill', type: 'fill', source: 'tm-rings', paint: { 'fill-color': primary, 'fill-opacity': 0.05 } }, before);
-    if (!map.getLayer('tm-rings-line')) map.addLayer({ id: 'tm-rings-line', type: 'line', source: 'tm-rings', paint: { 'line-color': primary, 'line-opacity': 0.4, 'line-width': 1 } }, before);
     if (!map.getLayer('tm-day-line')) {
       map.addLayer({
         id: 'tm-day-line', type: 'line', source: 'tm-day-line', layout: { 'line-cap': 'round', 'line-join': 'round' },
@@ -247,7 +240,7 @@
   let dayLineOpacity = 0.8;
   function setDayLineVisible(on) {
     if (!map || !map.getLayer('tm-day-line')) return;
-    ['tm-day-line', 'tm-rings-fill', 'tm-rings-line'].forEach((id) => map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'));
+    map.setLayoutProperty('tm-day-line', 'visibility', on ? 'visible' : 'none');
   }
 
   function onStyleLoad() {
@@ -390,7 +383,6 @@
     const prev = state.dayIdx;
     state.dayIdx = Math.max(0, Math.min(state.days.length - 1, i));
     const dir = Math.sign(state.dayIdx - prev);
-    state.radius = null;
     state.activeKey = null;
     document.querySelectorAll('.tm-day-btn').forEach((b) => b.setAttribute('aria-current', String(+b.dataset.i === state.dayIdx)));
     placePanel();
@@ -406,7 +398,7 @@
     try { history.replaceState(null, '', `#d${state.days[state.dayIdx].n}`); } catch (e) { /* ignore */ }
     renderPanel();
     if (animate) animateDayChange(dir);
-    renderMap({ fit });
+    renderMap({ fit: fit && 'day' });
   }
 
   /** Shared axis X between sibling days: the new day slides in from the side it lives on, on a spring. */
@@ -438,7 +430,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Panel: schedule + nearby
+  // Panel: schedule + suggested
   // ---------------------------------------------------------------------------
   function renderPanel() {
     const d = state.days[state.dayIdx];
@@ -479,28 +471,30 @@
     $('tm-stops').innerHTML = rows + (stayHtml ? `<li>${stayHtml}</li>` : '');
     $('tm-count-plan').textContent = d.stops.length;
 
-    renderNearby();
+    renderSuggested();
     setTab(state.tab, false);
   }
 
-  function nearbyBase() {
-    let anchors;
-    if (state.center === 'me' && state.me) anchors = [{ ...state.me, name: 'you' }];
-    else anchors = dayAnchors(state.dayIdx);
-    const stops = state.days[state.dayIdx].stops.filter(hasGeo);
-    const out = [];
-    for (const p of state.places) {
-      // Skip pins that are the scheduled stops themselves.
-      if (stops.some((s) => km(s, p) < 0.03)) continue;
-      let best = Infinity, near = null;
+  /** Distances run from you once location is on (and you are in the area), otherwise from the day's stops. */
+  const fromMe = () => !!state.me && state.places.some((p) => km(state.me, p) < 50);
+
+  /** Every saved place, whatever the day. The day (or you) only sets the order, nearest first. */
+  function suggestedAll() {
+    const anchors = fromMe() ? [{ ...state.me, name: 'you' }] : dayAnchors(state.dayIdx);
+    return state.places.map((p) => {
+      let d = Infinity, near = null;
       for (const a of anchors) {
         const dd = km(a, p);
-        if (dd < best) { best = dd; near = a; }
+        if (dd < d) { d = dd; near = a; }
       }
-      if (best <= RADII[RADII.length - 1]) out.push({ p, d: best, near });
-    }
-    out.sort((a, b) => a.d - b.d);
-    return { anchors, list: out };
+      return { p, d, near };
+    }).sort((a, b) => a.d - b.d);
+  }
+
+  function distText(x) {
+    if (!x.near) return '';
+    if (x.d < 0.03 && x.near.name !== 'you') return "On this day's schedule";
+    return `<span class="tm-dist">${fmtDist(x.d)}</span> from ${esc(x.near.name)}`;
   }
 
   function catMatch(p) {
@@ -509,63 +503,42 @@
     return p.cat === state.cat;
   }
 
-  let lastNear = { anchors: [], shown: [] };
+  let suggested = [];
 
-  function renderNearby() {
-    const base = nearbyBase();
-    if (state.radius == null) {
-      state.radius = RADII.find((r) => r >= 1 && base.list.filter((x) => x.d <= r).length >= 10) || RADII[RADII.length - 1];
-      // A category picked on another day may have nothing here: fall back to All.
-      if (!base.list.some((x) => x.d <= state.radius && catMatch(x.p))) state.cat = 'all';
-    }
-    const inRadius = base.list.filter((x) => x.d <= state.radius);
-    const shown = inRadius.filter((x) => catMatch(x.p));
-    lastNear = { anchors: base.anchors, shown };
+  function renderSuggested() {
+    const all = suggestedAll();
+    suggested = all.filter((x) => catMatch(x.p));
 
-    // Radius chips
-    $('tm-radius').innerHTML = RADII.map((r) => `<button type="button" class="tm-chip" data-radius="${r}" aria-pressed="${r === state.radius}">${fmtRadius(r)}</button>`).join('');
-
-    // Category chips with counts for the current radius
+    // Type chips with counts
     const counts = {};
-    for (const x of inRadius) counts[x.p.cat] = (counts[x.p.cat] || 0) + 1;
-    const gcount = (g) => (g === 'all' ? inRadius.length : inRadius.filter((x) => (CATS[x.p.cat] || {}).group === g).length);
+    for (const x of all) counts[x.p.cat] = (counts[x.p.cat] || 0) + 1;
+    const gcount = (g) => (g === 'all' ? all.length : all.filter((x) => (CATS[x.p.cat] || {}).group === g).length);
     const groupChips = GROUPS.map((g) => `<button type="button" class="tm-chip tm-chip--group" data-cat="${g.id}" aria-pressed="${state.cat === g.id}">${g.label} <span class="tm-count">${gcount(g.id)}</span></button>`).join('');
     const catChips = Object.entries(CATS)
       .filter(([id]) => counts[id] || state.cat === id)
       .map(([id, c]) => `<button type="button" class="tm-chip" data-cat="${id}" aria-pressed="${state.cat === id}">${c.emoji} ${esc(c.label)} <span class="tm-count">${counts[id] || 0}</span></button>`).join('');
     $('tm-cats').innerHTML = groupChips + '<span class="tm-filter-sep" aria-hidden="true"></span>' + catChips;
 
-    document.querySelectorAll('[data-center]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.center === state.center)));
-
     // List
-    $('tm-near').innerHTML = shown.map((x, k) => {
+    $('tm-near').innerHTML = suggested.map((x, k) => {
       const c = CATS[x.p.cat] || CATS.attraction;
       const key = `n${k}`;
-      const from = state.center === 'me' && state.me ? 'from you' : `from ${esc(x.near.name)}`;
       const lists = (x.p.lists || []).join(' · ');
       return `
         <li class="tm-row${state.activeKey === key ? ' is-active' : ''}" data-key="${key}" tabindex="0">
           <span class="tm-cat-badge" style="--cat:${c.color}" aria-hidden="true">${c.emoji}</span>
           <div class="tm-row-main">
             <span class="tm-row-name">${esc(x.p.name)}</span>
-            <span class="tm-row-sub"><span class="tm-dist">${fmtDist(x.d)}</span> ${from}${lists ? ` · ${esc(lists)}` : ''}</span>
+            <span class="tm-row-sub">${[distText(x), esc(lists)].filter(Boolean).join(' · ')}</span>
           </div>
           <button type="button" class="tm-go" data-go-key="${key}" aria-haspopup="menu" aria-label="Go to ${esc(x.p.name)}: directions or Google Maps"><span class="material-symbols-rounded" aria-hidden="true">near_me</span>Go</button>
         </li>`;
     }).join('');
-    $('tm-count-near').textContent = shown.length;
-    const empty = $('tm-near-empty');
-    if (!shown.length) {
-      empty.hidden = false;
-      empty.textContent = inRadius.length
-        ? 'Nothing saved in this category here. Try another category or a wider distance.'
-        : `No saved places within ${fmtRadius(state.radius)}. Try a wider distance.`;
-    } else {
-      empty.hidden = true;
-    }
+    $('tm-count-near').textContent = suggested.length;
+    $('tm-near-empty').hidden = suggested.length > 0;
   }
 
-  function setTab(tab, redraw = true) {
+  function setTab(tab, redraw = true, fit = false) {
     state.tab = tab;
     const plan = tab === 'plan';
     $('tm-tab-plan').setAttribute('aria-selected', String(plan));
@@ -579,7 +552,7 @@
       Motion.animate(plan ? $('tm-view-plan') : $('tm-view-near'), [{ opacity: 0, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }],
         { duration: 300, easing: EMPH_DEC });
     }
-    if (redraw) renderMap({ fit: false });
+    if (redraw) renderMap({ fit });
   }
 
   // ---------------------------------------------------------------------------
@@ -604,10 +577,9 @@
 
   function popupPlace(x, key) {
     const c = CATS[x.p.cat] || CATS.attraction;
-    const from = state.center === 'me' && state.me ? 'from you' : `from ${esc(x.near.name)}`;
     const sub = [(x.p.lists || []).join(' · '), x.p.addr].filter(Boolean).map(esc).join('<br>');
     return `
-      <div class="tm-pop-kicker">${c.emoji} ${esc(c.label)} · ${fmtDist(x.d)} ${from}</div>
+      <div class="tm-pop-kicker">${c.emoji} ${esc(c.label)}${x.near ? ` · ${distText(x)}` : ''}</div>
       <div class="tm-pop-name">${esc(x.p.name)}</div>
       <p class="tm-pop-sub">${sub}</p>
       ${popupActions(key, x.p)}`;
@@ -648,16 +620,6 @@
     if (popup) { popup.remove(); popup = null; }
   }
 
-  function circle(c, rKm, n = 72) {
-    const pts = [];
-    const dLat = rKm / 110.574, dLng = rKm / (111.32 * Math.cos(c.lat * Math.PI / 180));
-    for (let i = 0; i <= n; i++) {
-      const t = (i / n) * 2 * Math.PI;
-      pts.push([c.lng + dLng * Math.cos(t), c.lat + dLat * Math.sin(t)]);
-    }
-    return { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [pts] } };
-  }
-
   function renderMap({ fit }) {
     if (!map) return;
     markerByKey.forEach((m) => m.marker.remove());
@@ -677,8 +639,7 @@
     if (map.getLayer('tm-day-line')) {
       map.setPaintProperty('tm-day-line', 'line-opacity', dayLineOpacity);
       const primary = cssVar('--md-sys-color-primary', '#ad3300');
-      ['tm-day-line', 'tm-rings-line'].forEach((id) => map.setPaintProperty(id, 'line-color', primary));
-      map.setPaintProperty('tm-rings-fill', 'fill-color', primary);
+      map.setPaintProperty('tm-day-line', 'line-color', primary);
     }
 
     // Scheduled stops
@@ -699,10 +660,9 @@
         { z: 2 });
     }
 
-    // Nearby saved places
-    setSource('tm-rings', near ? { type: 'FeatureCollection', features: lastNear.anchors.map((a) => circle(a, state.radius)) } : EMPTY);
+    // Suggested places
     if (near) {
-      lastNear.shown.forEach((x, k) => {
+      suggested.forEach((x, k) => {
         const c = CATS[x.p.cat] || CATS.attraction;
         const key = `n${k}`;
         addMarker(key, x.p,
@@ -712,8 +672,9 @@
     }
 
     if (fit) {
-      if (near && lastNear.shown.length) {
-        fitPoints([...lastNear.anchors, ...lastNear.shown.map((x) => x.p)], 16);
+      // Picking a day moves the map to that day's area; every suggested place stays pinned around it.
+      if (near && suggested.length && fit !== 'day') {
+        fitPoints(suggested.map((x) => x.p), 16);
       } else {
         const pts = dayAnchors(i);
         fitPoints(pts, pts.length === 1 ? 13 : 15);
@@ -747,6 +708,7 @@
   // ---------------------------------------------------------------------------
   const meHooks = new Set();
   let meWaiters = [];
+  let sortedAt = null; // where you were when the suggested list was last sorted
 
   function placeMe(pos) {
     const ll = [state.me.lng, state.me.lat];
@@ -771,7 +733,7 @@
     });
   }
 
-  function startLocate({ thenNearby = false, quiet = false } = {}) {
+  function startLocate({ quiet = false } = {}) {
     if (!('geolocation' in navigator)) {
       toast('Location is not available on this device');
       meWaiters.forEach((f) => f(null)); meWaiters = [];
@@ -785,19 +747,15 @@
       placeMe(pos);
       meWaiters.forEach((f) => f(state.me)); meWaiters = [];
       meHooks.forEach((fn) => fn(pos));
+      // Suggested distances follow you, but not on every GPS tick: that would shuffle the list under your finger.
+      if (!route.active && !state.activeKey && (!sortedAt || km(sortedAt, state.me) > 0.2)) {
+        sortedAt = state.me;
+        renderSuggested();
+        if (state.tab === 'near') renderMap({ fit: false });
+      }
       if (first) {
         first = false;
-        if (thenNearby) {
-          state.center = 'me';
-          state.radius = null;
-          renderNearby();
-          renderMap({ fit: true });
-        } else if (!quiet && !route.active) {
-          focusPoint(state.me, 15);
-        }
-      } else if (state.center === 'me' && state.tab === 'near' && !route.active) {
-        renderNearby();
-        renderMap({ fit: false });
+        if (!quiet && !route.active) focusPoint(state.me, 15);
       }
     }, (err) => {
       // A slow fix while already watching is not fatal: keep the last position and carry on.
@@ -807,7 +765,6 @@
       meWatch = null;
       meWaiters.forEach((f) => f(null)); meWaiters = [];
       toast(err.code === 1 ? 'Location permission was denied' : 'Could not get your location');
-      if (state.center === 'me') { state.center = 'day'; renderNearby(); renderMap({ fit: false }); }
     }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
   }
   // ---------------------------------------------------------------------------
@@ -974,7 +931,7 @@
       return last ? { ...last, label: last.name } : null;
     }
     if (key && key[0] === 'n') {
-      const x = lastNear.shown[+key.slice(1)];
+      const x = suggested[+key.slice(1)];
       if (x && x.near && x.near.name !== 'you') return { lat: x.near.lat, lng: x.near.lng, name: x.near.name, label: x.near.name };
     }
     return null;
@@ -1506,11 +1463,11 @@
       if (!b) return;
       const i = +b.dataset.i;
       if (i !== state.dayIdx) selectDay(i);
-      else renderMap({ fit: true });
+      else renderMap({ fit: 'day' });
     });
 
-    $('tm-tab-plan').addEventListener('click', () => { state.activeKey = null; setTab('plan'); renderMap({ fit: true }); });
-    $('tm-tab-near').addEventListener('click', () => { state.activeKey = null; setTab('near'); renderMap({ fit: true }); });
+    $('tm-tab-plan').addEventListener('click', () => { state.activeKey = null; setTab('plan', true, true); });
+    $('tm-tab-near').addEventListener('click', () => { state.activeKey = null; setTab('near', true, true); });
 
     const onRowActivate = (e) => {
       const go = e.target.closest('[data-go-key]');
@@ -1526,17 +1483,11 @@
     });
 
     $('tm-view-near').addEventListener('click', (e) => {
-      const r = e.target.closest('[data-radius]');
       const c = e.target.closest('[data-cat]');
-      const ctr = e.target.closest('[data-center]');
-      if (r) { state.radius = +r.dataset.radius; }
-      else if (c) { state.cat = c.dataset.cat; }
-      else if (ctr) {
-        if (ctr.dataset.center === 'me' && !state.me) { startLocate({ thenNearby: true }); return; }
-        state.center = ctr.dataset.center; state.radius = null;
-      } else return;
+      if (!c) return;
+      state.cat = c.dataset.cat;
       state.activeKey = null;
-      renderNearby();
+      renderSuggested();
       renderMap({ fit: true });
     });
 

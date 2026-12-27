@@ -524,7 +524,7 @@ h1, h2, p { margin: 0; }
   touch-action: pan-y;
 }
 
-/* ---------- Stops & nearby lists ---------- */
+/* ---------- Stops & suggested lists ---------- */
 .tm-stops, .tm-near {
   list-style: none;
   margin: 0;
@@ -665,7 +665,7 @@ h1, h2, p { margin: 0; }
   box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant);
 }
 
-/* ---------- Nearby filters ---------- */
+/* ---------- Suggested filters ---------- */
 .tm-filters {
   position: sticky;
   top: 0;
@@ -697,7 +697,6 @@ h1, h2, p { margin: 0; }
   margin: 0 4px;
   background: var(--md-sys-color-outline-variant);
 }
-.tm-radius { display: inline-flex; gap: 8px; }
 
 .tm-chip {
   flex: 0 0 auto;
@@ -730,7 +729,7 @@ h1, h2, p { margin: 0; }
 }
 .tm-chip .tm-count { margin-left: 2px; }
 
-/* ---------- Nearby list ---------- */
+/* ---------- Suggested list ---------- */
 .tm-cat-badge {
   justify-self: center;
   width: 40px;
