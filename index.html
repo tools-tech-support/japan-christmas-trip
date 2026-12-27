@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Japan 26/27 · Trip Map</title>
-  <meta name="description" content="Day-by-day trip map for Tokyo, Mount Fuji and Hakuba, 25 Dec 2026 to 5 Jan 2027: each day's stops on the map, plus saved places to eat and visit nearby.">
+  <meta name="description" content="Day-by-day trip map for Tokyo, Mount Fuji and Hakuba, 25 Dec 2026 to 5 Jan 2027: each day's stops on the map, plus every saved place to eat and visit.">
   <meta name="theme-color" content="#fff8f6">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
@@ -160,7 +160,7 @@
           <div class="tm-seg" role="tablist" aria-label="What to show">
             <span class="tm-seg-ind" aria-hidden="true"></span>
             <button type="button" role="tab" id="tm-tab-plan" aria-selected="true" aria-controls="tm-view-plan">On schedule <span class="tm-count" id="tm-count-plan"></span></button>
-            <button type="button" role="tab" id="tm-tab-near" aria-selected="false" aria-controls="tm-view-near">Nearby <span class="tm-count" id="tm-count-near"></span></button>
+            <button type="button" role="tab" id="tm-tab-near" aria-selected="false" aria-controls="tm-view-near">Suggested <span class="tm-count" id="tm-count-near"></span></button>
           </div>
         </div>
         <div class="tm-panel-body" id="tm-panel-body">
@@ -170,18 +170,10 @@
           </div>
           <div id="tm-view-near" role="tabpanel" aria-labelledby="tm-tab-near" hidden>
             <div class="tm-filters">
-              <div class="tm-filter-row" role="group" aria-label="Search around">
-                <span class="tm-filter-label">Around</span>
-                <button type="button" class="tm-chip" data-center="day" aria-pressed="true">Day's stops</button>
-                <button type="button" class="tm-chip" data-center="me" aria-pressed="false">Me</button>
-                <span class="tm-filter-sep" aria-hidden="true"></span>
-                <span class="tm-filter-label">Within</span>
-                <span id="tm-radius" class="tm-radius" role="group" aria-label="Distance"></span>
-              </div>
-              <div class="tm-filter-row tm-cats" id="tm-cats" role="group" aria-label="Saved category"></div>
+              <div class="tm-filter-row tm-cats" id="tm-cats" role="group" aria-label="Type of place"></div>
             </div>
             <ol class="tm-near" id="tm-near"></ol>
-            <p class="tm-empty" id="tm-near-empty" hidden></p>
+            <p class="tm-empty" id="tm-near-empty" hidden>Nothing saved of this type yet.</p>
           </div>
         </div>
       </div>
