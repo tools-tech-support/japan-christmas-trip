@@ -1,0 +1,1651 @@
+{
+ "dishes": {
+  "tonkotsu": {
+   "label": "Tonkotsu ramen",
+   "credit": "Guilhem Vellut from Paris, France",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Tonkotsu_Miso_Ramen,_Hakata_Choten,_Paris_002.jpg"
+  },
+  "shoyu": {
+   "label": "Shoyu ramen",
+   "credit": "Quercus acuta",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg"
+  },
+  "shio": {
+   "label": "Shio ramen",
+   "credit": "STRONGlk7",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Japanese_Salt_flavor_Sapporo_Ramen.JPG"
+  },
+  "iekei": {
+   "label": "Iekei ramen",
+   "credit": "ウィ貴公子",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E3%81%A8%E3%83%A9%E3%82%A4%E3%82%B9_%E5%90%89%E6%9D%91%E5%AE%B6_2025%E5%B9%B42%E6%9C%8823%E6%97%A5%E3%81%AE%E6%A8%AA%E6%B5%9C_202502231704_IMG_9709.jpg"
+  },
+  "tsukemen": {
+   "label": "Tsukemen",
+   "credit": "加茂川の民2",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:%E4%BA%AC%E9%83%BD%E9%A7%85%E4%BB%98%E8%BF%91%E3%81%AE%E3%81%A4%E3%81%91%E9%BA%BA.jpg"
+  },
+  "paitan": {
+   "label": "Chicken paitan ramen",
+   "credit": "Guilhem Vellut from Annecy, France",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Tori_Paitan_Ramen_@_Kagari_@_Ginza_(15250857955).jpg"
+  },
+  "niboshi": {
+   "label": "Niboshi ramen",
+   "credit": "Zheng Zhou",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Chashu_Niboshi_Ramen.jpg"
+  },
+  "wagyuramen": {
+   "label": "Beef ramen",
+   "credit": "ノボホショコロトソ",
+   "license": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Special_Ramen_of_Banrai_02.jpg"
+  },
+  "gyoza": {
+   "label": "Gyoza",
+   "credit": "Jun OHWADA",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:%E7%84%BC%E3%81%8D%E9%A4%83%E5%AD%90_(2597379807).jpg"
+  },
+  "chahan": {
+   "label": "Fried rice",
+   "credit": "Ocdp",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Ramen_and_Chahan_002.jpg"
+  },
+  "tanmen": {
+   "label": "Vegetable tanmen",
+   "credit": "Ocdp",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Tanmen_001.jpg"
+  },
+  "mapo": {
+   "label": "Mapo tofu",
+   "credit": "ZhengZhou",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Chen_Mapo_Tofu.jpg"
+  },
+  "nigiri": {
+   "label": "Nigiri sushi",
+   "credit": "chidorian from Japan",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sushi_platter.jpg"
+  },
+  "tuna": {
+   "label": "Tuna nigiri",
+   "credit": "Zheng Zhou",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Maguro_Chutoro_(moderately_fatty_tuna)_Nigiri.jpg"
+  },
+  "kaiten": {
+   "label": "Conveyor-belt sushi",
+   "credit": "NipponBill",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sushi_conyeyor_chain_1.jpg"
+  },
+  "chirashi": {
+   "label": "Chirashi",
+   "credit": "Arashiyama",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Chirashi-zushi.jpg"
+  },
+  "kaisendon": {
+   "label": "Seafood bowl",
+   "credit": "海鮮ドン",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Kaisendon.jpg"
+  },
+  "tekkadon": {
+   "label": "Tuna bowl",
+   "credit": "Ocdp",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Tekkadon_001.jpg"
+  },
+  "uni": {
+   "label": "Sea urchin",
+   "credit": "pelican from Tokyo, Japan",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Rice_bowl_topped_with_sea_urchin_(9665261271).jpg"
+  },
+  "sashimi": {
+   "label": "Sashimi platter",
+   "credit": "Vee Satayamas from Bangkok, Thailand",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sashimi_-_Maguro_Restaurant,_Bangna,_Bangkok_(44856596864).jpg"
+  },
+  "shirasu": {
+   "label": "Shirasu bowl",
+   "credit": "Miyuki Meinaka",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Whitebait_Rice_Bowl_at_Enoshima.jpg"
+  },
+  "grilledfish": {
+   "label": "Grilled fish",
+   "credit": "Tomomarusan",
+   "license": "CC BY 2.5",
+   "source": "https://commons.wikimedia.org/wiki/File:Charcoal_broiled_Ayu.JPG"
+  },
+  "hamayaki": {
+   "label": "Grilled scallops",
+   "credit": "663highland",
+   "license": "CC BY 2.5",
+   "source": "https://commons.wikimedia.org/wiki/File:151031_Hoshino_Resort_Aomoriya_Misawa_Aomori_pref_Japan19s.jpg"
+  },
+  "oyster": {
+   "label": "Oysters",
+   "credit": "Myrabella",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Huitres_Cancale.jpg"
+  },
+  "unaju": {
+   "label": "Grilled eel on rice",
+   "credit": "ttanabe",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Unaju_at_Obama,_eel_restaurant,_Tokyo.jpg"
+  },
+  "karubi": {
+   "label": "Yakiniku beef",
+   "credit": "ayustety (a flickr user)",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Korean.food-Galbi-03.jpg"
+  },
+  "gyutan": {
+   "label": "Beef tongue",
+   "credit": "Captain76",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Gyutan_teishoku.JPG"
+  },
+  "harami": {
+   "label": "Skirt steak",
+   "credit": "N509FZ",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Beef_diaphragm_before_roasting_at_Nikudonya_Yakiniku,_Xidan_(20210429112927).jpg"
+  },
+  "horumon": {
+   "label": "Horumon (offal)",
+   "credit": "Ocdp",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Horumonyaki_001.jpg"
+  },
+  "steak": {
+   "label": "Wagyu steak",
+   "credit": "663highland",
+   "license": "CC BY 2.5",
+   "source": "https://commons.wikimedia.org/wiki/File:150418_Awaji_beef_at_Sumoto_Hyogo_pref_Japan02s5.jpg"
+  },
+  "hamburg": {
+   "label": "Hamburg steak",
+   "credit": "MaedaAkihiko",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Hamburg-Steak.jpg"
+  },
+  "gyudon": {
+   "label": "Beef bowl",
+   "credit": "Ocdp",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Gyuu-don_001.jpg"
+  },
+  "curry": {
+   "label": "Japanese curry",
+   "credit": "Ocdp",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Beef_curry_rice_003.jpg"
+  },
+  "shabu": {
+   "label": "Shabu-shabu",
+   "credit": "jimg944",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Shabu-shabu-01.jpg"
+  },
+  "sukiyaki": {
+   "label": "Sukiyaki",
+   "credit": "ajari",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sukiyaki_01.jpg"
+  },
+  "roastbeef": {
+   "label": "Roast beef",
+   "credit": "Oxiq",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Rostas_(ready_and_served).JPG"
+  },
+  "spareribs": {
+   "label": "Spare ribs",
+   "credit": "Edo de Roo",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Spareribs_20160506_182617113.jpg"
+  },
+  "yakitori": {
+   "label": "Yakitori",
+   "credit": "Ocdp",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Typical_yakitori_001.jpg"
+  },
+  "tsukune": {
+   "label": "Tsukune meatballs",
+   "credit": "経済特区",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:%E7%82%AD%E7%81%AB%E7%84%BC%E3%81%8D%E9%B3%A5_%E4%B8%B2%E3%81%8B%E3%81%A9_%E6%96%B0%E5%AE%BF%E6%9C%AC%E5%BA%97_IMG_20220502_14.jpg"
+  },
+  "karaage": {
+   "label": "Karaage",
+   "credit": "Ocdp",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Chicken_karaage_003.jpg"
+  },
+  "mizutaki": {
+   "label": "Chicken hotpot",
+   "credit": "Diego Delso",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Restaurante-shabu-shabu-Yokohama19.jpg"
+  },
+  "kushikatsu": {
+   "label": "Kushikatsu",
+   "credit": "Aiko99ann",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:KushikatsuDaruma01.jpg"
+  },
+  "takoyaki": {
+   "label": "Takoyaki",
+   "credit": "heiwa4126",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Takoyaki_by_yomi955.jpg"
+  },
+  "motsuyaki": {
+   "label": "Grilled pork skewers",
+   "credit": "ayustety from Tokyo, Japan",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:%E7%84%BC%E3%81%8D%E3%81%A8%E3%82%93_(91799279).jpg"
+  },
+  "nikomi": {
+   "label": "Izakaya stew",
+   "credit": "self",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Nikomi.jpg"
+  },
+  "oden": {
+   "label": "Oden",
+   "credit": "Ocdp",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Oden_001.jpg"
+  },
+  "tonkatsu": {
+   "label": "Tonkatsu",
+   "credit": "ayustety from Tokyo, Japan",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Tonkatsu_by_ayustety_in_Tokyo.jpg"
+  },
+  "menchi": {
+   "label": "Menchi-katsu",
+   "credit": "Hajime NAKANO (jetalone)",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Menchi_(minced_pork)_katsu.jpg"
+  },
+  "croquette": {
+   "label": "Croquettes",
+   "credit": "Ocdp",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Potato_croquettes_001.jpg"
+  },
+  "okonomiyaki": {
+   "label": "Okonomiyaki",
+   "credit": "ume-y",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Okonomiyaki_001.jpg"
+  },
+  "yakisoba": {
+   "label": "Yakisoba",
+   "credit": "Quercus acuta",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Yakisoba_-_01.jpg"
+  },
+  "udon": {
+   "label": "Udon",
+   "credit": "加茂川の民",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:%E9%B6%8F%E5%A4%A9%E3%81%AE%E3%81%86%E3%81%A9%E3%82%93.jpg"
+  },
+  "tempura": {
+   "label": "Tempura",
+   "credit": "Nesnad",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Tempurainjapan-ikebukuro-dec312007.jpg"
+  },
+  "soba": {
+   "label": "Soba",
+   "credit": "加茂川の民2",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:%E4%B8%80%E8%88%AC%E7%9A%84%E3%81%AA%E3%81%96%E3%82%8B%E8%95%8E%E9%BA%A6.jpg"
+  },
+  "omurice": {
+   "label": "Omurice",
+   "credit": "Kanesue",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Omurice_by_Taimeiken.jpg"
+  },
+  "tonjiru": {
+   "label": "Pork miso soup",
+   "credit": "切干大根",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Jikasei_Tonjiru.jpg"
+  },
+  "teishoku": {
+   "label": "Set meal",
+   "credit": "cyclonebill from Copenhagen, Denmark",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Tempura,_sashimi,_pickles,_ris_og_misosuppe_(6289116752).jpg"
+  },
+  "margherita": {
+   "label": "Pizza Margherita",
+   "credit": "Bex Walton from London, England",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Neapolitan_pizza_at_Trappica_(48701940197).jpg"
+  },
+  "marinara": {
+   "label": "Pizza Marinara",
+   "credit": "Peter Van den Bossche from Mechelen, Belgium",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Pizza_marinara.jpg"
+  },
+  "pasta": {
+   "label": "Seafood pasta",
+   "credit": "No machine-readable author provided. Chensiyuan assumed (based on copyright clai",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Linguine_seafood.JPG"
+  },
+  "ajillo": {
+   "label": "Ajillo",
+   "credit": "Javier Lastras from España/Spain",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Gambas_al_ajillo.jpg"
+  },
+  "carpaccio": {
+   "label": "Seafood carpaccio",
+   "credit": "BalsanWA",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Hamachi_Crudo_from_Balsan_restaurant_at_the_Waldorf_Astoria_Chicago.jpg"
+  },
+  "aligot": {
+   "label": "Cheese mash (aligot)",
+   "credit": "Slastic",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Bol_d%27aligot.jpg"
+  },
+  "burger": {
+   "label": "Burger",
+   "credit": "Renee Comet (photographer)",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Cheeseburger.jpg"
+  },
+  "cheesesteak": {
+   "label": "Philly cheesesteak",
+   "credit": "JohnnyCalifornia",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Whiz_wit%27_Pat.gif"
+  },
+  "wings": {
+   "label": "Chicken wings",
+   "credit": "Clotee Pridgen Allochuku",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Buffalo_wings-01.jpg"
+  },
+  "dutchbaby": {
+   "label": "Dutch pancake",
+   "credit": "Jengod",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Dutchbaby-DSCN8394.JPG"
+  },
+  "avotoast": {
+   "label": "Avocado toast",
+   "credit": "Bex Walton from London, England",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Avocado_toast_at_Voyager_Espresso_(33134505776).jpg"
+  },
+  "pancake": {
+   "label": "Pancakes",
+   "credit": "Mae Mu",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg"
+  },
+  "basque": {
+   "label": "Basque cheesecake",
+   "credit": "Stolbovsky",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:San_Sebastian_Cheesecake.jpg"
+  },
+  "shortcake": {
+   "label": "Strawberry shortcake",
+   "credit": "Megan Chromik",
+   "license": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Strawberry_shortcake_on_white_plate,_March_2009.jpg"
+  },
+  "softserve": {
+   "label": "Soft serve",
+   "credit": "Acidburn24m at English Wikipedia",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Soft_Ice_cream.jpg"
+  },
+  "yakiimo": {
+   "label": "Roasted sweet potato",
+   "credit": "경빈마마",
+   "license": "CC BY 2.0 kr",
+   "source": "https://commons.wikimedia.org/wiki/File:Gun-goguma_2.jpg"
+  },
+  "fruitsando": {
+   "label": "Fruit sando",
+   "credit": "Araisyohei",
+   "license": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Fruit_sandwich_in_Da-cafe,_Tokyo_2022-06-29_as(1).jpg"
+  },
+  "coffee": {
+   "label": "Coffee",
+   "credit": "Bex Walton",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Latte_and_dark_coffee.jpg"
+  },
+  "latte": {
+   "label": "Café latte",
+   "credit": "B adger1",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Caffe_Latte_at_Pulse_Cafe.jpg"
+  },
+  "craftbeer": {
+   "label": "Craft beer",
+   "credit": "Benoît Prieur",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Dargett_Craft_Beer_-Bi%C3%A8res.JPG"
+  },
+  "highball": {
+   "label": "Highball",
+   "credit": "経済特区",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:%E8%B1%9A%E6%96%99%E7%90%86%E5%B0%82%E9%96%80%E5%BA%97_%E8%B1%9A%E9%83%BDIMG_20220601_222946_05.jpg"
+  },
+  "sake": {
+   "label": "Sake",
+   "credit": "Intforce",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Overflowing_sake_glass_in_masu.jpg"
+  },
+  "shochu": {
+   "label": "Shochu",
+   "credit": "https://publicdomainq.net/shochu-japanese-liquor-0014762/",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Shochu_001.jpg"
+  },
+  "wine": {
+   "label": "Wine",
+   "credit": "André Karwath aka Aka",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Red_Wine_Glass.jpg"
+  },
+  "cocktail": {
+   "label": "Cocktail",
+   "credit": "Ralf Roletschek",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:15-09-26-RalfR-WLC-0084.jpg"
+  },
+  "cannedfish": {
+   "label": "Canned fish",
+   "credit": "Tamorlan",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Chicharros_en_escabeche.jpg"
+  }
+ },
+ "places": {
+  "Starbucks Coffee - Fujikawa Service Area (Outbound)": {
+   "known": true,
+   "dishes": [
+    "latte",
+    "coffee"
+   ]
+  },
+  "Miharashi-Tei": {
+   "known": false,
+   "dishes": [
+    "kaisendon",
+    "shirasu",
+    "grilledfish"
+   ]
+  },
+  "Pacific DRIVE-IN": {
+   "known": true,
+   "dishes": [
+    "pancake"
+   ]
+  },
+  "Makaino Farm Resort": {
+   "known": true,
+   "dishes": [
+    "softserve"
+   ]
+  },
+  "Road Station Asagiri Kogen": {
+   "known": true,
+   "dishes": [
+    "softserve"
+   ]
+  },
+  "Genuine Izakaya Diner \"Uotami\" Mt.Fuji Station": {
+   "known": true,
+   "dishes": [
+    "sashimi",
+    "karaage",
+    "yakitori"
+   ]
+  },
+  "Ramen Suehiroya": {
+   "known": true,
+   "dishes": [
+    "iekei"
+   ]
+  },
+  "Gyu-Kaku": {
+   "known": true,
+   "dishes": [
+    "karubi",
+    "gyutan",
+    "harami"
+   ]
+  },
+  "FabCafe Fuji": {
+   "known": false,
+   "dishes": [
+    "coffee",
+    "latte"
+   ]
+  },
+  "BRIGHT BLUE BREWING": {
+   "known": true,
+   "dishes": [
+    "craftbeer"
+   ]
+  },
+  "ラーメンショップ山村": {
+   "known": false,
+   "dishes": [
+    "shoyu"
+   ]
+  },
+  "肉のまえかわ": {
+   "known": false,
+   "dishes": [
+    "menchi",
+    "croquette",
+    "yakitori"
+   ]
+  },
+  "腹十一分": {
+   "known": false,
+   "dishes": [
+    "karubi",
+    "gyutan",
+    "harami"
+   ]
+  },
+  "鳥勇 本店": {
+   "known": true,
+   "dishes": [
+    "yakitori",
+    "tsukune"
+   ]
+  },
+  "Alley Cats": {
+   "known": true,
+   "dishes": [
+    "burger",
+    "avotoast"
+   ]
+  },
+  "Yatai Rāmen Shunya Chan": {
+   "known": false,
+   "dishes": [
+    "shoyu",
+    "gyoza"
+   ]
+  },
+  "YAKITORI Torikizoku Sangenjaya Store": {
+   "known": true,
+   "dishes": [
+    "yakitori",
+    "karaage"
+   ]
+  },
+  "YAKITORI Torikizoku Sangenjaya Suzuran Dori Store": {
+   "known": true,
+   "dishes": [
+    "yakitori",
+    "karaage"
+   ]
+  },
+  "Torikizoku": {
+   "known": true,
+   "dishes": [
+    "yakitori",
+    "karaage"
+   ]
+  },
+  "Seirinkan": {
+   "known": true,
+   "dishes": [
+    "marinara",
+    "margherita"
+   ]
+  },
+  "Sangenjaya Sankaku Chitai": {
+   "known": false,
+   "dishes": [
+    "yakitori",
+    "nikomi",
+    "highball"
+   ]
+  },
+  "三茶3番街": {
+   "known": false,
+   "dishes": [
+    "yakitori",
+    "nikomi",
+    "highball"
+   ]
+  },
+  "Sushi Daidokoya Sangenjaya": {
+   "known": true,
+   "dishes": [
+    "nigiri",
+    "sashimi"
+   ]
+  },
+  "Nakameguro Yakiniku Togyumon": {
+   "known": true,
+   "dishes": [
+    "karubi",
+    "gyutan",
+    "harami"
+   ]
+  },
+  "Picica Picica Pizza & Pasta": {
+   "known": true,
+   "dishes": [
+    "margherita",
+    "pasta"
+   ]
+  },
+  "Tsukumo Ramen Ebisu Honten": {
+   "known": true,
+   "dishes": [
+    "tonkotsu",
+    "gyoza"
+   ]
+  },
+  "Bistro Apollon Tokyo C.P. Ikejiri Ohashi": {
+   "known": true,
+   "dishes": [
+    "curry"
+   ]
+  },
+  "Sukiya": {
+   "known": true,
+   "dishes": [
+    "gyudon",
+    "curry"
+   ]
+  },
+  "Nakamenoteppen Shibuya Stream": {
+   "known": true,
+   "dishes": [
+    "grilledfish",
+    "sashimi"
+   ]
+  },
+  "Achoo": {
+   "known": true,
+   "dishes": [
+    "shochu",
+    "wine"
+   ]
+  },
+  "tar": {
+   "known": true,
+   "dishes": [
+    "margherita",
+    "ajillo"
+   ]
+  },
+  "Tonkotsu Ramen Kaiou": {
+   "known": true,
+   "dishes": [
+    "tonkotsu",
+    "gyoza"
+   ]
+  },
+  "Sushi no Midori Shibuya": {
+   "known": true,
+   "dishes": [
+    "nigiri",
+    "chirashi"
+   ]
+  },
+  "Menya Musashi Bukotsu Gaiden": {
+   "known": true,
+   "dishes": [
+    "tsukemen"
+   ]
+  },
+  "Samurai Shibuya Honten": {
+   "known": true,
+   "dishes": [
+    "iekei"
+   ]
+  },
+  "Gyoza no Ohsho - Shibuya Hachiko Entrance": {
+   "known": true,
+   "dishes": [
+    "gyoza",
+    "chahan"
+   ]
+  },
+  "Atsukiri Tonkatsu Yoshihei Shibuya": {
+   "known": true,
+   "dishes": [
+    "tonkatsu"
+   ]
+  },
+  "Wagyu Ramen Goku": {
+   "known": true,
+   "dishes": [
+    "wagyuramen"
+   ]
+  },
+  "Wagyu Ramen GOKU": {
+   "known": true,
+   "dishes": [
+    "wagyuramen"
+   ]
+  },
+  "HALAL WAGYU STALL": {
+   "known": true,
+   "dishes": [
+    "steak",
+    "burger"
+   ]
+  },
+  "SHIBUYA BURGER": {
+   "known": true,
+   "dishes": [
+    "burger"
+   ]
+  },
+  "Maguro-to-Shari Shibuya": {
+   "known": true,
+   "dishes": [
+    "tekkadon"
+   ]
+  },
+  "Kaisen Baikingu & Hamayaki BBQ Tamatebako": {
+   "known": true,
+   "dishes": [
+    "hamayaki",
+    "sashimi"
+   ]
+  },
+  "Nikuya Yokocho Udagawacho": {
+   "known": true,
+   "dishes": [
+    "karubi",
+    "steak"
+   ]
+  },
+  "Hirokiya Shibuya": {
+   "known": false,
+   "dishes": [
+    "karubi",
+    "gyutan",
+    "harami"
+   ]
+  },
+  "#hirokiya roppongi": {
+   "known": false,
+   "dishes": [
+    "karubi",
+    "gyutan",
+    "harami"
+   ]
+  },
+  "Uohide Shibuya Udagawa (Tokyo Fisherman's Wharf)": {
+   "known": true,
+   "dishes": [
+    "sashimi",
+    "hamayaki",
+    "kaisendon"
+   ]
+  },
+  "Shabuzen Roppongi": {
+   "known": true,
+   "dishes": [
+    "shabu",
+    "sukiyaki"
+   ]
+  },
+  "Gold Rush Shibuya": {
+   "known": true,
+   "dishes": [
+    "hamburg",
+    "steak"
+   ]
+  },
+  "Kushikatsu Tanaka Roppongi": {
+   "known": true,
+   "dishes": [
+    "kushikatsu",
+    "nikomi",
+    "takoyaki"
+   ]
+  },
+  "Kushikatsu Tanaka Ueno 6-chome": {
+   "known": true,
+   "dishes": [
+    "kushikatsu",
+    "nikomi",
+    "takoyaki"
+   ]
+  },
+  "Kushikatsu Tanaka Nishinippori": {
+   "known": true,
+   "dishes": [
+    "kushikatsu",
+    "nikomi",
+    "takoyaki"
+   ]
+  },
+  "Sweet Check": {
+   "known": true,
+   "dishes": [
+    "omurice",
+    "basque"
+   ]
+  },
+  "鮨処 つきじや": {
+   "known": false,
+   "dishes": [
+    "nigiri",
+    "kaisendon"
+   ]
+  },
+  "Tsukiji Yaki Uo Ishikawa": {
+   "known": true,
+   "dishes": [
+    "grilledfish"
+   ]
+  },
+  "Kasagawa Seafood Bowls": {
+   "known": true,
+   "dishes": [
+    "kaisendon"
+   ]
+  },
+  "Tsukiji Unitora Nakadori": {
+   "known": true,
+   "dishes": [
+    "uni",
+    "kaisendon"
+   ]
+  },
+  "Henry's Burger Harajuku": {
+   "known": true,
+   "dishes": [
+    "burger"
+   ]
+  },
+  "Hamburg YOSHI": {
+   "known": true,
+   "dishes": [
+    "hamburg"
+   ]
+  },
+  "Shimbashi Kaisen Izakaya Himari Shōten": {
+   "known": false,
+   "dishes": [
+    "sashimi",
+    "grilledfish",
+    "karaage"
+   ]
+  },
+  "Hooters": {
+   "known": true,
+   "dishes": [
+    "wings",
+    "burger"
+   ]
+  },
+  "Path": {
+   "known": true,
+   "dishes": [
+    "dutchbaby"
+   ]
+  },
+  "Ooyoshida": {
+   "known": false,
+   "dishes": [
+    "teishoku",
+    "sashimi"
+   ]
+  },
+  "Taketora": {
+   "known": true,
+   "dishes": [
+    "sashimi",
+    "nikomi"
+   ]
+  },
+  "Kyushu Jangara Ramen Harajuku": {
+   "known": true,
+   "dishes": [
+    "tonkotsu"
+   ]
+  },
+  "Ginza Tsuboyaki-imo": {
+   "known": true,
+   "dishes": [
+    "yakiimo"
+   ]
+  },
+  "Spontini Cascade Harajuku": {
+   "known": true,
+   "dishes": [
+    "margherita"
+   ]
+  },
+  "Ginza Imoyama": {
+   "known": true,
+   "dishes": [
+    "yakiimo"
+   ]
+  },
+  "Coco Nemaru Ginza": {
+   "known": true,
+   "dishes": [
+    "harami",
+    "karubi"
+   ]
+  },
+  "有楽町産直横丁": {
+   "known": false,
+   "dishes": [
+    "sashimi",
+    "hamayaki",
+    "yakitori"
+   ]
+  },
+  "Age.3 GINZA": {
+   "known": true,
+   "dishes": [
+    "fruitsando"
+   ]
+  },
+  "Miroku Akasaka": {
+   "known": true,
+   "dishes": [
+    "motsuyaki"
+   ]
+  },
+  "Yakitori Ippon + Tokyo": {
+   "known": true,
+   "dishes": [
+    "yakitori",
+    "tsukune"
+   ]
+  },
+  "Wagayanoshokudo Fukagawaten": {
+   "known": true,
+   "dishes": [
+    "tonjiru",
+    "teishoku"
+   ]
+  },
+  "Wagaya Shokudo": {
+   "known": true,
+   "dishes": [
+    "tonjiru",
+    "teishoku"
+   ]
+  },
+  "Masuei Shoten": {
+   "known": true,
+   "dishes": [
+    "oden"
+   ]
+  },
+  "Nihonbashi Philly Tokyo": {
+   "known": true,
+   "dishes": [
+    "cheesesteak"
+   ]
+  },
+  "MIRAI SUISAN FISHERIES": {
+   "known": true,
+   "dishes": [
+    "tuna",
+    "tekkadon"
+   ]
+  },
+  "Hobo Shinjuku Norengai": {
+   "known": false,
+   "dishes": [
+    "yakitori",
+    "sashimi",
+    "oden"
+   ]
+  },
+  "ニューキッチンイロハノハナレ": {
+   "known": true,
+   "dishes": [
+    "spareribs"
+   ]
+  },
+  "Udon Kanekohannosuke": {
+   "known": true,
+   "dishes": [
+    "udon",
+    "tempura"
+   ]
+  },
+  "Kiha": {
+   "known": true,
+   "dishes": [
+    "sake",
+    "cannedfish"
+   ]
+  },
+  "Tachi Sushi Yokocho Shinjuku West Gate": {
+   "known": true,
+   "dishes": [
+    "nigiri",
+    "tuna"
+   ]
+  },
+  "Kanoya": {
+   "known": true,
+   "dishes": [
+    "udon",
+    "soba"
+   ]
+  },
+  "Kaiten Sushi Numazuko": {
+   "known": true,
+   "dishes": [
+    "kaiten",
+    "tuna"
+   ]
+  },
+  "Numazuko Kaisho": {
+   "known": true,
+   "dishes": [
+    "kaiten",
+    "tuna"
+   ]
+  },
+  "博多串焼き ジョウモン新宿店": {
+   "known": true,
+   "dishes": [
+    "yakitori"
+   ]
+  },
+  "Kanda butcher shop": {
+   "known": false,
+   "dishes": [
+    "karubi",
+    "steak"
+   ]
+  },
+  "Muten Kura Sushi": {
+   "known": true,
+   "dishes": [
+    "kaiten",
+    "nigiri"
+   ]
+  },
+  "Ginza Happo - Shinjuku": {
+   "known": false,
+   "dishes": [
+    "karubi",
+    "steak"
+   ]
+  },
+  "新時代 新宿西口大ガード店": {
+   "known": false,
+   "dishes": [
+    "yakitori"
+   ]
+  },
+  "Shinjidai": {
+   "known": false,
+   "dishes": [
+    "yakitori"
+   ]
+  },
+  "Nikuya no Daidokoro Shinjuku": {
+   "known": true,
+   "dishes": [
+    "karubi",
+    "gyutan",
+    "harami"
+   ]
+  },
+  "Nikuya no Daidokoro Ueno": {
+   "known": true,
+   "dishes": [
+    "karubi",
+    "gyutan",
+    "harami"
+   ]
+  },
+  "Sushiebisu Nishi-Shinjuku Tokyo": {
+   "known": true,
+   "dishes": [
+    "nigiri"
+   ]
+  },
+  "Shogun Burger Shinjuku": {
+   "known": true,
+   "dishes": [
+    "burger"
+   ]
+  },
+  "Shinjuku Golden-Gai": {
+   "known": false,
+   "dishes": [
+    "highball",
+    "sake"
+   ]
+  },
+  "Short Cake Company": {
+   "known": true,
+   "dishes": [
+    "shortcake"
+   ]
+  },
+  "Kakekomi Gyoza": {
+   "known": true,
+   "dishes": [
+    "gyoza"
+   ]
+  },
+  "Yakiniku Tenryu": {
+   "known": false,
+   "dishes": [
+    "karubi",
+    "gyutan",
+    "harami"
+   ]
+  },
+  "Mediterranean Tavern Cococino Nishi-Shinjuku": {
+   "known": true,
+   "dishes": [
+    "carpaccio",
+    "pasta",
+    "ajillo"
+   ]
+  },
+  "食べ放題個室居酒屋 餃子のかっちゃん 錦糸町店": {
+   "known": true,
+   "dishes": [
+    "gyoza",
+    "karaage"
+   ]
+  },
+  "餃子のかっちゃん 吉祥寺": {
+   "known": true,
+   "dishes": [
+    "gyoza",
+    "karaage"
+   ]
+  },
+  "Beef Kitchen Stand APA Hotel Kabukicho Tower Ten": {
+   "known": false,
+   "dishes": [
+    "steak",
+    "roastbeef"
+   ]
+  },
+  "Torobocchi": {
+   "known": false,
+   "dishes": [
+    "sashimi",
+    "karaage"
+   ]
+  },
+  "肉割烹 かぶく 新宿本店": {
+   "known": false,
+   "dishes": [
+    "steak"
+   ]
+  },
+  "大衆ワイン酒場 バルバル はなれ": {
+   "known": true,
+   "dishes": [
+    "aligot",
+    "carpaccio",
+    "wine"
+   ]
+  },
+  "Kan Agari": {
+   "known": false,
+   "dishes": [
+    "sake",
+    "sashimi"
+   ]
+  },
+  "Abutokoro Hinozen Asakusabashi Nishiguchi": {
+   "known": true,
+   "dishes": [
+    "grilledfish"
+   ]
+  },
+  "Kizuna Sushi": {
+   "known": true,
+   "dishes": [
+    "nigiri",
+    "tuna"
+   ]
+  },
+  "Sushi Restaurant Fujiyama Akihabara Honten": {
+   "known": true,
+   "dishes": [
+    "nigiri",
+    "tuna"
+   ]
+  },
+  "Tiger Radio": {
+   "known": false,
+   "dishes": [
+    "cocktail",
+    "craftbeer"
+   ]
+  },
+  "Kameido Niboshi Chuka Soba Tsukihi": {
+   "known": true,
+   "dishes": [
+    "niboshi"
+   ]
+  },
+  "Tobiushi Iidabashi": {
+   "known": true,
+   "dishes": [
+    "gyutan",
+    "uni",
+    "sukiyaki"
+   ]
+  },
+  "美味研鑽 TETSU": {
+   "known": true,
+   "dishes": [
+    "sashimi",
+    "sake"
+   ]
+  },
+  "北ノ醤油チーホー": {
+   "known": true,
+   "dishes": [
+    "shoyu"
+   ]
+  },
+  "Tony's Pizza": {
+   "known": true,
+   "dishes": [
+    "margherita"
+   ]
+  },
+  "Yakitori Mizutaki TORIICHIZU Suidōbashi": {
+   "known": true,
+   "dishes": [
+    "mizutaki",
+    "yakitori",
+    "karaage"
+   ]
+  },
+  "TACHIHI BREWERY": {
+   "known": true,
+   "dishes": [
+    "craftbeer"
+   ]
+  },
+  "Ryūhō": {
+   "known": true,
+   "dishes": [
+    "chahan",
+    "tanmen"
+   ]
+  },
+  "酒場カミナリ": {
+   "known": true,
+   "dishes": [
+    "oyster",
+    "sashimi"
+   ]
+  },
+  "多本家": {
+   "known": false,
+   "dishes": [
+    "teishoku"
+   ]
+  },
+  "Tsuyamaru": {
+   "known": false,
+   "dishes": [
+    "shoyu",
+    "gyoza"
+   ]
+  },
+  "Torokeru Hamburger Steak Fukuyoshi Asakusa Kuramae": {
+   "known": true,
+   "dishes": [
+    "hamburg"
+   ]
+  },
+  "Steak Shinoda": {
+   "known": true,
+   "dishes": [
+    "steak",
+    "curry"
+   ]
+  },
+  "Sake • PachiPachi": {
+   "known": true,
+   "dishes": [
+    "sashimi",
+    "sake",
+    "nikomi"
+   ]
+  },
+  "Yakiniku Kokokara - Ueno Ameyoko": {
+   "known": false,
+   "dishes": [
+    "karubi",
+    "gyutan",
+    "harami"
+   ]
+  },
+  "Ramen Kenta": {
+   "known": true,
+   "dishes": [
+    "tonkotsu"
+   ]
+  },
+  "Maguro Mart": {
+   "known": true,
+   "dishes": [
+    "sashimi",
+    "tuna"
+   ]
+  },
+  "Okoppe Milk Stand": {
+   "known": true,
+   "dishes": [
+    "softserve"
+   ]
+  },
+  "Nogata Hope": {
+   "known": true,
+   "dishes": [
+    "tonkotsu"
+   ]
+  },
+  "太蒼園": {
+   "known": false,
+   "dishes": [
+    "karubi",
+    "gyutan",
+    "harami"
+   ]
+  },
+  "Miura Misaki Port Ueno": {
+   "known": true,
+   "dishes": [
+    "kaiten",
+    "tuna"
+   ]
+  },
+  "もつ焼酒場 豚坊": {
+   "known": true,
+   "dishes": [
+    "motsuyaki",
+    "nikomi"
+   ]
+  },
+  "Menya Sou": {
+   "known": true,
+   "dishes": [
+    "shio"
+   ]
+  },
+  "Drive-in DenDen": {
+   "known": true,
+   "dishes": [
+    "cocktail"
+   ]
+  },
+  "Kobe beef Daia": {
+   "known": true,
+   "dishes": [
+    "steak"
+   ]
+  },
+  "bibibi": {
+   "known": false,
+   "dishes": [
+    "karaage",
+    "sashimi"
+   ]
+  },
+  "Oden to Sakana Masuda Ueno Ten": {
+   "known": true,
+   "dishes": [
+    "oden",
+    "sashimi"
+   ]
+  },
+  "Unigoya Takanobaba Honten": {
+   "known": true,
+   "dishes": [
+    "uni",
+    "shabu"
+   ]
+  },
+  "Tencha": {
+   "known": false,
+   "dishes": [
+    "sashimi",
+    "sake"
+   ]
+  },
+  "昼だけうなぎ屋 池袋店": {
+   "known": true,
+   "dishes": [
+    "unaju"
+   ]
+  },
+  "Uonami Fish Bar": {
+   "known": false,
+   "dishes": [
+    "sashimi",
+    "grilledfish"
+   ]
+  },
+  "Uonami": {
+   "known": false,
+   "dishes": [
+    "sashimi",
+    "grilledfish"
+   ]
+  },
+  "Mutekiya": {
+   "known": true,
+   "dishes": [
+    "tonkotsu",
+    "tsukemen"
+   ]
+  },
+  "Yakiniku Horumon TAKEDA Ikebukuro": {
+   "known": true,
+   "dishes": [
+    "karubi",
+    "horumon"
+   ]
+  },
+  "Wagyu Yakiniku All-You-Can-Eat Takeda — Shibuya": {
+   "known": true,
+   "dishes": [
+    "karubi",
+    "gyutan",
+    "harami"
+   ]
+  },
+  "Nihonshugenkasakagura Ikebukuro Honten": {
+   "known": true,
+   "dishes": [
+    "sake",
+    "sashimi"
+   ]
+  },
+  "Torisada": {
+   "known": false,
+   "dishes": [
+    "yakitori",
+    "karaage"
+   ]
+  },
+  "yellow 池袋": {
+   "known": false,
+   "dishes": [
+    "coffee",
+    "latte"
+   ]
+  },
+  "Wagyu itto-yakiniku Otsuka": {
+   "known": true,
+   "dishes": [
+    "karubi",
+    "gyutan"
+   ]
+  },
+  "焼肉こじま離れ 池袋": {
+   "known": true,
+   "dishes": [
+    "karubi",
+    "horumon"
+   ]
+  },
+  "大衆焼肉 こじま 金町店": {
+   "known": true,
+   "dishes": [
+    "karubi",
+    "horumon"
+   ]
+  },
+  "Japanese Ramen Gokan": {
+   "known": true,
+   "dishes": [
+    "shio",
+    "shoyu",
+    "tsukemen"
+   ]
+  },
+  "Heart Restaurant 安ざわ家 練馬店": {
+   "known": true,
+   "dishes": [
+    "shoyu",
+    "teishoku"
+   ]
+  },
+  "浅草ゆきかげ-結-": {
+   "known": true,
+   "dishes": [
+    "paitan",
+    "tsukemen"
+   ]
+  },
+  "泡豚醤油ラーメン 薩摩家 葛飾": {
+   "known": false,
+   "dishes": [
+    "tonkotsu"
+   ]
+  },
+  "Chinese Restaurant Tonton": {
+   "known": false,
+   "dishes": [
+    "gyoza",
+    "chahan",
+    "mapo"
+   ]
+  },
+  "Ichikakuya Akabane": {
+   "known": true,
+   "dishes": [
+    "iekei"
+   ]
+  },
+  "魚雷 赤羽": {
+   "known": false,
+   "dishes": [
+    "sashimi",
+    "grilledfish"
+   ]
+  },
+  "赤羽シルクロード トロ函": {
+   "known": true,
+   "dishes": [
+    "hamayaki",
+    "sashimi",
+    "uni"
+   ]
+  },
+  "大衆ぎょうざ俱楽部 餃夢中": {
+   "known": true,
+   "dishes": [
+    "gyoza"
+   ]
+  },
+  "B.O.S": {
+   "known": true,
+   "dishes": [
+    "okonomiyaki",
+    "yakisoba",
+    "gyoza"
+   ]
+  },
+  "Starbucks Coffee - Snow Peak Land Station Hakuba": {
+   "known": true,
+   "dishes": [
+    "latte",
+    "coffee"
+   ]
+  },
+  "Takamaru Sengyoten (Fresh Fish) Shinbashi Hibiya": {
+   "known": true,
+   "dishes": [
+    "sashimi",
+    "kaisendon",
+    "nigiri"
+   ]
+  },
+  "BUTTER - Biei Pasture Diary Farm - Shop & Cafe": {
+   "known": false,
+   "dishes": [
+    "pancake"
+   ]
+  },
+  "Hakata Furyu Ueno": {
+   "known": true,
+   "dishes": [
+    "tonkotsu"
+   ]
+  }
+ }
+}

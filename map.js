@@ -52,6 +52,7 @@
   const state = {
     days: [],
     places: [],
+    menu: { dishes: {}, places: {} },
     dayIdx: 0,
     tab: 'plan',
     cat: 'all',
@@ -505,6 +506,21 @@
 
   let suggested = [];
 
+  /** Example dishes for a place to eat: a strip of photos, then a link to the place's own photos. */
+  function menuStrip(p) {
+    const m = state.menu.places[p.name];
+    if (!m) return '';
+    const tiles = m.dishes.map((id) => {
+      const d = state.menu.dishes[id];
+      return d ? `<figure class="tm-dish"><img src="images/menu/${id}.jpg" alt="" width="240" height="180" loading="lazy" decoding="async"><figcaption>${esc(d.label)}</figcaption></figure>` : '';
+    }).join('');
+    return `${m.known ? '' : '<span class="tm-menu-typical">Typical for this kind of place, menu not checked</span>'}
+          <div class="tm-menu-strip" role="group" aria-label="${m.known ? 'Known for' : 'Typical dishes'}, example photos">
+            ${tiles}
+            <a class="tm-dish tm-dish--more" href="${searchUrl(p)}" target="_blank" rel="noopener noreferrer" aria-label="Photos of ${esc(p.name)} on Google Maps"><span class="material-symbols-rounded" aria-hidden="true">photo_library</span>Shop photos</a>
+          </div>`;
+  }
+
   function renderSuggested() {
     const all = suggestedAll();
     suggested = all.filter((x) => catMatch(x.p));
@@ -531,9 +547,10 @@
             <span class="tm-row-name">${esc(x.p.name)}</span>
             <span class="tm-row-sub">${[distText(x), esc(lists)].filter(Boolean).join(' · ')}</span>
           </div>
-          <button type="button" class="tm-go" data-go-key="${key}" aria-haspopup="menu" aria-label="Go to ${esc(x.p.name)}: directions or Google Maps"><span class="material-symbols-rounded" aria-hidden="true">near_me</span>Go</button>
+          <button type="button" class="tm-go" data-go-key="${key}" aria-haspopup="menu" aria-label="Go to ${esc(x.p.name)}: directions or Google Maps"><span class="material-symbols-rounded" aria-hidden="true">near_me</span>Go</button>${menuStrip(x.p)}
         </li>`;
     }).join('');
+    $('tm-menu-note').hidden = !suggested.some((x) => state.menu.places[x.p.name]);
     $('tm-count-near').textContent = suggested.length;
     $('tm-near-empty').hidden = suggested.length > 0;
   }
@@ -1630,12 +1647,15 @@
 
   async function boot() {
     try {
-      const [it, places] = await Promise.all([
+      const [it, places, menu] = await Promise.all([
         fetch('data/itinerary.json').then((r) => r.json()),
         fetch('data/saved-places.json').then((r) => r.json()),
+        // Menu photos are an extra: the list still works without them.
+        fetch('data/menu.json').then((r) => r.json()).catch(() => null),
       ]);
       state.days = it.days;
       state.places = places;
+      if (menu) state.menu = menu;
     } catch (e) {
       $('tm-day-title').textContent = 'Could not load the trip data';
       return;

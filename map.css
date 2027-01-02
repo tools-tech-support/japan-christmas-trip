@@ -665,6 +665,53 @@ h1, h2, p { margin: 0; }
   box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant);
 }
 
+/* ---------- Example dishes ---------- */
+.tm-menu-note {
+  margin: 0;
+  padding: 0 16px 8px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+.tm-menu-note a { color: var(--md-sys-color-primary); }
+.tm-menu-strip {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+  margin: 0 -8px;
+  padding: 0 8px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tm-menu-strip::-webkit-scrollbar { display: none; }
+.tm-menu-typical { grid-column: 1 / -1; margin-top: -4px; font-size: 12px; line-height: 16px; color: var(--md-sys-color-on-surface-variant); }
+.tm-row.is-active .tm-menu-typical { color: inherit; }
+.tm-dish { flex: 0 0 104px; width: 104px; margin: 0; font-size: 12px; line-height: 16px; font-weight: 550; }
+.tm-dish img {
+  display: block;
+  width: 100%;
+  height: 78px;
+  object-fit: cover;
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-surface-container-highest);
+}
+.tm-dish figcaption { margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tm-dish--more {
+  flex-basis: 84px;
+  width: 84px;
+  height: 78px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: var(--md-sys-shape-corner-medium);
+  box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-primary);
+  text-align: center;
+  text-decoration: none;
+}
+
 /* ---------- Suggested filters ---------- */
 .tm-filters {
   position: sticky;
